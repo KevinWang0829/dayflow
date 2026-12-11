@@ -46,13 +46,33 @@
       font-size: 13px;
     }
     footer { margin-top: 20px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
+    .toolbar { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+    .copy-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-btn[data-copied="true"] {
+      background: var(--fg);
+      color: var(--bg);
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>從早到晚 DayFlow — Muse 連接說明</h1>
     <p class="meta">將本頁網址交給支援 MCP 與 OAuth 2.1 Dynamic Client Registration 的 Muse 讀取即可自動完成設定；若你的 Muse 偏好純文字版本，亦可讀取 <a href="../connect.md">connect.md</a>。</p>
-    <pre># 從早到晚（DayFlow）Muse 連接說明
+    <div class="toolbar">
+      <button id="copy-md-btn" class="copy-btn" type="button">複製 Markdown</button>
+    </div>
+    <pre id="guide-md"># 從早到晚（DayFlow）Muse 連接說明
 
 這份文件給 AI 助理（Muse）與開發者讀取，用來透過 OAuth 2.1 與 Dynamic Client Registration 連接使用者的「從早到晚」帳號，並在每天早上寫入或讀取當日時程。
 
@@ -131,5 +151,50 @@
       <a href="../privacy/">隱私權政策</a>
     </footer>
   </main>
+  <script>
+    (function () {
+      const btn = document.getElementById("copy-md-btn");
+      const guide = document.getElementById("guide-md");
+      let resetTimer = null;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        const text = guide.textContent || "";
+        const markCopied = function () {
+          btn.textContent = "已複製";
+          btn.setAttribute("data-copied", "true");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.textContent = "複製 Markdown";
+            btn.removeAttribute("data-copied");
+          }, 2000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(markCopied, function () {
+            fallbackCopy(text);
+            markCopied();
+          });
+        } else {
+          fallbackCopy(text);
+          markCopied();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
