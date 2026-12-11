@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>從早到晚 DayFlow</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --surface: #f6f6f6;
+      --border: #dedede;
+      --btn-bg: #111111;
+      --btn-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e0e;
+        --fg: #f5f5f5;
+        --muted: #a3a3a3;
+        --surface: #181818;
+        --border: #2e2e2e;
+        --btn-bg: #f5f5f5;
+        --btn-fg: #111111;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 600; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    a.nav-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    a.nav-card span.sub { font-size: 13px; color: var(--muted); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>從早到晚 DayFlow</h1>
+    <p>極簡 iPhone 今日時程與待辦追蹤應用。可手動匯入 JSON，或授權你的 Muse 每天早上自動寫入當日時程，透過 Widget 與 Live Activity 陪你照表推進。</p>
+    <nav class="links">
+      <a class="nav-card" href="./connect/">
+        <span>連接 Muse 說明頁</span>
+        <span class="sub">/dayflow/connect/</span>
+      </a>
+      <a class="nav-card" href="./oauth/consent/">
+        <span>Muse OAuth 2.1 授權確認頁</span>
+        <span class="sub">/dayflow/oauth/consent/</span>
+      </a>
+      <a class="nav-card" href="./privacy/">
+        <span>隱私權政策</span>
+        <span class="sub">/dayflow/privacy/</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

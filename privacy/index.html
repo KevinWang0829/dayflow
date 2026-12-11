@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隱私權政策 — 從早到晚 DayFlow</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --surface: #f7f7f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --fg: #f5f5f5;
+        --muted: #a3a3a3;
+        --border: #2a2a2a;
+        --surface: #181818;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      line-height: 1.75;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
+    h2 { font-size: 17px; margin: 26px 0 8px; font-weight: 600; }
+    p, li { font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    a { color: var(--fg); }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>「從早到晚（DayFlow）」隱私權政策</h1>
+    <p class="meta">最後更新日期：2026 年 12 月 11 日</p>
+
+    <div class="box">
+      本應用程式僅於提供每日時程管理、待辦事項追蹤、桌面小工具（Widget）、即時動態（Live Activity）與使用者授權之個人 Muse 自動寫入功能所需範圍內收集與處理資料，不會販售您的個人資料或用於跨 App 廣告追蹤。
+    </div>
+
+    <h2>一、我們收集哪些資料</h2>
+    <ul>
+      <li><strong>帳號識別資料</strong>：當您使用 Apple 登入、Google 登入或 Email 註冊時，系統會保存您的使用者識別碼（<code>user_id</code>）與 Email（依您登入方式提供）。</li>
+      <li><strong>每日時程與待辦資料</strong>：包含您手動匯入並選擇上傳、或透過您授權的 Muse 寫入雲端的日期、時區、時程區塊（標題、時間、分類、圖示、備註）與待辦事項狀態。</li>
+      <li><strong>本機快取資料</strong>：為使桌面 Widget 與鎖定畫面 Live Activity 正常運作，App 會將當前帳號的今日時程暫存於裝置本機的 App Group 容器中；當您登出或刪除帳號時，本機快取與進行中的 Live Activity 會立即清除。</li>
+    </ul>
+
+    <h2>二、資料儲存、安全隔離與第三方存取</h2>
+    <ul>
+      <li><strong>資料隔離</strong>：雲端資料存放於 Supabase（新加坡區域），並啟用列級安全性（Row Level Security），確保每位使用者只能讀取與修改自己 <code>user_id</code> 名下的時程列。</li>
+      <li><strong>Muse 連接授權（OAuth 2.1）</strong>：只有在您明確點擊「同意連接」授權後，您自己的 Muse 才能透過限權 OAuth Access Token 讀取或寫入您本人的每日時程。我們不會將您的時程分享給其他使用者的助理或第三方廣告商。</li>
+    </ul>
+
+    <h2>三、資料保留與帳號刪除</h2>
+    <p>您可以隨時在「從早到晚」App 內開啟<strong>設定 → 帳號 → 刪除帳號</strong>。確認刪除後，後端會立即刪除您名下所有雲端時程資料及認證帳號，並清除裝置本機的帳號快取與 Live Activity。</p>
+
+    <h2>四、政策修訂與聯絡方式</h2>
+    <p>若本隱私權政策有所更新，我們會將最新版本發佈於此頁面。如對資料處理或刪除有任何疑問，請透過 App Store 頁面提供的開發者聯絡方式與我們聯繫。</p>
+
+    <footer>
+      <a href="../">返回首頁</a> ・ <a href="../connect/">連接 Muse 說明</a>
+    </footer>
+  </main>
+</body>
+</html>
