@@ -13,6 +13,8 @@
       --border: #e5e5e5;
       --surface: #f7f7f7;
       --hover: #ececec;
+      --badge-bg: #111111;
+      --badge-fg: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -22,6 +24,8 @@
         --border: #2a2a2a;
         --surface: #181818;
         --hover: #252525;
+        --badge-bg: #f5f5f5;
+        --badge-fg: #111111;
       }
     }
     * { box-sizing: border-box; }
@@ -35,12 +39,8 @@
     }
     main { max-width: 760px; margin: 0 auto; }
     h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
-    h2 { margin: 28px 0 10px; font-size: 17px; font-weight: 600; }
-    p, li { font-size: 14px; }
-    p.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    p.meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
     a { color: var(--fg); }
-    ul { padding-left: 20px; margin: 8px 0 16px; }
-    li { margin-bottom: 6px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
@@ -49,20 +49,82 @@
       border-radius: 4px;
       border: 1px solid var(--border);
     }
-    .note-box {
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .step {
+      padding-left: 36px;
+      position: relative;
+    }
+    .step-num {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .step p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .step p.hint {
+      color: var(--muted);
+    }
+    .sub-label {
+      margin: 14px 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .method-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .method-list li {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 10px;
+      padding: 11px 14px;
       font-size: 14px;
-      margin-bottom: 20px;
     }
+    .method-list strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+    .method-list span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .code-block {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      margin: 12px 0 20px;
+      margin: 8px 0 14px;
     }
     .code-header {
       display: flex;
@@ -110,43 +172,112 @@
       margin: 0;
       white-space: pre-wrap;
       word-break: break-word;
-      padding: 18px 20px 20px;
+      padding: 16px 18px 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
     }
-    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+
+    details.spec {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 12px 16px;
+    }
+    details.spec summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.spec summary::-webkit-details-marker { display: none; }
+    details.spec summary::after {
+      content: "展開";
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    details.spec[open] summary::after {
+      content: "收合";
+    }
+    details.spec ul {
+      margin: 12px 0 4px;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    details.spec li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>從早到晚 DayFlow — 手動匯入 JSON 說明</h1>
-    <p class="meta">不需要連接 Muse，也能透過檔案匯入或貼上 JSON 使用完整時間軸、Widget 與 Live Activity。</p>
+    <p class="meta">不需要連接 Muse，只要 3 個步驟就能把今日時程匯入 iPhone，搭配 Widget 與 Live Activity 使用。</p>
 
-    <div class="note-box">
-      <strong>3 種匯入方式</strong>
-      <ul>
-        <li><strong>直接分享匯入</strong>：在「檔案」或任何 App 中長按或分享 <code>.json</code> 檔，選擇用「從早到晚」打開。</li>
-        <li><strong>選擇 JSON 檔案</strong>：打開 App 右上角「匯入」→「選擇 JSON 檔案」。</li>
-        <li><strong>貼上 JSON 文字</strong>：複製 AI 或編輯器產生的 JSON，在「匯入」畫面貼上後按解析預覽。</li>
-      </ul>
-      手動匯入的時程預設只保存在你的 iPhone 本機；若已登入帳號，可在預覽畫面決定是否同步上傳至雲端。
-    </div>
+    <div class="steps">
+      <section class="step">
+        <span class="step-num">1</span>
+        <h2>取得今天的時程 JSON</h2>
+        <p class="hint">選一種最順手的方式產生 JSON：請 AI 幫你排好並輸出（方式 A），或直接複製範本修改（方式 B）。</p>
 
-    <h2>1. 完整可匯入 JSON 範本</h2>
-    <p>匯入前系統會驗證 <code>schemaVersion</code>、日期與時間格式、且各時段互不重疊；通過後會先顯示預覽，確認才覆蓋今天時程（<code>items</code> 可省略，舊版純 <code>blocks</code> 格式一樣相容）。</p>
+        <div class="sub-label">方式 A｜貼給 ChatGPT / Claude / Gemini 產生（建議）</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-label">ai-prompt.txt</span>
+            <button class="copy-btn" type="button" data-copy-target="ai-prompt" aria-label="Copy AI prompt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <pre id="ai-prompt">請根據我今天的安排，只輸出一段合法且不含註解的 JSON 給我匯入「從早到晚（DayFlow）」App，嚴格遵守以下欄位合約：
+1. 最外層固定欄位：
+   - schemaVersion: 1
+   - date: "YYYY-MM-DD"（有效日曆日期）
+   - timezone: "Asia/Taipei"
+   - title: "今日時程"
+   - blocks: 非空陣列
+   - items: 待辦陣列（若無可為 []）
+2. blocks[] 每段必須包含：
+   - id（同份檔案不可重複）, start（"HH:mm"）, end（"HH:mm"，必須晚於 start 且所有時段不可重疊）, title, note（可為 ""）, icon（有效的 SF Symbol 名稱）
+   - category 僅限：free, meal, study, work, exercise, entertainment, rest, sleep, other
+   - color 僅限：blue, green, orange, purple, pink, red, gray, teal, indigo, yellow
+3. items[] 每項必須包含：
+   - id（不可重複）, title, done（false）, note（可為 ""）
+   - category 僅限：work, study, other（不可使用 meal、exercise 等 blocks 分類）
+   - priority 僅限：high, medium, low</pre>
+        </div>
 
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-label">daily-schedule.json</span>
-        <button class="copy-btn" type="button" data-copy-target="sample-json" aria-label="Copy sample JSON">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span class="copy-label">Copy</span>
-        </button>
-      </div>
-      <pre id="sample-json">{
+        <div class="sub-label">方式 B｜直接複製完整 JSON 範本手動修改</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-label">daily-schedule.json</span>
+            <button class="copy-btn" type="button" data-copy-target="sample-json" aria-label="Copy sample JSON">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <pre id="sample-json">{
   "schemaVersion": 1,
   "date": "2026-12-12",
   "timezone": "Asia/Taipei",
@@ -202,50 +333,49 @@
     }
   ]
 }</pre>
+        </div>
+      </section>
+
+      <section class="step">
+        <span class="step-num">2</span>
+        <h2>把 JSON 匯入「從早到晚」App</h2>
+        <p class="hint">支援三種入口，任選一種即可：</p>
+        <ul class="method-list">
+          <li>
+            <strong>貼上 JSON 文字（最快）</strong>
+            <span>複製剛取得的 JSON，打開「從早到晚」→ 右上角「匯入」→ 貼進文字框並解析。</span>
+          </li>
+          <li>
+            <strong>直接分享 <code>.json</code> 檔案</strong>
+            <span>在「檔案」App 或其他通訊／筆記工具點開 <code>.json</code>，按分享並選擇「從早到晚」。</span>
+          </li>
+          <li>
+            <strong>在 App 內選取檔案</strong>
+            <span>打開「從早到晚」→「匯入」→「選擇 JSON 檔案」，挑選存放在 iCloud 或本機的 <code>.json</code>。</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="step">
+        <span class="step-num">3</span>
+        <h2>預覽確認，開始照表走</h2>
+        <p>App 會先檢查時段是否重疊與格式是否合法，並顯示匯入預覽；如果格式有誤會用中文提示哪一段有問題，不會直接覆蓋舊時程。</p>
+        <p class="hint">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</p>
+      </section>
     </div>
 
-    <h2>2. 給 ChatGPT / Claude / Gemini 的生圖提示詞（選用）</h2>
-    <p>若你習慣早上把今天的安排直接口述給任意 AI 聊天機器人整理成 JSON，可直接複製下方提示詞貼給它：</p>
-
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-label">ai-prompt.txt</span>
-        <button class="copy-btn" type="button" data-copy-target="ai-prompt" aria-label="Copy AI prompt">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span class="copy-label">Copy</span>
-        </button>
-      </div>
-      <pre id="ai-prompt">請根據我今天的安排，只輸出一段合法且不含註解的 JSON 給我匯入「從早到晚（DayFlow）」App，嚴格遵守以下欄位合約：
-1. 最外層固定欄位：
-   - schemaVersion: 1
-   - date: "YYYY-MM-DD"（有效日曆日期）
-   - timezone: "Asia/Taipei"
-   - title: "今日時程"
-   - blocks: 非空陣列
-   - items: 待辦陣列（若無可為 []）
-2. blocks[] 每段必須包含：
-   - id（同份檔案不可重複）, start（"HH:mm"）, end（"HH:mm"，必須晚於 start 且所有時段不可重疊）, title, note（可為 ""）, icon（有效的 SF Symbol 名稱）
-   - category 僅限：free, meal, study, work, exercise, entertainment, rest, sleep, other
-   - color 僅限：blue, green, orange, purple, pink, red, gray, teal, indigo, yellow
-3. items[] 每項必須包含：
-   - id（不可重複）, title, done（false）, note（可為 ""）
-   - category 僅限：work, study, other（不可使用 meal、exercise 等 blocks 分類）
-   - priority 僅限：high, medium, low</pre>
-    </div>
-
-    <h2>3. 欄位規則與白名單一覽</h2>
-    <ul>
-      <li><code>schemaVersion</code>：固定為 <code>1</code>。</li>
-      <li><code>date</code>：<code>YYYY-MM-DD</code>，須為有效日曆日期（例如不可填 <code>2026-02-30</code>）。</li>
-      <li><code>timezone</code>：有效 IANA 時區名稱（如 <code>Asia/Taipei</code>）。</li>
-      <li><code>blocks[].start</code> / <code>end</code>：24 小時制 <code>HH:mm</code>，每段須符合 <code>end &gt; start</code> 且彼此不可重疊。</li>
-      <li><code>blocks[].category</code> 允許值：<code>free</code>、<code>meal</code>、<code>study</code>、<code>work</code>、<code>exercise</code>、<code>entertainment</code>、<code>rest</code>、<code>sleep</code>、<code>other</code>。</li>
-      <li><code>blocks[].color</code> 允許值：<code>blue</code>、<code>green</code>、<code>orange</code>、<code>purple</code>、<code>pink</code>、<code>red</code>、<code>gray</code>、<code>teal</code>、<code>indigo</code>、<code>yellow</code>。</li>
-      <li><code>items</code>（選填）：每項需有不重複 <code>id</code>、<code>category</code> 僅限 <code>work</code> / <code>study</code> / <code>other</code>、<code>priority</code> 僅限 <code>high</code> / <code>medium</code> / <code>low</code>、<code>done</code> 為布林值。</li>
-    </ul>
+    <details class="spec">
+      <summary>欄位規格與允許值速查（選讀）</summary>
+      <ul>
+        <li><code>schemaVersion</code>：固定為 <code>1</code>。</li>
+        <li><code>date</code>：<code>YYYY-MM-DD</code>，須為有效日曆日期（例如不可填 <code>2026-02-30</code>）。</li>
+        <li><code>timezone</code>：有效 IANA 時區名稱（如 <code>Asia/Taipei</code>）。</li>
+        <li><code>blocks[].start</code> / <code>end</code>：24 小時制 <code>HH:mm</code>，每段須符合 <code>end &gt; start</code> 且彼此不可重疊。</li>
+        <li><code>blocks[].category</code> 允許值：<code>free</code>、<code>meal</code>、<code>study</code>、<code>work</code>、<code>exercise</code>、<code>entertainment</code>、<code>rest</code>、<code>sleep</code>、<code>other</code>。</li>
+        <li><code>blocks[].color</code> 允許值：<code>blue</code>、<code>green</code>、<code>orange</code>、<code>purple</code>、<code>pink</code>、<code>red</code>、<code>gray</code>、<code>teal</code>、<code>indigo</code>、<code>yellow</code>。</li>
+        <li><code>items</code>（可省略，相容舊版純 <code>blocks</code> 格式）：每項需有不重複 <code>id</code>、<code>category</code> 僅限 <code>work</code> / <code>study</code> / <code>other</code>、<code>priority</code> 僅限 <code>high</code> / <code>medium</code> / <code>low</code>、<code>done</code> 為布林值。</li>
+      </ul>
+    </details>
 
     <footer>
       <a href="../">返回首頁</a>
