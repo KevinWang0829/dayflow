@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p _site
           cp .nojekyll index.html config.js connect.md _site/
-          cp -R connect oauth privacy _site/
+          cp -R connect json oauth privacy _site/
           if [ -n "$SUPABASE_PUBLISHABLE_KEY" ]; then
             node -e '
               const fs = require("fs");
