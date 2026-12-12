@@ -1,92 +1,500 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>從早到晚 DayFlow</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
-      --surface: #f6f6f6;
-      --border: #dedede;
-      --btn-bg: #111111;
-      --btn-fg: #ffffff;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e0e0e;
-        --fg: #f5f5f5;
-        --muted: #a3a3a3;
-        --surface: #181818;
-        --border: #2e2e2e;
-        --btn-bg: #f5f5f5;
-        --btn-fg: #111111;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      line-height: 1.65;
-    }
-    main {
-      width: 100%;
-      max-width: 560px;
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-    }
-    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 600; }
-    p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-    .links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-    a.nav-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--fg);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-    }
-    a.nav-card span.sub { font-size: 13px; color: var(--muted); font-weight: 400; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從早到晚 DayFlow</title>
+<meta name="description" content="跟你的 AI 說一句，今天就排好了。從早到晚讓支援 MCP 的 AI agent 每天把時程寫進你的 iPhone，打開就知道現在該做什麼、還剩多久。完全免費。">
+<meta property="og:title" content="從早到晚 DayFlow">
+<meta property="og:description" content="跟你的 AI 說一句，今天就排好了。">
+<meta property="og:image" content="https://kevinwang0829.github.io/dayflow/assets/01-normal-light.jpg">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./assets/icon.png">
+<link rel="apple-touch-icon" href="./assets/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --secondary:#666666; --quiet:#888888;
+    --faint:#bbbbbb; --hairline:#eeeeee; --border:#dddddd; --chip:#eeeeee;
+    --indigo: rgb(87,94,173);
+    --margin: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --secondary:#999999; --quiet:#777777;
+            --faint:#444444; --hairline:#222222; --border:#2e2e2e; --chip:#222222; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--canvas); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); } .quiet-fill { fill: var(--quiet); }
+  .ink-stroke { stroke: var(--ink); } .paper-stroke { stroke: var(--canvas); } .quiet-stroke { stroke: var(--quiet); } .faint-stroke { stroke: var(--faint); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--margin); }
+
+  /* 按鈕：照 InkButton / ThinButton / PillButton */
+  .ink-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 28px;
+             background:var(--ink); color:var(--on-ink); border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+  .ink-btn .perch { position:absolute; top:-42px; left:calc(22% - 28px); pointer-events:none; }
+  .thin-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 24px; border:1px solid var(--faint);
+              color:var(--ink); border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+  .pill-btn { display:inline-flex; align-items:center; height:36px; padding:0 14px; border:1px solid var(--ink); border-radius:18px;
+              background:var(--canvas); color:var(--ink); font:500 13px/1 inherit; font-family:inherit; cursor:pointer; }
+
+  /* 導覽 */
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
+  header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
+  header nav a { text-decoration:none; }
+  header nav a:hover { color:var(--ink); }
+  header .ink-btn { min-height:34px; padding:0 16px; font-size:13px; }
+
+  /* 首屏 */
+  .hero .wrap { display:grid; grid-template-columns: 1fr 1.2fr; gap:48px; align-items:center; padding-top:56px; padding-bottom:88px; }
+  h1 .nb { white-space:nowrap; }
+  h1 { font-size: clamp(30px, 3.9vw, 46px); line-height:1.18; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .lede { font-size:17px; line-height:1.7; color:var(--secondary); margin:20px 0 0; max-width:30em; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:56px; }
+  .stage { position:relative; display:flex; align-items:center; justify-content:flex-end; gap:24px; }
+  .phone { width: 300px; border-radius: 50px; border: 9px solid #111; overflow:hidden; background:#111; line-height:0; flex:none; }
+  @media (prefers-color-scheme: dark) { .phone { border-color:#1c1c1c; } }
+  .phone img { width:100%; height:auto; display:block; }
+  .chat { position:relative; flex:none; width:230px; margin-top:-60px; background:var(--canvas); border:1px solid var(--border); border-radius:18px; padding:14px; z-index:2;
+          transition: opacity .6s ease, transform .6s ease; }
+  .chat .me { font-size:13.5px; line-height:1.55; background:var(--chip); border-radius:14px; padding:9px 12px; width:fit-content; margin-left:auto; }
+  .chat .reply { margin-top:10px; font-size:13px; line-height:1.75; color:var(--secondary); }
+  .chat .reply div, .chat .tool, .chat .me { transition: opacity .35s ease, transform .35s ease; }
+  .chat .tool { margin-top:10px; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--quiet); }
+  #demo.play .chat .me, #demo.play .chat .reply div, #demo.play .chat .tool { opacity:0; transform: translateY(6px); }
+  #demo .chat .on { opacity:1 !important; transform:none !important; }
+  #demo.handed .chat { opacity:.5; }
+
+  /* 照 MainScheduleView 用 HTML 重建的真實畫面（以 iPhone 17 Pro 的 402×874pt 排版，再整體縮放） */
+  .phone.live { position:relative; width:300px; aspect-ratio: 402 / 874; background:var(--canvas); }
+  .phone.live .screen { position:absolute; left:0; top:0; width:402px; height:874px; transform-origin:0 0; transform:scale(var(--s, .75)); overflow:hidden; background:var(--canvas); line-height:normal; }
+  .screen .sb { position:absolute; top:0; left:0; right:0; height:54px; }
+  .screen .sb span { position:absolute; left:50px; top:19px; font-size:17px; font-weight:600; }
+  .screen .island { position:absolute; left:50%; top:11px; width:126px; height:37px; margin-left:-63px; background:#000; border-radius:20px; }
+  .screen .hd { position:absolute; top:82px; left:28px; right:28px; display:flex; align-items:flex-end; gap:12px; }
+  .screen .hd div { flex:1; display:flex; flex-direction:column; gap:2px; }
+  .screen .hd b { font-size:22px; font-weight:500; }
+  .screen .hd small { font-size:13px; color:var(--quiet); }
+  .screen .hd > span { font-size:13px; color:var(--quiet); padding:0 8px 4px; }
+  .screen .hd .plus { font-size:22px; font-weight:200; padding:0 0 0 14px; line-height:1; }
+  .screen .list { position:absolute; top:148px; left:28px; right:28px; bottom:330px; overflow:hidden; }
+  .screen .list > * { transition: opacity .4s ease, transform .4s ease; }
+  #demo.play .screen .list > * { opacity:0; transform:translateY(10px); }
+  #demo .screen .list > .on { opacity:1; transform:none; }
+  .screen .hand-strike svg { clip-path: inset(0 100% 0 0); transition: clip-path .45s ease; }
+  .screen .hand-strike.struck svg, #demo:not(.play) .screen .hand-strike svg { clip-path: inset(0 0 0 0); }
+  .screen .empty { position:absolute; left:0; right:0; top:0; bottom:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; transition: opacity .35s ease; }
+  .screen .empty b { font-size:16px; font-weight:500; }
+  .screen .empty .mini-ink { width:180px; height:44px; border-radius:22px; background:var(--ink); color:var(--on-ink); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:500; margin-top:4px; }
+  #demo:not(.play) .screen .empty, #demo.filled .screen .empty { opacity:0; }
+  .screen .timer { position:absolute; left:0; right:0; bottom:0; height:330px; background:var(--canvas); border:1px solid var(--hairline); border-bottom:0; border-radius:28px 28px 0 0;
+                   transition: transform .7s cubic-bezier(.2,1.25,.35,1); }
+  #demo.play:not(.timing) .screen .timer { transform: translateY(110%); }
+  .timer .grab { position:absolute; left:50%; top:16px; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:var(--border); }
+  .timer .t1 { position:absolute; top:34px; left:28px; right:28px; display:flex; justify-content:space-between; align-items:center; }
+  .timer .t1 b { font-size:15px; font-weight:500; } .timer .t1 span { font-size:13px; color:var(--quiet); }
+  .timer .cd { position:absolute; left:26px; top:64px; font-size:52px; font-weight:600; line-height:68px; }
+  .timer .hand-progress { position:absolute; left:28px; right:28px; top:141px; height:6px; }
+  .timer .t2 { position:absolute; left:28px; right:28px; top:162px; display:flex; align-items:center; gap:4px; }
+  .timer .t2 .done { height:36px; padding:0 16px; border-radius:18px; background:var(--ink); color:var(--on-ink); font-size:13.5px; font-weight:500; display:flex; align-items:center; margin-right:auto; }
+  .timer .t2 .q { font-size:13px; color:var(--quiet); padding:0 6px; }
+  .screen .hand-tabpill { position:absolute; left:50%; bottom:46px; margin-left:-70px; z-index:3; }
+  .chat .tool code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:11.5px; }
+
+  section { padding: 96px 0; }
+  .eyebrow { font-size:13px; color:var(--quiet); margin:0 0 12px; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height:1.25; font-weight:600; margin:0; letter-spacing:-0.005em; }
+  .sub { font-size:16px; line-height:1.7; color:var(--secondary); margin:14px 0 0; max-width:34em; }
+  .rule { height:1px; background:var(--hairline); }
+
+  /* 倒數：照全螢幕計時器，捲動時墨色從左邊漫過來 */
+  .count { height: 260vh; padding:0; position:relative; }
+  .count .pin { position:sticky; top:0; height:100vh; overflow:hidden; }
+  .count .layer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .count .layer.paper { background:var(--canvas); color:var(--ink); }
+  .count .layer.ink { background:var(--ink); color:var(--on-ink); clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0); }
+  .count .range { position:absolute; top:84px; left:var(--margin); font-size:13px; opacity:.6; }
+  .count .title { font-size: clamp(20px, 2.4vw, 26px); font-weight:500; }
+  .count .digits { font-size: clamp(76px, 15vw, 176px); font-weight:600; line-height:1.05; margin:8px 0 10px; letter-spacing:-0.02em; }
+  .count .memo { font-size:15px; opacity:.78; }
+  .count .next { font-size:14px; opacity:.6; margin-top:8px; }
+  .count .cap { position:absolute; bottom:54px; left:50%; transform:translateX(-50%); width:min(560px, calc(100% - 56px)); }
+  .count .cap .btn { height:52px; border-radius:26px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:500; }
+  .count .paper .cap .btn { background:var(--ink); color:var(--on-ink); }
+  .count .ink .cap .btn { background:var(--on-ink); color:var(--ink); }
+  .count .cap .quiet { display:flex; justify-content:center; gap:24px; font-size:13px; opacity:.6; margin-top:14px; }
+  .count .head { position:absolute; top:84px; right:var(--margin); text-align:right; max-width:340px; }
+  .count .head h2 { font-size: clamp(20px, 2.2vw, 26px); }
+
+  .sizes { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; margin-top:48px; }
+  .sizes figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .sizes .phone { width: 240px; border-radius:40px; border-width:7px; }
+  .sizes figcaption { font-size:14px; color:var(--secondary); text-align:center; }
+  .sizes figcaption b { display:block; color:var(--ink); font-weight:500; font-size:15px; margin-bottom:2px; }
+
+  /* 鎖定畫面：照 DayFlowLiveActivity / ScheduleWidgetEntryView 的版面 */
+  .two { display:grid; grid-template-columns: 1fr 1.05fr; gap:56px; align-items:center; }
+  .lock { background: #1d1d1f; border-radius: 40px; padding: 26px 18px 30px; color:#fff; }
+  .lock .island { width:fit-content; margin:0 auto; background:#000; border-radius:22px; height:36px; display:flex; align-items:center; gap:70px; padding:0 14px; }
+  .lock .island span { font-size:12px; font-weight:500; }
+  .lock .time { text-align:center; font-size:72px; font-weight:600; line-height:1; margin:30px 0 4px; color:#f2f2f2; letter-spacing:-0.02em; }
+  .lock .date { text-align:center; font-size:15px; color:rgba(255,255,255,.7); margin-bottom:30px; }
+  .la { --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --quiet:#888888; --secondary:#666666;
+        background:var(--canvas); color:var(--ink); border-radius:22px; padding:16px; }
+  @media (prefers-color-scheme: dark) { .la { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --quiet:#777777; --secondary:#999999; } }
+  .la .top { display:flex; align-items:center; gap:12px; }
+  .la .t { font-size:16px; font-weight:500; }
+  .la .r { font-size:12px; color:var(--quiet); }
+  .la .cd { margin-left:auto; font-size:26px; font-weight:600; }
+  .sysbar { height:4px; border-radius:2px; background: color-mix(in srgb, var(--ink) 18%, transparent); margin:12px 0; overflow:hidden; }
+  .sysbar i { display:block; height:100%; width:var(--p, 30%); background:var(--ink); }
+  .la .bottom { display:flex; align-items:center; justify-content:space-between; }
+  .la .bottom span { font-size:12px; color:var(--quiet); }
+  .la .done { background:var(--ink); color:var(--on-ink); border-radius:22px; padding:7px 16px; font-size:13px; font-weight:500; }
+  .widget { width:170px; height:170px; border-radius:24px; background:var(--canvas); color:var(--ink); padding:16px; display:flex; flex-direction:column; border:1px solid var(--border); }
+  .widget .r { font-size:11px; color:var(--quiet); }
+  .widget .t { font-size:15px; font-weight:500; margin-top:4px; line-height:1.3; }
+  .widget .cd { margin-top:auto; font-size:24px; font-weight:300; }
+  .widget .sysbar { margin:6px 0 0; }
+  .ls-row { display:flex; gap:20px; align-items:flex-end; margin-top:24px; }
+  .ls-row .label { font-size:12px; color:var(--quiet); margin-top:10px; text-align:center; }
+
+  /* 連接：照 ConnectMuseSheetView */
+  .connect-card { border:1px solid var(--border); border-radius:32px; padding:22px; }
+  .connect-card .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .connect-card .lbl { font-size:13px; font-weight:500; color:var(--secondary); }
+  .instruction { margin-top:10px; border:1px solid var(--border); border-radius:6px; padding:12px; font-size:14px; line-height:1.6; }
+  .steps { margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+  .steps .lbl { margin-bottom:2px; }
+  .step { display:flex; gap:8px; align-items:flex-start; font-size:14px; line-height:1.55; }
+  .step i { flex:none; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--on-ink); font:600 12px/20px inherit; font-style:normal; text-align:center; font-variant-numeric: tabular-nums; }
+  .more { display:flex; gap:24px; margin-top:28px; font-size:14px; flex-wrap:wrap; }
+  .more a { color:var(--secondary); text-decoration:none; border-bottom:1px solid var(--faint); padding-bottom:2px; }
+
+  /* 用途：照 TimelineRowView */
+  .uses { display:grid; grid-template-columns: 1fr 1fr; gap:28px; margin-top:44px; }
+  .sheet { border:1px solid var(--border); border-radius:18px; padding:18px 22px 10px; }
+  .sheet .cap { font-size:12px; color:var(--quiet); margin-bottom:6px; }
+  .row { display:flex; gap:12px; padding:10px 0; }
+  .row .tm { width:48px; flex:none; text-align:right; padding-top:1px; }
+  .row .tm b { display:block; font-size:14px; font-weight:400; color:var(--quiet); }
+  .row .tm small { display:block; font-size:12px; color:var(--faint); margin-top:2px; }
+  .row .rail { width:6px; flex:none; display:flex; justify-content:center; padding:2px 0; min-height:38px; }
+  .row .rail i { width:1px; background:var(--hairline); }
+  .row.past .rail i { background:var(--border); }
+  .row.now .rail i { width:3px; border-radius:2px; background:var(--accent, var(--indigo)); }
+  .row.now .tm b { color:var(--ink); font-weight:500; } .row.now .tm small { color:var(--secondary); }
+  .row .bd { flex:1; min-width:0; }
+  .row .ti { font-size:17px; line-height:22px; }
+  .row.now .ti { font-weight:600; }
+  .row.past .ti { color:var(--quiet); }
+  .row .nt { font-size:13.5px; color:var(--quiet); margin-top:3px; }
+  .row.past .nt { color:var(--faint); }
+  .row .skip { font-size:12px; color:var(--faint); margin-left:auto; }
+  .gap { display:flex; gap:12px; padding:4px 0; align-items:center; }
+  .gap .sp { width:48px; } .gap .rl { width:6px; display:flex; justify-content:center; } .gap .rl i { width:1px; height:12px; background:var(--hairline); }
+  .gap span { font-size:12px; color:var(--faint); }
+  .hand-strike { position:relative; display:inline-block; }
+
+  /* 設計 */
+  .shots { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; margin-top:44px; justify-items:center; }
+  .shots .phone { width: 250px; border-radius:42px; border-width:7px; }
+
+
+  /* 免費＋下載 */
+  .final { text-align:center; padding:120px 0 96px; }
+  .final .sub { margin-left:auto; margin-right:auto; }
+  .final .ink-btn { margin-top:72px; min-height:52px; padding:0 40px; border-radius:26px; font-size:16px; }
+  footer { border-top:1px solid var(--hairline); }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; height:72px; font-size:13px; color:var(--quiet); gap:16px; flex-wrap:wrap; }
+  footer nav { display:flex; gap:20px; } footer a { text-decoration:none; } footer a:hover { color:var(--ink); }
+
+  @media (max-width: 860px) {
+    :root { --margin: 22px; }
+    header nav a:not(.ink-btn) { display:none; }
+    .hero .wrap, .two { grid-template-columns: 1fr; gap:56px; }
+    .hero .wrap { padding-top:32px; }
+    .stage { flex-direction:column; align-items:center; gap:20px; } .chat { width:100%; max-width:340px; margin-top:0; }
+    .sizes, .shots { grid-template-columns: 1fr; gap:44px; }
+    .uses { grid-template-columns: 1fr; }
+    .count .head { left:var(--margin); right:auto; text-align:left; top:72px; }
+    .count .range { display:none; }
+    section { padding:72px 0; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <h1>從早到晚 DayFlow</h1>
-    <p>極簡 iPhone 今日時程與待辦追蹤應用。可手動匯入 JSON，或授權你的 Muse 每天早上自動寫入當日時程，透過 Widget 與 Live Activity 陪你照表推進。</p>
-    <nav class="links">
-      <a class="nav-card" href="./connect/">
-        <span>連接 Muse 說明頁</span>
-        <span class="sub">/dayflow/connect/</span>
-      </a>
-      <a class="nav-card" href="./json/">
-        <span>手動匯入 JSON 說明頁</span>
-        <span class="sub">/dayflow/json/</span>
-      </a>
-      <a class="nav-card" href="./oauth/consent/">
-        <span>Muse OAuth 2.1 授權確認頁</span>
-        <span class="sub">/dayflow/oauth/consent/</span>
-      </a>
-      <a class="nav-card" href="./privacy/">
-        <span>隱私權政策</span>
-        <span class="sub">/dayflow/privacy/</span>
-      </a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="./assets/icon.png" alt="">從早到晚</a>
+    <nav>
+      <a href="./connect/">連接 AI</a>
+      <a href="./json/">JSON 匯入</a>
+      <a class="ink-btn" href="#download">免費下載</a>
     </nav>
-  </main>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span class="nb">跟你的 AI 說一句，</span><br><span class="nb">今天就排好了。</span></h1>
+        <p class="lede">Muse 這類支援 MCP 的 AI agent，每天早上把時程寫進你的 iPhone。打開就知道現在該做什麼、還剩多久。</p>
+        <div class="actions">
+          <a class="ink-btn" href="#download"><svg class="hand-friend perch" data-friend="sprout" data-seed="import-check" data-size="56"></svg>免費下載</a>
+          <a class="thin-btn" href="#connect">連接你的 AI</a>
+        </div>
+      </div>
+      <div class="stage" id="demo">
+        <div class="chat" aria-hidden="true">
+          <div class="me">幫我排今天，晚上要把簡報整理完</div>
+          <div class="reply num">
+            <div>07:30 早餐</div><div>08:30 讀書：線性代數</div><div>12:00 午餐</div>
+            <div>13:30 寫報告初稿</div><div>17:30 跑步</div><div>20:15 整理明天的簡報</div>
+          </div>
+          <div class="tool"><svg class="hand-todo" data-seed="hero-tool" data-done="true"></svg><code>upsert_daily_schedule</code></div>
+        </div>
+        <div class="phone live" role="img" aria-label="從早到晚的今日時程：已過去的時段被手寫線劃掉，正在進行的「整理明天的簡報」在底部倒數">
+          <div class="screen">
+            <div class="sb num"><span data-clock>20:41</span><i class="island"></i></div>
+            <div class="empty">
+              <svg class="hand-friend" data-friend="sprout" data-seed="schedule-empty" data-size="56"></svg>
+              <b>今天還沒有時程</b>
+              <span class="mini-ink">匯入 JSON</span>
+            </div>
+            <div class="hd"><div><b>今日時程</b><small class="num">尚未匯入</small></div><span>設定</span><span class="plus">+</span></div>
+            <div class="list">
+              <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1">早餐</span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+              <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2">讀書：線性代數</span><div class="nt">第 4 章習題</div></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+              <div class="row past"><div class="tm num"><b>12:00</b><small>13:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b3">午餐</span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+              <div class="row past"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b4">寫報告初稿</span><div class="nt">先把大綱寫完</div></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+              <div class="row past"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b5">跑步</span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+              <div class="row past"><div class="tm num"><b>19:00</b><small>20:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b6">晚餐</span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 15 分鐘</span></div>
+              <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>20:15</b><small>21:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">整理明天的簡報</span><div class="nt">把三張圖表補完</div></div></div>
+            </div>
+            <div class="timer">
+              <i class="grab"></i>
+              <div class="t1"><b>整理明天的簡報</b><span class="num">20:15–21:45</span></div>
+              <div class="cd num" data-cd-short>1:02:14</div>
+              <div class="hand-progress" data-seed="b7" data-fraction="0.31"></div>
+              <div class="t2"><span class="done">完成這段</span><span class="q">跳過</span><span class="q">+10分</span></div>
+            </div>
+            <svg class="hand-tabpill" data-selected="schedule"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="count" id="count">
+    <div class="pin">
+      <div class="layer paper" aria-hidden="false">
+        <div class="range num">20:15–21:45</div>
+        <div class="head"><p class="eyebrow">倒數計時</p><h2>現在該做什麼，<br>還剩多久。</h2></div>
+        <div class="title">整理明天的簡報</div>
+        <div class="digits num" data-cd>1:30:00</div>
+        <div class="memo">把三張圖表補完</div>
+        <div class="next num">22:00 看一集影集</div>
+        <div class="cap"><div class="btn">完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+      </div>
+      <div class="layer ink" aria-hidden="true">
+        <div class="range num">20:15–21:45</div>
+        <div class="head"><p class="eyebrow" style="color:inherit;opacity:.6">倒數計時</p><h2>現在該做什麼，<br>還剩多久。</h2></div>
+        <div class="title">整理明天的簡報</div>
+        <div class="digits num" data-cd>1:30:00</div>
+        <div class="memo">把三張圖表補完</div>
+        <div class="next num">22:00 看一集影集</div>
+        <div class="cap"><div class="btn">完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">一個計時器，三種大小</p>
+      <h2>往上拉放大，往下收成小膠囊。</h2>
+      <div class="sizes">
+        <figure><div class="phone"><img src="./assets/03-mini-light.jpg" alt="小膠囊計時器"></div><figcaption><b>小膠囊</b>邊看時程邊倒數</figcaption></figure>
+        <figure><div class="phone"><img src="./assets/01-normal-light.jpg" alt="底部卡片計時器"></div><figcaption><b>底部卡片</b>完成、跳過、延後 10 分鐘</figcaption></figure>
+        <figure><div class="phone"><img src="./assets/02-full-light.jpg" alt="全螢幕計時器"></div><figcaption><b>全螢幕</b>墨色跟著時間漫過來</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule wrap" style="height:1px;padding:0"></div>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">即時動態與小工具</p>
+        <h2>不用打開 App，<br>鎖定畫面就在倒數。</h2>
+        <p class="sub">做完了，直接在鎖定畫面按「完成」，下一段接著開始。</p>
+        <div class="ls-row">
+          <div><div class="widget"><div class="r num">20:15–21:45</div><div class="t">整理明天的簡報</div><div class="cd num" data-cd-short>1:02:14</div><div class="sysbar" style="--p:31%"><i></i></div></div><div class="label">主畫面小工具</div></div>
+        </div>
+      </div>
+      <div class="lock">
+        <div class="island"><svg class="hand-icon" data-category="work" data-size="15" style="--ink:#fff"></svg><span class="num" data-cd-short>1:02:14</span></div>
+        <div class="time num" data-clock>20:43</div>
+        <div class="date">12 月 12 日 星期六</div>
+        <div class="la">
+          <div class="top">
+            <svg class="hand-icon" data-category="work" data-size="18"></svg>
+            <div><div class="t">整理明天的簡報</div><div class="r num">20:15–21:45</div></div>
+            <div class="cd num" data-cd-short>1:02:14</div>
+          </div>
+          <div class="sysbar" style="--p:31%"><i></i></div>
+          <div class="bottom"><span>看一集影集</span><b class="done">完成</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule wrap" style="height:1px;padding:0"></div>
+
+  <section id="connect">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">連接你的 AI</p>
+        <h2>連接一次，<br>之後每天早上自動排好。</h2>
+        <p class="sub">支援 MCP 與 OAuth 2.1 的 AI agent 都能連。授權只寫你自己的時程。</p>
+        <div class="more"><a href="./connect/">完整連接說明</a><a href="./json/">沒有 MCP？用 JSON 匯入</a></div>
+      </div>
+      <div class="connect-card">
+        <div class="row"><span class="lbl">複製這段指令貼給 Muse</span><button class="pill-btn" id="copy">複製指令</button></div>
+        <div class="instruction" id="instruction">幫我連接從早到晚，照 https://kevinwang0829.github.io/dayflow/connect 的說明設定，之後每天早上把我的時程寫進去。</div>
+        <div class="steps">
+          <span class="lbl">設定步驟</span>
+          <div class="step"><i>1</i>先登入你的「從早到晚」帳號。</div>
+          <div class="step"><i>2</i>複製上方指令貼給你的 Muse。</div>
+          <div class="step"><i>3</i>Muse 讀取說明頁後會提供授權連結，打開連結登入並按下同意即完成連接。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule wrap" style="height:1px;padding:0"></div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">平常的一天，也是辦活動的那天</p>
+      <h2>把流程表交給 AI，<br>每一段都替你倒數。</h2>
+      <div class="uses">
+        <div class="sheet">
+          <div class="cap">平常的一天</div>
+          <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1">早餐</span></div></div>
+          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+          <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2">讀書：線性代數</span><div class="nt">第 4 章習題</div></div></div>
+          <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">寫報告初稿</span><div class="nt">先把大綱寫完</div></div></div>
+          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
+          <div class="row"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">跑步</span></div></div>
+        </div>
+        <div class="sheet">
+          <div class="cap">辦活動的那天</div>
+          <div class="row past"><div class="tm num"><b>14:00</b><small>17:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e1">場佈・彩排</span></div></div>
+          <div class="row past"><div class="tm num"><b>18:00</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e2">來賓報到</span><div class="nt">名牌在 A 桌</div></div></div>
+          <div class="row now" style="--accent:rgb(199,87,128)"><div class="tm num"><b>18:30</b><small>18:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">開場致詞</span><div class="nt">提醒手機靜音</div></div></div>
+          <div class="row"><div class="tm num"><b>18:45</b><small>19:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">第一位講者</span></div></div>
+          <div class="row"><div class="tm num"><b>19:30</b><small>19:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">中場休息</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule wrap" style="height:1px;padding:0"></div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">設計</p>
+      <h2>白紙、黑墨、幾階灰。</h2>
+      <p class="sub">做完的事用手寫線劃掉，顏色只留給正在進行的那一段。深色模式一樣安靜。</p>
+      <div class="shots">
+        <div class="phone"><img src="./assets/01-normal-light.jpg" alt="淺色模式時程"></div>
+        <div class="phone"><img src="./assets/05-normal-dark.jpg" alt="深色模式時程"></div>
+        <div class="phone"><img src="./assets/04-todo-light.jpg" alt="待辦事項"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="final" id="download">
+    <div class="wrap">
+      <h2>完全免費。</h2>
+      <p class="sub">沒有訂閱，沒有內購。</p>
+      <a class="ink-btn" href="#download" data-download><svg class="hand-friend perch" data-friend="cat" data-seed="confirm-import" data-size="56"></svg>在 iPhone 上免費下載</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>從早到晚 DayFlow</span>
+    <nav><a href="./connect/">連接說明</a><a href="./json/">JSON 匯入</a><a href="./privacy/">隱私權政策</a></nav>
+  </div>
+</footer>
+
+<script src="./assets/hand.js"></script>
+<script>
+
+  // 首屏：AI 回你一串文字 → 寫進從早到晚 → 變成會劃掉、會倒數的一天
+  (() => {
+    const demo = document.getElementById('demo'), phone = demo.querySelector('.phone.live'), screen = phone.querySelector('.screen');
+    const fit = () => phone.style.setProperty('--s', phone.clientWidth / 402);
+    fit(); addEventListener('resize', fit);
+    const list = screen.querySelector('.list'), timerTop = 874 - 330;
+    const settle = () => { const now = list.querySelector('.row.now'); list.scrollTop = Math.max(0, now.offsetTop + now.offsetHeight - list.clientHeight + 4); };
+    const date = () => screen.querySelector('.hd small').textContent = '2026-12-12';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { date(); settle(); return; }
+    demo.classList.add('play');
+    const items = [...list.children], chat = demo.querySelectorAll('.chat .me, .chat .reply div, .chat .tool');
+    const at = (ms, fn) => setTimeout(fn, ms);
+    let t = 300;
+    chat.forEach((n, i) => at(t += (i === 0 ? 0 : i === 1 ? 700 : 160), () => n.classList.add('on')));
+    t += 600;
+    at(t, () => { demo.classList.add('filled', 'handed'); date(); settle(); });
+    items.forEach((n, i) => at(t + 200 + i * 70, () => n.classList.add('on')));
+    t += 200 + items.length * 70 + 300;
+    list.querySelectorAll('.hand-strike').forEach((n, i) => at(t + i * 260, () => n.classList.add('struck')));
+    t += list.querySelectorAll('.hand-strike').length * 260 + 200;
+    at(t, () => demo.classList.add('timing'));
+  })();
+
+  // 倒數段落：捲動就是時間流逝，墨色照全螢幕計時器的方式從左邊漫過來
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+  const count = document.getElementById('count'), TOTAL = 90 * 60;
+  function onScroll() {
+    const r = count.getBoundingClientRect(), span = count.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / span, 0), 1);
+    count.style.setProperty('--fill', (p * 100).toFixed(2) + '%');
+    count.querySelectorAll('[data-cd]').forEach(n => n.textContent = fmt(TOTAL * (1 - p)));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 鎖定畫面與小工具：真的在倒數
+  const end = Date.now() + (62 * 60 + 14) * 1000;
+  setInterval(() => { document.querySelectorAll('[data-cd-short]').forEach(n => n.textContent = fmt((end - Date.now()) / 1000)); }, 1000);
+
+  document.getElementById('copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(document.getElementById('instruction').textContent.trim()); } catch {}
+    e.target.textContent = '已複製'; setTimeout(() => e.target.textContent = '複製指令', 2000);
+  });
+</script>
 </body>
 </html>
