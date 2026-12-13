@@ -106,7 +106,7 @@
 
   // <svg class="hand-friend" data-friend="sprout" data-seed="..." data-size="56">
   function drawFriend(svg) {
-    const name = svg.dataset.friend, side = +svg.dataset.size, seed = stableSeed(svg.dataset.seed);
+    const name = svg.dataset.friend, side = +svg.dataset.size, raw = svg.dataset.seed || "", seed = /^[0-9]+$/.test(raw) ? BigInt(raw) : stableSeed(raw);
     svg.setAttribute('width', side); svg.setAttribute('height', side); svg.setAttribute('viewBox', `0 0 ${side} ${side}`);
     svg.setAttribute('aria-hidden', 'true'); svg.style.overflow = 'visible';
     const g = el('g', {}); svg.appendChild(g);

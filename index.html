@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://kevinwang0829.github.io/dayflow/assets/01-normal-light.jpg">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="./assets/icon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="./assets/icon.png">
 <style>
   :root {
@@ -48,6 +49,7 @@
   header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
   header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
   .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand picture { display:flex; }
   .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
   header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
   header nav a { text-decoration:none; }
@@ -94,6 +96,7 @@
   .screen .hand-strike.struck svg, #demo:not(.play) .screen .hand-strike svg { clip-path: inset(0 0 0 0); }
   .screen .empty { position:absolute; left:0; right:0; top:0; bottom:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; transition: opacity .35s ease; }
   .screen .empty b { font-size:16px; font-weight:500; }
+  .screen .empty .mini-quiet { font-size:13px; color:var(--quiet); height:44px; padding:0 8px; display:flex; align-items:center; margin-top:-12px; }
   .screen .empty .mini-ink { width:180px; height:44px; border-radius:22px; background:var(--ink); color:var(--on-ink); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:500; margin-top:4px; }
   #demo:not(.play) .screen .empty, #demo.filled .screen .empty { opacity:0; }
   .screen .timer { position:absolute; left:0; right:0; bottom:0; height:330px; background:var(--canvas); border:1px solid var(--hairline); border-bottom:0; border-radius:28px 28px 0 0;
@@ -122,13 +125,16 @@
   .count .layer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   .count .layer.paper { background:var(--canvas); color:var(--ink); }
   .count .layer.ink { background:var(--ink); color:var(--on-ink); clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0); }
-  .count .range { position:absolute; top:84px; left:var(--margin); font-size:13px; opacity:.6; }
+  /* 全螢幕：時間置中在名稱正上方，目前這段的小夥伴趴在「完成這段」上緣（MorphingTimerView）*/
+  .count .range { font-size:15px; opacity:.55; margin-bottom:10px; }
   .count .title { font-size: clamp(20px, 2.4vw, 26px); font-weight:500; }
   .count .digits { font-size: clamp(76px, 15vw, 176px); font-weight:600; line-height:1.05; margin:8px 0 10px; letter-spacing:-0.02em; }
   .count .memo { font-size:15px; opacity:.78; }
   .count .next { font-size:14px; opacity:.6; margin-top:8px; }
   .count .cap { position:absolute; bottom:54px; left:50%; transform:translateX(-50%); width:min(560px, calc(100% - 56px)); }
-  .count .cap .btn { height:52px; border-radius:26px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:500; }
+  .count .cap .btn .perch { position:absolute; top:-42px; left:calc(22% - 28px); pointer-events:none; }
+  .count .ink .ink-fill { fill:var(--on-ink); } .count .ink .paper-fill { fill:var(--ink); }
+  .count .cap .btn { position:relative; height:52px; border-radius:26px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:500; }
   .count .paper .cap .btn { background:var(--ink); color:var(--on-ink); }
   .count .ink .cap .btn { background:var(--on-ink); color:var(--ink); }
   .count .cap .quiet { display:flex; justify-content:center; gap:24px; font-size:13px; opacity:.6; margin-top:14px; }
@@ -141,30 +147,16 @@
   .sizes figcaption { font-size:14px; color:var(--secondary); text-align:center; }
   .sizes figcaption b { display:block; color:var(--ink); font-weight:500; font-size:15px; margin-bottom:2px; }
 
-  /* 鎖定畫面：照 DayFlowLiveActivity / ScheduleWidgetEntryView 的版面 */
+  /* 鎖定畫面與小工具：卡片是用 App 的 WidgetCardView 直接渲染的圖；動態島照 DayFlowLiveActivity 的 compact 版面 */
   .two { display:grid; grid-template-columns: 1fr 1.05fr; gap:56px; align-items:center; }
-  .lock { background: #1d1d1f; border-radius: 40px; padding: 26px 18px 30px; color:#fff; }
-  .lock .island { width:fit-content; margin:0 auto; background:#000; border-radius:22px; height:36px; display:flex; align-items:center; gap:70px; padding:0 14px; }
+  .lock { background: #1d1d1f; border-radius: 40px; padding: 26px 16px 22px; color:#fff; }
+  .lock .island { width:fit-content; margin:0 auto; background:#000; border-radius:22px; height:36px; display:flex; align-items:center; gap:72px; padding:0 12px 0 10px; }
   .lock .island span { font-size:12px; font-weight:500; }
+  .lock .island .ink-fill { fill:#fff; } .lock .island .paper-fill { fill:#000; }
   .lock .time { text-align:center; font-size:72px; font-weight:600; line-height:1; margin:30px 0 4px; color:#f2f2f2; letter-spacing:-0.02em; }
-  .lock .date { text-align:center; font-size:15px; color:rgba(255,255,255,.7); margin-bottom:30px; }
-  .la { --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --quiet:#888888; --secondary:#666666;
-        background:var(--canvas); color:var(--ink); border-radius:22px; padding:16px; }
-  @media (prefers-color-scheme: dark) { .la { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --quiet:#777777; --secondary:#999999; } }
-  .la .top { display:flex; align-items:center; gap:12px; }
-  .la .t { font-size:16px; font-weight:500; }
-  .la .r { font-size:12px; color:var(--quiet); }
-  .la .cd { margin-left:auto; font-size:26px; font-weight:600; }
-  .sysbar { height:4px; border-radius:2px; background: color-mix(in srgb, var(--ink) 18%, transparent); margin:12px 0; overflow:hidden; }
-  .sysbar i { display:block; height:100%; width:var(--p, 30%); background:var(--ink); }
-  .la .bottom { display:flex; align-items:center; justify-content:space-between; }
-  .la .bottom span { font-size:12px; color:var(--quiet); }
-  .la .done { background:var(--ink); color:var(--on-ink); border-radius:22px; padding:7px 16px; font-size:13px; font-weight:500; }
-  .widget { width:170px; height:170px; border-radius:24px; background:var(--canvas); color:var(--ink); padding:16px; display:flex; flex-direction:column; border:1px solid var(--border); }
-  .widget .r { font-size:11px; color:var(--quiet); }
-  .widget .t { font-size:15px; font-weight:500; margin-top:4px; line-height:1.3; }
-  .widget .cd { margin-top:auto; font-size:24px; font-weight:300; }
-  .widget .sysbar { margin:6px 0 0; }
+  .lock .date { text-align:center; font-size:15px; color:rgba(255,255,255,.7); margin-bottom:28px; }
+  .lock img { display:block; width:100%; height:auto; }
+  .widget-shot { display:block; width:170px; height:170px; border-radius:22px; box-shadow: 0 0 0 1px var(--border); }
   .ls-row { display:flex; gap:20px; align-items:flex-end; margin-top:24px; }
   .ls-row .label { font-size:12px; color:var(--quiet); margin-top:10px; text-align:center; }
 
@@ -227,7 +219,6 @@
     .sizes, .shots { grid-template-columns: 1fr; gap:44px; }
     .uses { grid-template-columns: 1fr; }
     .count .head { left:var(--margin); right:auto; text-align:left; top:72px; }
-    .count .range { display:none; }
     section { padding:72px 0; }
   }
 </style>
@@ -236,7 +227,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="./assets/icon.png" alt="">從早到晚</a>
+    <a class="brand" href="#"><picture><source srcset="./assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/icon.png" alt=""></picture>從早到晚</a>
     <nav>
       <a href="./connect/">連接 AI</a>
       <a href="./json/">JSON 匯入</a>
@@ -271,7 +262,7 @@
             <div class="empty">
               <svg class="hand-friend" data-friend="sprout" data-seed="schedule-empty" data-size="56"></svg>
               <b>今天還沒有時程</b>
-              <span class="mini-ink">匯入 JSON</span>
+              <span class="mini-ink">連接 Muse</span><span class="mini-quiet">匯入 JSON</span>
             </div>
             <div class="hd"><div><b>今日時程</b><small class="num">尚未匯入</small></div><span>設定</span><span class="plus">+</span></div>
             <div class="list">
@@ -306,22 +297,22 @@
   <div class="count" id="count">
     <div class="pin">
       <div class="layer paper" aria-hidden="false">
-        <div class="range num">20:15–21:45</div>
         <div class="head"><p class="eyebrow">倒數計時</p><h2>現在該做什麼，<br>還剩多久。</h2></div>
+        <div class="range num">20:15–21:45</div>
         <div class="title">整理明天的簡報</div>
         <div class="digits num" data-cd>1:30:00</div>
         <div class="memo">把三張圖表補完</div>
         <div class="next num">22:00 看一集影集</div>
-        <div class="cap"><div class="btn">完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg>完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
       </div>
       <div class="layer ink" aria-hidden="true">
-        <div class="range num">20:15–21:45</div>
         <div class="head"><p class="eyebrow" style="color:inherit;opacity:.6">倒數計時</p><h2>現在該做什麼，<br>還剩多久。</h2></div>
+        <div class="range num">20:15–21:45</div>
         <div class="title">整理明天的簡報</div>
         <div class="digits num" data-cd>1:30:00</div>
         <div class="memo">把三張圖表補完</div>
         <div class="next num">22:00 看一集影集</div>
-        <div class="cap"><div class="btn">完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg>完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
       </div>
     </div>
   </div>
@@ -345,24 +336,22 @@
       <div>
         <p class="eyebrow">即時動態與小工具</p>
         <h2>不用打開 App，<br>鎖定畫面就在倒數。</h2>
-        <p class="sub">做完了，直接在鎖定畫面按「完成」，下一段接著開始。</p>
+        <p class="sub">小夥伴跟著這一段換，背景跟著時間從早晨走到深夜。</p>
         <div class="ls-row">
-          <div><div class="widget"><div class="r num">20:15–21:45</div><div class="t">整理明天的簡報</div><div class="cd num" data-cd-short>1:02:14</div><div class="sysbar" style="--p:31%"><i></i></div></div><div class="label">主畫面小工具</div></div>
+          <div>
+            <picture>
+              <source srcset="./assets/widget-small-dark.png" media="(prefers-color-scheme: dark)">
+              <img class="widget-shot" src="./assets/widget-small-light.png" alt="主畫面小工具：整理明天的簡報，倒數 1:02:14，豆芽站在進度線尾端，背景是月亮和星星">
+            </picture>
+            <div class="label">主畫面小工具</div>
+          </div>
         </div>
       </div>
       <div class="lock">
-        <div class="island"><svg class="hand-icon" data-category="work" data-size="15" style="--ink:#fff"></svg><span class="num" data-cd-short>1:02:14</span></div>
+        <div class="island"><svg class="hand-friend" data-friend="sprout" data-seed="7" data-size="22"></svg><span class="num" data-cd-short>1:02:14</span></div>
         <div class="time num" data-clock>20:43</div>
         <div class="date">12 月 12 日 星期六</div>
-        <div class="la">
-          <div class="top">
-            <svg class="hand-icon" data-category="work" data-size="18"></svg>
-            <div><div class="t">整理明天的簡報</div><div class="r num">20:15–21:45</div></div>
-            <div class="cd num" data-cd-short>1:02:14</div>
-          </div>
-          <div class="sysbar" style="--p:31%"><i></i></div>
-          <div class="bottom"><span>看一集影集</span><b class="done">完成</b></div>
-        </div>
+        <img src="./assets/live-activity-night.png" alt="鎖定畫面的即時動態：整理明天的簡報，倒數 1:02:14，接著 22:00 看一集影集">
       </div>
     </div>
   </section>
