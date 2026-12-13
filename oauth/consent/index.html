@@ -145,26 +145,78 @@
       errorMsg.classList.remove("hidden");
     }
 
+    const STORE_KEY = "dayflow.oauth.authorization_id";
     const params = new URLSearchParams(window.location.search);
-    const authorizationId = params.get("authorization_id");
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
+    // 第三方登入回來時，Supabase 把錯誤放在網址（query 或 hash）上。先讀出來，不然只會看到又回到登入畫面。
+    const providerError = params.get("error_description") || hash.get("error_description")
+      || params.get("error") || hash.get("error");
+
+    // authorization_id：網址優先；Apple / Google 跳轉回來若沒帶回，從 sessionStorage 還原。
+    let authorizationId = params.get("authorization_id");
+    let restoredFromStorage = false;
+    if (authorizationId) {
+      sessionStorage.setItem(STORE_KEY, authorizationId);
+    } else {
+      authorizationId = sessionStorage.getItem(STORE_KEY);
+      restoredFromStorage = Boolean(authorizationId);
+    }
+    if (restoredFromStorage) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("authorization_id", authorizationId);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    function cleanUrl() {
+      const url = new URL(window.location.href);
+      ["error", "error_code", "error_description", "code"].forEach((k) => url.searchParams.delete(k));
+      history.replaceState(null, "", url.pathname + url.search);
+    }
 
     if (!authorizationId) {
-      subtitle.textContent = "缺少 authorization_id 參數";
-      showError("請從 Muse 產生的 OAuth 授權連結開啟這個頁面。");
+      subtitle.textContent = "授權請求遺失（缺少 authorization_id）";
+      showError(providerError
+        ? `登入沒有完成：${providerError}。授權請求也已遺失，請回到 Muse 重新發起連接。`
+        : "請從 Muse 產生的 OAuth 授權連結開啟這個頁面。");
     } else if (!SUPABASE_URL || !SUPABASE_KEY) {
       subtitle.textContent = "GitHub Pages 公開設定尚未填入";
       showError("請在 GitHub Repository Variable 設定 SUPABASE_PUBLISHABLE_KEY（或於 docs/config.js 填入公開 publishable key）。");
     } else {
-      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { detectSessionInUrl: true, persistSession: true },
+      });
+      const returningFromProvider = sessionStorage.getItem(STORE_KEY + ".pending") === "1";
+
+      // 等 supabase-js 處理完網址上的登入結果（token 或 code）再判斷，不在初始化前就讀 session。
+      async function currentSession() {
+        if (typeof supabase.auth.initialize === "function") {
+          await supabase.auth.initialize();
+        }
+        const { data, error } = await supabase.auth.getSession();
+        return { session: data?.session || null, error };
+      }
 
       async function boot() {
-        const { data: sessionData } = await supabase.auth.getSession();
-        if (!sessionData?.session) {
+        const { session, error: sessionError } = await currentSession();
+        if (!session) {
           subtitle.textContent = "步驟 1：登入你的「從早到晚」帳號";
           loginView.classList.remove("hidden");
           consentView.classList.add("hidden");
+          if (providerError) {
+            showError(`登入沒有完成（第三方登入回傳錯誤）：${providerError}`);
+          } else if (sessionError) {
+            showError(`登入後無法建立工作階段：${sessionError.message}`);
+          } else if (returningFromProvider) {
+            showError("登入回來了，但沒有拿到登入狀態（session 沒有回來）。請再試一次。");
+          }
+          sessionStorage.removeItem(STORE_KEY + ".pending");
+          cleanUrl();
           return;
         }
+        sessionStorage.removeItem(STORE_KEY + ".pending");
+        cleanUrl();
+        errorMsg.classList.add("hidden");
 
         loginView.classList.add("hidden");
         subtitle.textContent = "步驟 2：確認是否允許這個 Muse 存取你的時程";
@@ -173,7 +225,7 @@
 
         const { data: details, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
         if (error || !details) {
-          showError(error?.message || "無法取得 OAuth 授權請求內容，請重新由 Muse 發起授權。");
+          showError(`已登入，但授權請求無效或已過期：${error?.message || "沒有取得授權內容"}。請回到 Muse 重新發起連接。`);
           return;
         }
 
@@ -192,21 +244,29 @@
         consentView.classList.remove("hidden");
       }
 
-      document.getElementById("apple-btn").addEventListener("click", async () => {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: "apple",
-          options: { redirectTo: window.location.href },
-        });
-        if (error) showError(error.message);
-      });
+      // 回到這一頁時一定帶著 authorization_id；同時存一份在 sessionStorage 當備援。
+      function returnUrl() {
+        const url = new URL(window.location.origin + window.location.pathname);
+        url.searchParams.set("authorization_id", authorizationId);
+        return url.toString();
+      }
 
-      document.getElementById("google-btn").addEventListener("click", async () => {
+      async function signInWith(provider) {
+        errorMsg.classList.add("hidden");
+        sessionStorage.setItem(STORE_KEY, authorizationId);
+        sessionStorage.setItem(STORE_KEY + ".pending", "1");
         const { error } = await supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.href },
+          provider,
+          options: { redirectTo: returnUrl() },
         });
-        if (error) showError(error.message);
-      });
+        if (error) {
+          sessionStorage.removeItem(STORE_KEY + ".pending");
+          showError(`無法開始登入：${error.message}`);
+        }
+      }
+
+      document.getElementById("apple-btn").addEventListener("click", () => signInWith("apple"));
+      document.getElementById("google-btn").addEventListener("click", () => signInWith("google"));
 
       document.getElementById("email-form").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -230,6 +290,7 @@
           showError(error?.message || "同意授權失敗，請再試一次。");
           return;
         }
+        sessionStorage.removeItem(STORE_KEY);
         window.location.href = data.redirect_url;
       });
 
@@ -239,6 +300,7 @@
           showError(error?.message || "拒絕授權失敗。");
           return;
         }
+        sessionStorage.removeItem(STORE_KEY);
         window.location.href = data.redirect_url;
       });
 
