@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>它是怎麼運作的 — 從早到晚 DayFlow</title>
+<meta name="description" content="Muse 是什麼、JSON 是什麼、MCP 是什麼，以及從早到晚怎麼把 AI 排好的時程送到你的 iPhone。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --secondary:#666666; --quiet:#888888;
+    --faint:#bbbbbb; --hairline:#eeeeee; --border:#dddddd; --chip:#f2f2f2;
+    --margin: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --secondary:#999999; --quiet:#777777;
+            --faint:#444444; --hairline:#222222; --border:#2e2e2e; --chip:#161616; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--canvas); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--margin); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
+
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1080px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand picture { display:flex; }
+  .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
+  header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
+  header nav a { text-decoration:none; }
+  header nav a:hover, header nav a[aria-current] { color:var(--ink); }
+
+  .intro { padding: 56px 0 24px; }
+  h1 { font-size: clamp(30px, 4.4vw, 42px); line-height:1.2; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .lede { font-size:17px; line-height:1.75; color:var(--secondary); margin:18px 0 0; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+  .toc a { display:inline-flex; align-items:center; height:34px; padding:0 14px; border:1px solid var(--border); border-radius:17px;
+           font-size:13px; text-decoration:none; color:var(--secondary); }
+  .toc a:hover { color:var(--ink); border-color:var(--faint); }
+
+  section { padding: 56px 0; border-top:1px solid var(--hairline); scroll-margin-top: 64px; }
+  .eyebrow { font-size:13px; color:var(--quiet); margin:0 0 10px; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height:1.3; font-weight:600; margin:0; display:flex; align-items:flex-end; gap:12px; }
+  h2 svg { flex:none; margin-bottom:-4px; }
+  h3 { font-size:16px; font-weight:600; margin:28px 0 0; }
+  p { font-size:16px; line-height:1.8; color:var(--secondary); margin:14px 0 0; }
+  p strong, li strong { color:var(--ink); font-weight:500; }
+  ul { margin:14px 0 0; padding-left:1.2em; color:var(--secondary); font-size:16px; line-height:1.8; }
+
+  /* 流程：你 → AI → 雲端 → iPhone */
+  .flow { display:grid; grid-template-columns: repeat(4, 1fr); gap:0; margin-top:36px; }
+  .stop { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 6px; }
+  .stop .dot { width:46px; height:46px; border-radius:50%; border:1px solid var(--ink); display:flex; align-items:center; justify-content:center;
+               font-size:15px; font-weight:600; background:var(--canvas); position:relative; z-index:1; font-variant-numeric: tabular-nums; }
+  .stop:first-child .dot { background:var(--ink); color:var(--on-ink); }
+  .stop::before { content:""; position:absolute; top:23px; left:-50%; width:100%; height:1px; background:var(--ink); }
+  .stop:first-child::before { display:none; }
+  .stop b { display:block; margin-top:14px; font-size:15px; font-weight:500; }
+  .stop span { display:block; margin-top:4px; font-size:13px; line-height:1.6; color:var(--quiet); }
+
+  .card { margin-top:22px; border:1px solid var(--border); border-radius:18px; padding:18px 20px; }
+  .card .cap { font-size:12px; color:var(--quiet); margin-bottom:10px; }
+  .bubble { font-size:14.5px; line-height:1.6; background:var(--chip); border-radius:14px; padding:10px 14px; width:fit-content; max-width:100%; }
+  .bubble.me { margin-left:auto; }
+  .bubble + .bubble { margin-top:10px; }
+  pre { margin:0; white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; line-height:1.7; }
+  pre .k { color:var(--ink); } pre .v { color:var(--secondary); }
+  .gloss { display:grid; grid-template-columns: max-content 1fr; gap:6px 16px; margin-top:16px; font-size:14px; line-height:1.6; }
+  .gloss dt { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; color:var(--ink); }
+  .gloss dd { margin:0; color:var(--secondary); }
+
+  .compare { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:22px; }
+  .compare .card { margin-top:0; }
+  .compare b { display:block; font-size:15px; font-weight:500; margin-bottom:6px; }
+  .compare p { font-size:14px; margin:0; line-height:1.7; }
+
+  .steps { counter-reset: s; list-style:none; padding:0; margin:22px 0 0; }
+  .steps li { counter-increment: s; display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--hairline); color:var(--secondary); font-size:15.5px; line-height:1.7; }
+  .steps li:last-child { border-bottom:0; }
+  .steps li::before { content: counter(s); flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%; background:var(--ink); color:var(--on-ink);
+                      font-size:12px; font-weight:600; line-height:22px; text-align:center; font-variant-numeric: tabular-nums; }
+
+  details { border-top:1px solid var(--hairline); padding:16px 0; }
+  details:last-of-type { border-bottom:1px solid var(--hairline); }
+  summary { cursor:pointer; font-size:16px; font-weight:500; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--quiet); font-weight:300; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  details p { margin-top:10px; font-size:15px; }
+
+  .next { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .ink-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 24px; background:var(--ink); color:var(--on-ink);
+             border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+  .thin-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; border:1px solid var(--faint);
+              border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+
+  footer { border-top:1px solid var(--hairline); margin-top:40px; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; min-height:72px; font-size:13px; color:var(--quiet); gap:16px; flex-wrap:wrap; max-width:1080px; }
+  footer nav { display:flex; gap:20px; } footer a { text-decoration:none; } footer a:hover { color:var(--ink); }
+
+  @media (max-width: 640px) {
+    :root { --margin: 22px; }
+    header nav a.hide-sm { display:none; }
+    .flow { grid-template-columns: 1fr; gap:0; }
+    .stop { flex-direction:row; align-items:flex-start; text-align:left; gap:14px; padding:0 0 22px; }
+    .stop::before { top:-50%; left:23px; width:1px; height:100%; }
+    .stop b { margin-top:2px; }
+    .compare { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/icon.png" alt=""></picture>從早到晚</a>
+    <nav>
+      <a href="./" aria-current="page">運作原理</a>
+      <a class="hide-sm" href="../connect/">連接 AI</a>
+      <a class="hide-sm" href="../json/">JSON 匯入</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>它是怎麼運作的</h1>
+    <p class="lede">你跟 AI 說今天要做什麼，AI 幫你排好，時程就出現在你的 iPhone 上。這一頁用白話說明中間發生的事，還有幾個你可能會看到的名詞。</p>
+    <nav class="toc" aria-label="這一頁的內容">
+      <a href="#flow">整個流程</a>
+      <a href="#muse">Muse 是什麼</a>
+      <a href="#json">JSON 是什麼</a>
+      <a href="#mcp">MCP 是什麼</a>
+      <a href="#safety">安全嗎</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+  </div>
+
+  <section id="flow">
+    <p class="eyebrow">整個流程</p>
+    <h2>從你說一句話，到 iPhone 開始倒數</h2>
+    <div class="flow">
+      <div class="stop"><div class="dot">1</div><div><b>你說</b><span>「今天九點開會，下午要寫報告，晚上去運動。」</span></div></div>
+      <div class="stop"><div class="dot">2</div><div><b>AI 排好</b><span>Muse 把它排成一段一段的時程</span></div></div>
+      <div class="stop"><div class="dot">3</div><div><b>透過 MCP 寫入</b><span>以 JSON 格式存進你的從早到晚帳號</span></div></div>
+      <div class="stop"><div class="dot">4</div><div><b>iPhone 顯示</b><span>App、小工具、鎖定畫面一起更新並倒數</span></div></div>
+    </div>
+    <p>你只需要做第 1 步。第 2 到第 4 步是 AI 和從早到晚自己完成的，不用複製貼上，也不用自己輸入時間。</p>
+  </section>
+
+  <section id="muse">
+    <p class="eyebrow">名詞一</p>
+    <h2><svg class="hand-friend" data-friend="sprout" data-seed="learn-muse" data-size="44"></svg>Muse 是什麼</h2>
+    <p><strong>Muse 是一個 AI 助理</strong>，你可以像跟人聊天一樣跟它說話。它不只會回答問題，還能幫你「動手做事」，例如把排好的時程直接寫進從早到晚。</p>
+    <div class="card">
+      <div class="cap">像這樣跟它說</div>
+      <div class="bubble me">明天早上九點開會到十點半，中午跟同事吃飯，下午留兩個小時寫報告，晚上七點去健身房。</div>
+      <div class="bubble">好，我幫你排好了，已經寫進從早到晚。</div>
+    </div>
+    <p>從早到晚是一個獨立的 App，不屬於 Muse。只要是支援 MCP 的 AI 助理（下面會說明 MCP），都可以用同樣的方式連上從早到晚。</p>
+  </section>
+
+  <section id="json">
+    <p class="eyebrow">名詞二</p>
+    <h2><svg class="hand-friend" data-friend="cat" data-seed="learn-json" data-size="44"></svg>JSON 是什麼</h2>
+    <p><strong>JSON 是一種寫資料的格式</strong>，人看得懂，程式也讀得懂。你可以把它想成一張填好的表格：每一格都有固定的名字和內容。</p>
+    <p>AI 排好的時程，就是用 JSON 交給從早到晚的。一段「早上九點開會」寫成 JSON 長這樣：</p>
+    <div class="card">
+      <div class="cap">一段時程的 JSON</div>
+<pre>{
+  <span class="k">"start"</span>: <span class="v">"09:00"</span>,
+  <span class="k">"end"</span>: <span class="v">"10:30"</span>,
+  <span class="k">"title"</span>: <span class="v">"週會"</span>,
+  <span class="k">"category"</span>: <span class="v">"work"</span>,
+  <span class="k">"note"</span>: <span class="v">"帶上週的數字"</span>
+}</pre>
+      <dl class="gloss">
+        <dt>start / end</dt><dd>開始和結束的時間</dd>
+        <dt>title</dt><dd>這段要做什麼</dd>
+        <dt>category</dt><dd>分類：工作、用餐、運動、休息……App 會依分類換上不同的小夥伴</dd>
+        <dt>note</dt><dd>備註，可以留空</dd>
+      </dl>
+    </div>
+    <p>格式固定，所以不管是哪個 AI 寫的，從早到晚都看得懂；如果有格式錯誤（例如結束時間比開始還早），從早到晚會直接拒絕，不會把奇怪的時程放進你的 App。</p>
+    <p>你平常不需要碰 JSON。只有在你的 AI 不支援 MCP 時，才需要請它產生 JSON、再手動匯入，做法在 <a href="../json/">JSON 匯入說明</a>。</p>
+  </section>
+
+  <section id="mcp">
+    <p class="eyebrow">名詞三</p>
+    <h2><svg class="hand-friend" data-friend="snail" data-seed="learn-mcp" data-size="44"></svg>MCP 是什麼</h2>
+    <p><strong>MCP（Model Context Protocol）是讓 AI 使用外部工具的共同規格。</strong>就像各種電器都用同一種插座，只要 AI 和 App 都支援 MCP，AI 就知道這個 App 能做哪些事、該怎麼做。</p>
+    <p>從早到晚透過 MCP 只提供兩件事給 AI：</p>
+    <ul>
+      <li><strong>寫入某一天的時程</strong>（<code>upsert_daily_schedule</code>）：AI 排好後，用這個存進你的帳號。</li>
+      <li><strong>讀取某一天的時程</strong>（<code>get_daily_schedule</code>）：讓 AI 知道你今天已經排了什麼，方便幫你調整。</li>
+    </ul>
+    <p>AI 不能透過 MCP 做這兩件事以外的事，例如看你的其他資料、刪除你的帳號。</p>
+    <div class="compare">
+      <div class="card"><b>有 MCP</b><p>跟 AI 說一句，它自己寫進從早到晚。每天早上都可以這樣做。</p></div>
+      <div class="card"><b>沒有 MCP</b><p>請 AI 產生 JSON，你複製後在 App 裡「匯入 JSON」。多一個步驟，結果一樣。</p></div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <p class="eyebrow">連接的時候</p>
+    <h2><svg class="hand-friend" data-friend="sleeper" data-seed="learn-safety" data-size="44"></svg>安全嗎</h2>
+    <p>第一次連接時，AI 會給你一個連結，打開後是從早到晚的授權頁：</p>
+    <ol class="steps">
+      <li>用你在 App 裡用的同一種方式登入（Apple、Google 或 Email）。</li>
+      <li>確認畫面寫的是你要連的 AI，按「同意連接」。</li>
+      <li>從早到晚發給那個 AI 一把只對應你帳號的鑰匙，之後它每天都用這把鑰匙讀寫你的時程。</li>
+    </ol>
+    <p>整個過程中，<strong>AI 不會知道你的密碼</strong>，你也不用把任何帳號資訊貼給 AI。每個 AI 拿到的鑰匙只能碰你自己的時程，碰不到別人的。</p>
+    <p>時程存在從早到晚的雲端，讓你的 iPhone、小工具和鎖定畫面都能拿到最新的內容。詳細內容請看 <a href="../privacy/">隱私權政策</a>。</p>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">常見問題</p>
+    <h2>你可能還想知道</h2>
+    <div style="margin-top:22px">
+      <details>
+        <summary>一定要用 Muse 嗎？</summary>
+        <p>不用。任何支援 MCP 的 AI 助理都可以連；不支援 MCP 的 AI，也可以用 JSON 匯入。</p>
+      </details>
+      <details>
+        <summary>AI 每天都會自動幫我排嗎？</summary>
+        <p>要看你怎麼跟 AI 約定。你可以每天早上跟它說一次，或請它每天固定時間幫你排。從早到晚只負責接收和顯示，不會主動去找 AI。</p>
+      </details>
+      <details>
+        <summary>AI 寫入之後，我的 iPhone 要多久才會更新？</summary>
+        <p>App 開著時會馬上更新。App 沒開的時候，小工具最晚約半小時會自己去拿新的時程。</p>
+      </details>
+      <details>
+        <summary>我已經在 App 裡打勾、延後的時段，會被 AI 蓋掉嗎？</summary>
+        <p>你在 App 裡的完成、跳過、延後會另外記錄，AI 重新寫入同一天的時程時，代辦事項已經打勾的也會保留。</p>
+      </details>
+      <details>
+        <summary>不想讓 AI 再寫入了怎麼辦？</summary>
+        <p>直接跟 AI 說不用再排，或在 AI 的設定裡移除從早到晚的連接即可。你在從早到晚裡的時程不會因此消失。</p>
+      </details>
+    </div>
+    <div class="next">
+      <a class="ink-btn" href="../connect/">開始連接你的 AI</a>
+      <a class="thin-btn" href="../json/">改用 JSON 匯入</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>從早到晚 DayFlow</span>
+    <nav><a href="../">首頁</a><a href="../connect/">連接說明</a><a href="../json/">JSON 匯入</a><a href="../privacy/">隱私權政策</a></nav>
+  </div>
+</footer>
+
+<script src="../assets/hand.js"></script>
+</body>
+</html>
