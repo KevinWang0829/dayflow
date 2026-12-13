@@ -221,7 +221,7 @@
         loginView.classList.add("hidden");
         subtitle.textContent = "步驟 2：確認是否允許這個 Muse 存取你的時程";
         document.getElementById("user-email").textContent =
-          sessionData.session.user.email || sessionData.session.user.id;
+          session.user.email || session.user.id;
 
         const { data: details, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
         if (error || !details) {
@@ -278,7 +278,11 @@
           showError(error.message);
           return;
         }
-        await boot();
+        try {
+          await boot();
+        } catch (err) {
+          showError(`頁面發生錯誤：${err?.message || err}`);
+        }
       });
 
       document.getElementById("approve-btn").addEventListener("click", async () => {
@@ -304,7 +308,13 @@
         window.location.href = data.redirect_url;
       });
 
-      await boot();
+      // 任何沒預料到的錯誤都顯示出來，不要停在半路沒有反應。
+      try {
+        await boot();
+      } catch (err) {
+        console.error(err);
+        showError(`頁面發生錯誤：${err?.message || err}。請重新整理，或回到 Muse 重新發起連接。`);
+      }
     }
   </script>
 </body>
