@@ -196,13 +196,22 @@
   .gap { display:flex; gap:12px; padding:4px 0; align-items:center; }
   .gap .sp { width:48px; } .gap .rl { width:6px; display:flex; justify-content:center; } .gap .rl i { width:1px; height:12px; background:var(--hairline); }
   .gap span { font-size:12px; color:var(--faint); }
+  .todos { margin-top:12px; padding-top:14px; border-top:1px solid var(--hairline); }
+  .todos .grp { font-size:12px; color:var(--quiet); margin:14px 0 2px; } .todos .grp:first-child { margin-top:0; }
+  .todo { display:flex; align-items:center; gap:12px; padding:10px 0; }
+  .todo + .todo { border-top:1px solid var(--hairline); margin-left:30px; padding-left:0; }
+  .todo + .todo svg { margin-left:-30px; }
+  .todo .tt { flex:1; min-width:0; font-size:15px; line-height:20px; }
+  .todo.done .tt { color:var(--quiet); }
+  .todo .cat { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--quiet); flex:none; }
+  .todo .cat i { width:4px; height:4px; border-radius:50%; background:var(--dot); opacity:.85; }
+  .todo.done .cat i { opacity:.3; }
   .hand-strike { position:relative; display:inline-block; }
 
   /* 設計 */
   .shots { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; margin-top:44px; justify-items:center; }
   .shots .phone { width: 250px; border-radius:42px; border-width:7px; }
   .shots.pair { grid-template-columns: repeat(2, 1fr); max-width:640px; margin-left:auto; margin-right:auto; }
-  .todo-shot { justify-self:center; }
 
 
   /* 免費＋下載 */
@@ -386,6 +395,7 @@
   <section>
     <div class="wrap">
       <h2>平常的一天，<br>辦活動那天也行</h2>
+      <p class="sub">沒排時間的事，AI 也幫你記進待辦</p>
       <div class="uses">
         <div class="sheet">
           <div class="cap">平常的一天</div>
@@ -395,6 +405,13 @@
           <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">寫報告初稿</span><div class="nt">先把大綱寫完</div></div></div>
           <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
           <div class="row"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">跑步</span></div></div>
+          <div class="todos">
+            <div class="grp">優先</div>
+            <div class="todo done"><svg class="hand-todo" data-seed="t1" data-done="true"></svg><span class="tt"><span class="hand-strike" data-seed="t1">交報名表</span></span><span class="cat" style="--dot:rgb(71,125,184)"><i></i>讀書</span></div>
+            <div class="todo"><svg class="hand-todo" data-seed="t2"></svg><span class="tt">回老師的信</span><span class="cat" style="--dot:rgb(87,94,173)"><i></i>工作</span></div>
+            <div class="grp">有空再做</div>
+            <div class="todo"><svg class="hand-todo" data-seed="t3"></svg><span class="tt">整理照片</span><span class="cat" style="--dot:rgb(120,120,120)"><i></i>其他</span></div>
+          </div>
         </div>
         <div class="sheet">
           <div class="cap">辦活動的那天</div>
@@ -405,18 +422,6 @@
           <div class="row"><div class="tm num"><b>19:30</b><small>19:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">中場休息</span></div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <div class="rule wrap" style="height:1px;padding:0"></div>
-
-  <section>
-    <div class="wrap two">
-      <div>
-        <h2>今天的待辦，<br>也收在一起</h2>
-        <p class="sub">優先、一般、有空再做，分得清清楚楚</p>
-      </div>
-      <div class="phone todo-shot"><img src="./assets/04-todo-light.jpg" alt="待辦事項：分成優先、一般、有空再做三組"></div>
     </div>
   </section>
 
