@@ -201,6 +201,8 @@
   /* 設計 */
   .shots { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; margin-top:44px; justify-items:center; }
   .shots .phone { width: 250px; border-radius:42px; border-width:7px; }
+  .shots.pair { grid-template-columns: repeat(2, 1fr); max-width:640px; margin-left:auto; margin-right:auto; }
+  .todo-shot { justify-self:center; }
 
 
   /* 免費＋下載 */
@@ -217,7 +219,7 @@
     .hero .wrap, .two { grid-template-columns: 1fr; gap:56px; }
     .hero .wrap { padding-top:32px; }
     .stage { flex-direction:column; align-items:center; gap:20px; } .chat { width:100%; max-width:340px; margin-top:0; }
-    .sizes, .shots { grid-template-columns: 1fr; gap:44px; }
+    .sizes, .shots, .shots.pair { grid-template-columns: 1fr; gap:44px; }
     .uses { grid-template-columns: 1fr; }
     .count .head { left:var(--margin); right:auto; text-align:left; top:72px; }
     section { padding:72px 0; }
@@ -409,13 +411,24 @@
   <div class="rule wrap" style="height:1px;padding:0"></div>
 
   <section>
+    <div class="wrap two">
+      <div>
+        <h2>今天的待辦，<br>也收在一起</h2>
+        <p class="sub">優先、一般、有空再做，分得清清楚楚</p>
+      </div>
+      <div class="phone todo-shot"><img src="./assets/04-todo-light.jpg" alt="待辦事項：分成優先、一般、有空再做三組"></div>
+    </div>
+  </section>
+
+  <div class="rule wrap" style="height:1px;padding:0"></div>
+
+  <section>
     <div class="wrap">
       <h2>白天黑夜，<br>都一樣安靜</h2>
       <p class="sub">支援深色模式，晚上看也不刺眼</p>
-      <div class="shots">
+      <div class="shots pair">
         <div class="phone"><img src="./assets/01-normal-light.jpg" alt="淺色模式時程"></div>
         <div class="phone"><img src="./assets/05-normal-dark.jpg" alt="深色模式時程"></div>
-        <div class="phone"><img src="./assets/04-todo-light.jpg" alt="待辦事項"></div>
       </div>
     </div>
   </section>
