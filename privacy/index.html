@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>隱私權政策 — 從早到晚 DayFlow</title>
+  <title data-en="Privacy policy — DayFlow">隱私權政策 — 從早到晚 DayFlow</title>
+  <link rel="stylesheet" href="../assets/lang.css">
+  <script src="../assets/lang.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -47,34 +49,39 @@
 </head>
 <body>
   <main>
-    <h1>「從早到晚（DayFlow）」隱私權政策</h1>
-    <p class="meta">最後更新日期：2026 年 12 月 11 日</p>
+    <button class="lang-btn lang-corner" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    <h1><x-t lang="zh-Hant">「從早到晚（DayFlow）」隱私權政策</x-t><x-t lang="en">DayFlow privacy policy</x-t></h1>
+    <p class="meta"><x-t lang="zh-Hant">最後更新日期：2026 年 12 月 17 日</x-t><x-t lang="en">Last updated: December 17, 2026</x-t></p>
 
     <div class="box">
-      本應用程式僅於提供每日時程管理、待辦事項追蹤、桌面小工具（Widget）、即時動態（Live Activity）與使用者授權之個人 Muse 自動寫入功能所需範圍內收集與處理資料，不會販售您的個人資料或用於跨 App 廣告追蹤。
+      <x-t lang="zh-Hant">本應用程式僅於提供每日時程管理、待辦事項追蹤、桌面小工具（Widget）、即時動態（Live Activity）與您授權的 AI 助理自動寫入功能所需範圍內收集與處理資料，不會販售您的個人資料或用於跨 App 廣告追蹤。</x-t><x-t lang="en">DayFlow collects and processes data only as needed to manage your daily schedule, track your to-dos, show Home Screen widgets and Live Activities, and let an AI assistant you have authorized write your schedule. We don’t sell your personal data or use it to track you across apps for advertising.</x-t>
     </div>
 
-    <h2>一、我們收集哪些資料</h2>
+    <h2><x-t lang="zh-Hant">一、我們收集哪些資料</x-t><x-t lang="en">1. What we collect</x-t></h2>
     <ul>
-      <li><strong>帳號識別資料</strong>：當您使用 Apple 登入、Google 登入或 Email 註冊時，系統會保存您的使用者識別碼（<code>user_id</code>）與 Email（依您登入方式提供）。</li>
-      <li><strong>每日時程與待辦資料</strong>：包含您手動匯入並選擇上傳、或透過您授權的 Muse 寫入雲端的日期、時區、時程區塊（標題、時間、分類、圖示、備註）與待辦事項狀態。</li>
-      <li><strong>本機快取資料</strong>：為使桌面 Widget 與鎖定畫面 Live Activity 正常運作，App 會將當前帳號的今日時程暫存於裝置本機的 App Group 容器中；當您登出或刪除帳號時，本機快取與進行中的 Live Activity 會立即清除。</li>
+      <li><x-t lang="zh-Hant"><strong>帳號識別資料</strong>：當您使用 Apple 登入、Google 登入或 Email 註冊時，系統會保存您的使用者識別碼（<code>user_id</code>）與 Email（依您登入方式提供）。</x-t><x-t lang="en"><strong>Account identifiers</strong>: when you sign in with Apple or Google, or sign up with email, we store your user ID (<code>user_id</code>) and your email address (as provided by the sign-in method you use).</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>每日時程與待辦資料</strong>：包含您手動匯入並選擇上傳、或透過您授權的 AI 助理寫入雲端的日期、時區、時程區塊（標題、時間、分類、圖示、備註）與待辦事項狀態。</x-t><x-t lang="en"><strong>Schedules and to-dos</strong>: the date, time zone, schedule blocks (title, time, category, icon, note) and to-do status that you import and choose to upload, or that an AI assistant you authorized writes to the cloud.</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>Apple 行事曆</strong>：只有在您於設定中連接並允許後，App 才會讀取今天與明天的行程，用來顯示在時程裡。讀取只在您的裝置上進行，App 不會新增、修改或刪除您的行程。若您另外打開「讓 AI 避開忙碌時段」，才會把今天與明天行程的<strong>起訖時間、標題與一組代碼</strong>上傳到雲端（代碼由行程識別碼換算，無法還原，只用來認出同一個行程）；地點、備註、參加者、會議連結與附件都不會上傳。</x-t><x-t lang="en"><strong>Apple Calendar</strong>: only after you connect it in Settings and allow access does the app read today’s and tomorrow’s events, to show them in your schedule. This happens on your device, and the app never adds, changes or deletes your events. Only if you also turn on “Let AI plan around events” are the <strong>titles, start and end times and an ID code</strong> of today’s and tomorrow’s events uploaded to the cloud. (The code is derived from the event’s identifier, can’t be reversed, and is only used to recognize the same event.) Locations, notes, attendees, meeting links and attachments are never uploaded.</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>本機快取資料</strong>：為使桌面 Widget 與鎖定畫面 Live Activity 正常運作，App 會將當前帳號的今日時程暫存於裝置本機的 App Group 容器中；當您登出或刪除帳號時，本機快取與進行中的 Live Activity 會立即清除。</x-t><x-t lang="en"><strong>On-device cache</strong>: so that widgets and Lock Screen Live Activities can work, the app keeps today’s schedule for the current account in its App Group container on your device. When you sign out or delete your account, the cache and any running Live Activity are cleared immediately.</x-t></li>
     </ul>
 
-    <h2>二、資料儲存、安全隔離與第三方存取</h2>
+    <h2><x-t lang="zh-Hant">二、資料儲存、安全隔離與第三方存取</x-t><x-t lang="en">2. Storage, isolation and third-party access</x-t></h2>
     <ul>
-      <li><strong>資料隔離</strong>：雲端資料存放於 Supabase（新加坡區域），並啟用列級安全性（Row Level Security），確保每位使用者只能讀取與修改自己 <code>user_id</code> 名下的時程列。</li>
-      <li><strong>Muse 連接授權（OAuth 2.1）</strong>：只有在您明確點擊「同意連接」授權後，您自己的 Muse 才能透過限權 OAuth Access Token 讀取或寫入您本人的每日時程。我們不會將您的時程分享給其他使用者的助理或第三方廣告商。</li>
+      <li><x-t lang="zh-Hant"><strong>資料隔離</strong>：雲端資料存放於 Supabase（新加坡區域），並啟用列級安全性（Row Level Security），確保每位使用者只能讀取與修改自己 <code>user_id</code> 名下的時程列。</x-t><x-t lang="en"><strong>Data isolation</strong>: cloud data is stored with Supabase (Singapore region) with Row Level Security enabled, so each user can only read and change the schedules under their own <code>user_id</code>.</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>AI 連接授權（OAuth 2.1）</strong>：只有在您明確點擊「同意連接」授權後，您授權的 AI 助理（例如 Muse 或 Claude）才能透過限權 OAuth Access Token 讀取或寫入您本人的每日時程。我們不會將您的時程分享給其他使用者的助理或第三方廣告商。</x-t><x-t lang="en"><strong>AI authorization (OAuth 2.1)</strong>: the AI assistant you authorized (such as Muse or Claude) can read or write your daily schedule, using a limited OAuth access token, only after you explicitly tap “Allow”. We don’t share your schedule with other users’ assistants or with advertisers.</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>忙碌時段的使用</strong>：已上傳的忙碌時段只供您自己授權的 AI 助理排程時避開衝突，不作其他用途。打開後，行程也會跟時程一起倒數：為了在背景更新您自己的即時動態，當天行程的標題與起訖時間會暫存在雲端；您對行程按下完成、跳過或延後時，會以代碼記錄該進度。AI 若把行程排進您的時程，它就成為時程的一部分；您在行事曆改時間時，App 會同步更新該時段。</x-t><x-t lang="en"><strong>How busy times are used</strong>: uploaded busy times are only used so an AI assistant you authorized can plan around them, and for nothing else. With this on, events also count down along with your schedule: to update your own Live Activity in the background, the titles and times of that day’s events are kept in the cloud temporarily, and when you complete, skip or extend an event, that progress is recorded under its code. If the AI adds an event to your schedule, it becomes part of that schedule, and the app updates its time when you change it in your calendar.</x-t></li>
     </ul>
 
-    <h2>三、資料保留與帳號刪除</h2>
-    <p>您可以隨時在「從早到晚」App 內開啟<strong>設定 → 帳號 → 刪除帳號</strong>。確認刪除後，後端會立即刪除您名下所有雲端時程資料及認證帳號，並清除裝置本機的帳號快取與 Live Activity。</p>
+    <h2><x-t lang="zh-Hant">三、資料保留與帳號刪除</x-t><x-t lang="en">3. Retention and account deletion</x-t></h2>
+    <p><x-t lang="zh-Hant">您可以隨時在「從早到晚」App 內開啟<strong>設定 → 帳號 → 刪除帳號</strong>。確認刪除後，後端會立即刪除您名下所有雲端時程資料及認證帳號，並清除裝置本機的帳號快取與 Live Activity。</x-t><x-t lang="en">You can open <strong>Settings → Account → Delete account</strong> in DayFlow at any time. Once you confirm, the server immediately deletes all cloud schedules under your name and your sign-in account, and the account cache and Live Activity on your device are cleared.</x-t></p>
 
-    <h2>四、政策修訂與聯絡方式</h2>
-    <p>若本隱私權政策有所更新，我們會將最新版本發佈於此頁面。如對資料處理或刪除有任何疑問，請透過 App Store 頁面提供的開發者聯絡方式與我們聯繫。</p>
+    <p><x-t lang="zh-Hant">已上傳的忙碌時段在結束後會自動清除。您關閉「讓 AI 避開忙碌時段」、取消連接 Apple 行事曆、登出或刪除帳號時，已上傳的忙碌時段會從雲端刪除；若當時沒有網路，App 會在下次連線時再刪除。已排進時程的行程屬於時程資料，會跟著時程保留，刪除帳號時一併刪除。</x-t><x-t lang="en">Uploaded busy times are removed automatically after they end. They are deleted from the cloud when you turn off “Let AI plan around events”, disconnect Apple Calendar, sign out or delete your account. If you’re offline at the time, the app deletes them the next time it connects. Events already placed in a schedule are schedule data: they are kept with the schedule and deleted with your account.</x-t></p>
+
+    <h2><x-t lang="zh-Hant">四、政策修訂與聯絡方式</x-t><x-t lang="en">4. Changes and contact</x-t></h2>
+    <p><x-t lang="zh-Hant">若本隱私權政策有所更新，我們會將最新版本發佈於此頁面。如對資料處理或刪除有任何疑問，請透過 App Store 頁面提供的開發者聯絡方式與我們聯繫。</x-t><x-t lang="en">If this policy changes, we’ll publish the latest version on this page. If you have any questions about how data is handled or deleted, contact us through the developer contact on our App Store page.</x-t></p>
 
     <footer>
-      <a href="../">返回首頁</a> ・ <a href="../connect/">連接 Muse 說明</a> ・ <a href="../json/">手動匯入 JSON 說明</a>
+      <a href="../"><x-t lang="zh-Hant">返回首頁</x-t><x-t lang="en">Home</x-t></a> ・ <a href="../connect/ai/"><x-t lang="zh-Hant">連接 AI 說明</x-t><x-t lang="en">Connect an AI</x-t></a> ・ <a href="../json/"><x-t lang="zh-Hant">手動匯入 JSON 說明</x-t><x-t lang="en">Import JSON</x-t></a>
     </footer>
   </main>
 </body>
