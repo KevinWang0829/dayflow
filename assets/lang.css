@@ -1,0 +1,11 @@
+/* 中英切換：兩種文字都寫在頁面裡（AI 與搜尋引擎都讀得到），用 <html data-lang> 決定顯示哪一種。沒有 JS 時顯示中文。 */
+html:not([data-lang="en"]) body [lang="en"],
+html[data-lang="en"] body [lang="zh-Hant"] { display: none !important; }
+
+.lang-btn { display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:0 4px; margin:0; border:0; background:none; width:auto;
+            font:400 13px/1 inherit; font-family:inherit; color:inherit; cursor:pointer; white-space:nowrap; }
+.lang-btn span { opacity:.45; }
+html:not([data-lang="en"]) .lang-btn [data-l="zh"],
+html[data-lang="en"] .lang-btn [data-l="en"] { opacity:1; font-weight:500; }
+.lang-btn:hover span { opacity:1; }
+.lang-corner { float:right; margin:-4px 0 0 16px; }

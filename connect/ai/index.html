@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Which AI can connect — DayFlow">哪些 AI 可以連 — 從早到晚 DayFlow</title>
+<meta name="description" content="Claude、Muse、ChatGPT、Gemini、Grok……哪些 AI 可以連接從早到晚，以及每一家怎麼設定。" data-en-content="Claude, Muse, ChatGPT, Gemini, Grok and more: which AIs can connect to DayFlow, and how to set each one up.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="../../assets/lang.css">
+<script src="../../assets/lang.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --secondary:#666666; --quiet:#888888;
+    --faint:#bbbbbb; --hairline:#eeeeee; --border:#dddddd; --chip:#f2f2f2;
+    --margin: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --secondary:#999999; --quiet:#777777;
+            --faint:#444444; --hairline:#222222; --border:#2e2e2e; --chip:#161616; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--canvas); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--margin); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
+
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1080px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand picture { display:flex; }
+  .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
+  header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
+  header nav a { text-decoration:none; }
+  header nav a:hover, header nav a[aria-current] { color:var(--ink); }
+
+  .intro { padding: 56px 0 24px; }
+  h1 { font-size: clamp(30px, 4.4vw, 42px); line-height:1.2; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .lede { font-size:17px; line-height:1.75; color:var(--secondary); margin:18px 0 0; }
+
+  section { padding: 56px 0; border-top:1px solid var(--hairline); scroll-margin-top: 64px; }
+  .eyebrow { font-size:13px; color:var(--quiet); margin:0 0 10px; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height:1.3; font-weight:600; margin:0; display:flex; align-items:flex-end; gap:12px; }
+  h2 svg { flex:none; margin-bottom:-4px; }
+  h3 { font-size:16px; font-weight:600; margin:28px 0 0; }
+  p { font-size:16px; line-height:1.8; color:var(--secondary); margin:14px 0 0; }
+  p strong, li strong { color:var(--ink); font-weight:500; }
+  ul { margin:14px 0 0; padding-left:1.2em; color:var(--secondary); font-size:16px; line-height:1.8; }
+
+  .card { margin-top:22px; border:1px solid var(--border); border-radius:18px; padding:18px 20px; }
+  .card .cap { font-size:12px; color:var(--quiet); margin-bottom:10px; }
+  .bubble { font-size:14.5px; line-height:1.6; background:var(--chip); border-radius:14px; padding:10px 14px; width:fit-content; max-width:100%; }
+  .bubble.me { margin-left:auto; }
+  .bubble + .bubble { margin-top:10px; }
+  .steps { counter-reset: s; list-style:none; padding:0; margin:22px 0 0; }
+  .steps li { counter-increment: s; display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--hairline); color:var(--secondary); font-size:15.5px; line-height:1.7; }
+  .steps li:last-child { border-bottom:0; }
+  .steps li::before { content: counter(s); flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%; background:var(--ink); color:var(--on-ink);
+                      font-size:12px; font-weight:600; line-height:22px; text-align:center; font-variant-numeric: tabular-nums; }
+
+  details { border-top:1px solid var(--hairline); padding:16px 0; }
+  details:last-of-type { border-bottom:1px solid var(--hairline); }
+  summary { cursor:pointer; font-size:16px; font-weight:500; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--quiet); font-weight:300; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  details p { margin-top:10px; font-size:15px; }
+
+  .meta { font-size:13px; color:var(--quiet); margin:12px 0 0; }
+  .address { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .address code { font-size:12.5px; line-height:1.6; color:var(--ink); overflow-wrap:anywhere; }
+  .address .thin-btn { flex:none; white-space:nowrap; }
+  .list { margin-top:24px; }
+  details { scroll-margin-top:72px; }
+  summary { align-items:center; }
+  summary > span { display:block; }
+  summary small { display:block; margin-top:4px; font-size:13px; line-height:1.6; font-weight:400; color:var(--quiet); }
+  .steps { margin-top:8px; }
+  .steps li > span { min-width:0; }
+  details .source { font-size:13px; }
+
+  .next { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .ink-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 24px; background:var(--ink); color:var(--on-ink);
+             border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+  .thin-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; border:1px solid var(--faint);
+              border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
+
+  footer { border-top:1px solid var(--hairline); margin-top:40px; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; min-height:72px; font-size:13px; color:var(--quiet); gap:16px; flex-wrap:wrap; max-width:1080px; }
+  footer nav { display:flex; gap:20px; } footer a { text-decoration:none; } footer a:hover { color:var(--ink); }
+
+  button.thin-btn { background:none; color:inherit; font-family:inherit; cursor:pointer; }
+
+  @media (max-width: 640px) {
+    :root { --margin: 22px; }
+    header nav a.hide-sm { display:none; }
+    .address { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../"><picture><source srcset="../../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../../assets/icon.png" alt=""></picture><x-t lang="zh-Hant">從早到晚</x-t><x-t lang="en">DayFlow</x-t></a>
+    <nav>
+      <a class="hide-sm" href="../../learn/"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a>
+      <a class="hide-sm" href="../../connect/ai/"><x-t lang="zh-Hant">連接 AI</x-t><x-t lang="en">Connect AI</x-t></a>
+      <a class="hide-sm" href="../../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1><x-t lang="zh-Hant">哪些 AI 可以連</x-t><x-t lang="en">Which AI can connect</x-t></h1>
+    <p class="lede"><x-t lang="zh-Hant">能加「自訂連接器」（MCP）的 AI 就能把時程寫進從早到晚。找到你用的那一個，點開照著做，只要設定一次。</x-t><x-t lang="en">If your AI lets you add a custom connector (MCP), it can write your schedule into DayFlow. Find yours, open it and follow the steps. You only do this once.</x-t></p>
+    <div class="card">
+      <div class="cap"><x-t lang="zh-Hant">連接網址</x-t><x-t lang="en">Connection address</x-t></div>
+      <div class="address"><code id="address">https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api</code><button class="thin-btn" id="copy" type="button"><x-t lang="zh-Hant">複製網址</x-t><x-t lang="en">Copy</x-t></button></div>
+    </div>
+    <p class="meta"><x-t lang="zh-Hant">用電腦設定的話，在電腦上打開這一頁就能直接複製。</x-t><x-t lang="en">Setting up on a computer? Open this page there to copy the address.</x-t></p>
+  </div>
+
+  <section id="yes">
+    <h2><svg class="hand-friend" data-friend="sprout" data-seed="ai-yes" data-size="44"></svg><x-t lang="zh-Hant">可以連</x-t><x-t lang="en">Can connect</x-t></h2>
+    <div class="list">
+      <details id="claude">
+        <summary><span>Claude<small><x-t lang="zh-Hant">所有方案都可以，免費方案只能加一個自訂連接器</x-t><x-t lang="en">Every plan. The free plan allows one custom connector</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">打開 <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Claude 的連接器頁面</a>。</x-t><x-t lang="en">Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Claude’s connectors page</a>.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">按「+ Add」，再按「Add custom connector」。</x-t><x-t lang="en">Click “+ Add”, then “Add custom connector”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">貼上連接網址，按「Continue」。登入方式選「OAuth」，按「Add」。</x-t><x-t lang="en">Paste the connection address and click “Continue”. Choose “OAuth” as the sign-in method, then click “Add”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p><x-t lang="zh-Hant">加好之後，手機上的 Claude 也能用。公司或團隊帳號要由擁有者新增。</x-t><x-t lang="en">Once added, it works in Claude on your phone too. On a team or company account, an owner has to add it.</x-t></p>
+        <p class="source"><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+      <details id="muse">
+        <summary><span>Muse<small><x-t lang="zh-Hant">不用貼網址，傳一段話就好</x-t><x-t lang="en">No address needed, just send a message</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">把這段話傳給 Muse：「幫我連接從早到晚，照 https://kevinwang0829.github.io/dayflow/connect 的說明設定，之後每天早上把我的時程寫進去。」</x-t><x-t lang="en">Send this to Muse: “Connect me to DayFlow by following https://kevinwang0829.github.io/dayflow/connect, then write my schedule into it every morning.”</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">打開 Muse 給你的連結。</x-t><x-t lang="en">Open the link Muse gives you.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p><x-t lang="zh-Hant">還沒有 Muse？<a href="https://muse.ai/join" target="_blank" rel="noopener">在這裡加入</a>。</x-t><x-t lang="en">Don’t have Muse yet? <a href="https://muse.ai/join" target="_blank" rel="noopener">Join here</a>.</x-t></p>
+      </details>
+      <details id="grok">
+        <summary><span>Grok<small><x-t lang="zh-Hant">個人帳號可以自己加</x-t><x-t lang="en">You can add it yourself on a personal account</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">打開 <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a>。</x-t><x-t lang="en">Open <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a>.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">按「New Connector」，選「Custom」。</x-t><x-t lang="en">Click “New Connector”, then choose “Custom”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">貼上連接網址。</x-t><x-t lang="en">Paste the connection address.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p><x-t lang="zh-Hant">官方沒有寫哪些方案能加自訂連接器，看不到的話可能要付費方案。公司帳號要由管理員先加。</x-t><x-t lang="en">The official guide doesn’t say which plans can add a custom connector. If you don’t see it, you may need a paid plan. On a company account, an admin has to add it first.</x-t></p>
+        <p class="source"><a href="https://docs.grok.com/grok/connectors" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+      <details id="le-chat">
+        <summary><span><x-t lang="zh-Hant">Le Chat（現在叫 Vibe）</x-t><x-t lang="en">Le Chat (now called Vibe)</x-t><small><x-t lang="zh-Hant">免費方案也可以，這個功能還是測試版</x-t><x-t lang="en">Works on the free plan. The feature is still in beta</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">在 Le Chat 打開「Connectors」頁面，按「+ Add Connector」。</x-t><x-t lang="en">In Le Chat, open the Connectors page and click “+ Add Connector”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">切到「Custom MCP Connector」。</x-t><x-t lang="en">Switch to “Custom MCP Connector”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">名稱填 DayFlow，貼上連接網址，按「Connect」。</x-t><x-t lang="en">Name it DayFlow, paste the connection address, and click “Connect”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p class="source"><a href="https://docs.mistral.ai/le-chat/knowledge-integrations/connectors/mcp-connectors" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="some">
+    <h2><svg class="hand-friend" data-friend="snail" data-seed="ai-some" data-size="44"></svg><x-t lang="zh-Hant">有條件</x-t><x-t lang="en">Can connect, with limits</x-t></h2>
+    <div class="list">
+      <details id="chatgpt">
+        <summary><span><x-t lang="zh-Hant">ChatGPT（包括 Dots）</x-t><x-t lang="en">ChatGPT (including Dots)</x-t><small><x-t lang="zh-Hant">要 Business、Enterprise 或 Edu 方案</x-t><x-t lang="en">Needs a Business, Enterprise or Edu plan</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">用電腦打開 ChatGPT 網頁版，進入「Plugins」。</x-t><x-t lang="en">Open ChatGPT in a web browser and go to “Plugins”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">按加號，選「Add custom MCP server」。</x-t><x-t lang="en">Click the plus button and choose “Add custom MCP server”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">名稱填 DayFlow，在「Connection」貼上連接網址，驗證方式選 OAuth。</x-t><x-t lang="en">Name it DayFlow, paste the connection address under “Connection”, and choose OAuth for authentication.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">勾選風險說明，按「Create as a plugin」。</x-t><x-t lang="en">Tick the risk notice and click “Create as a plugin”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p><x-t lang="zh-Hant">Free、Plus、Pro 這些個人方案目前不能讓 ChatGPT 寫入時程，請改用 <a href="../../json/">JSON 匯入</a>。公司帳號可能要請管理員開放。</x-t><x-t lang="en">On personal plans such as Free, Plus and Pro, ChatGPT can’t write your schedule for now. Please <a href="../../json/">import JSON</a> instead. On a company account, you may need an admin to turn this on.</x-t></p>
+        <p class="source"><a href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+      <details id="gemini">
+        <summary><span>Gemini<small><x-t lang="zh-Hant">只開放美國、滿 18 歲的個人 Google 帳號，而且要用英文介面</x-t><x-t lang="en">Personal Google accounts in the US, 18 or over, in English only</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">用電腦打開 <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>，進入「Settings」的「Connected Apps」。</x-t><x-t lang="en">On a computer, open <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> and go to “Settings”, then “Connected Apps”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">在「Custom apps」按「Add a custom app」。</x-t><x-t lang="en">Under “Custom apps”, click “Add a custom app”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">貼上連接網址，按「Next」。</x-t><x-t lang="en">Paste the connection address and click “Next”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p><x-t lang="zh-Hant">要先打開「History」。加好之後手機上也能用，對話時用 @ 選從早到晚；每次寫入前，Gemini 都會先問你。</x-t><x-t lang="en">“History” has to be on. Once added, it works on your phone too. Type @ to pick DayFlow in a chat. Gemini asks you before every write.</x-t></p>
+        <p class="source"><a href="https://support.google.com/gemini/answer/17209137?hl=en&co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+      <details id="perplexity">
+        <summary><span>Perplexity<small><x-t lang="zh-Hant">可能要 Pro 或 Max 方案</x-t><x-t lang="en">May need a Pro or Max plan</x-t></small></span></summary>
+        <ol class="steps">
+          <li><span><x-t lang="zh-Hant">在 Perplexity 的設定打開「Connectors」。</x-t><x-t lang="en">In Perplexity’s settings, open “Connectors”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">按「Add custom」，再按「Add MCP connector」，選「Remote」。</x-t><x-t lang="en">Click “Add custom”, then “Add MCP connector”, and choose “Remote”.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">貼上連接網址，驗證方式選 OAuth。</x-t><x-t lang="en">Paste the connection address and choose OAuth for authentication.</x-t></span></li>
+          <li><span><x-t lang="zh-Hant">登入你的從早到晚帳號，按「同意連接」。</x-t><x-t lang="en">Sign in to your DayFlow account and tap “Allow”.</x-t></span></li>
+        </ol>
+        <p class="source"><a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors" target="_blank" rel="noopener"><x-t lang="zh-Hant">官方說明</x-t><x-t lang="en">Official guide</x-t></a></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="no">
+    <h2><svg class="hand-friend" data-friend="sleeper" data-seed="ai-no" data-size="44"></svg><x-t lang="zh-Hant">還不能連</x-t><x-t lang="en">Can’t connect yet</x-t></h2>
+    <p><x-t lang="zh-Hant"><strong>Microsoft Copilot 個人版、Meta AI、DeepSeek、Kimi</strong> 的聊天 App，目前沒看到可以加自訂連接器的地方。公司用的 Microsoft 365 Copilot 要由管理員設定。</x-t><x-t lang="en">We haven’t found a way to add a custom connector in the chat apps of <strong>Microsoft Copilot (personal), Meta AI, DeepSeek or Kimi</strong>. Microsoft 365 Copilot at work has to be set up by an admin.</x-t></p>
+    <p><x-t lang="zh-Hant">這些 AI 一樣可以幫你排：請它產生 JSON，複製後在 App 裡匯入，結果一樣。</x-t><x-t lang="en">They can still plan your day: ask for JSON, copy it, and import it in the app. The result is the same.</x-t></p>
+    <div class="next"><a class="thin-btn" href="../../json/"><x-t lang="zh-Hant">用 JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a></div>
+  </section>
+
+  <section id="after">
+    <h2><x-t lang="zh-Hant">連好之後</x-t><x-t lang="en">Once connected</x-t></h2>
+    <div class="card">
+      <div class="cap"><x-t lang="zh-Hant">像這樣跟它說</x-t><x-t lang="en">Talk to it like this</x-t></div>
+      <div class="bubble me"><x-t lang="zh-Hant">幫我排明天的時程，九點開會，下午寫報告，寫進從早到晚。</x-t><x-t lang="en">Plan tomorrow: meeting at nine, report in the afternoon. Save it to DayFlow.</x-t></div>
+      <div class="bubble"><x-t lang="zh-Hant">好，明天的時程已經寫進從早到晚了。</x-t><x-t lang="en">Done. Tomorrow’s schedule is in DayFlow.</x-t></div>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2><x-t lang="zh-Hant">連不上的話</x-t><x-t lang="en">If it doesn’t work</x-t></h2>
+    <div class="list">
+      <details>
+        <summary><x-t lang="zh-Hant">找不到新增自訂連接器的地方</x-t><x-t lang="en">I can’t find where to add a custom connector</x-t></summary>
+        <p><x-t lang="zh-Hant">先看上面的方案和地區限制。公司或學校帳號通常要由管理員新增。有些 AI 只能在電腦的網頁版新增，手機 App 裡看不到。</x-t><x-t lang="en">Check the plan and region limits above first. Company and school accounts usually need an admin. Some AIs only let you add one on the web, so you won’t see it in the phone app.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">AI 說排好了，App 裡卻沒有</x-t><x-t lang="en">My AI says it’s done, but nothing shows up</x-t></summary>
+        <p><x-t lang="zh-Hant">請它「用從早到晚的連接器寫進去」，跳出確認時按允許。再確認授權時登入的帳號，跟 App「設定」裡的帳號是同一個。</x-t><x-t lang="en">Ask it to “save it with the DayFlow connector”, and allow it when it asks. Also check that the account you signed in with is the same one shown in the app’s Settings.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">授權頁說請求無效或過期</x-t><x-t lang="en">The page says the request is invalid or expired</x-t></summary>
+        <p><x-t lang="zh-Hant">回到 AI 那邊，再按一次連接。</x-t><x-t lang="en">Go back to your AI and start connecting again.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">我的 AI 不在這一頁</x-t><x-t lang="en">My AI isn’t on this page</x-t></summary>
+        <p><x-t lang="zh-Hant">在它的設定裡找「連接器」、「Connectors」或「MCP」。如果可以新增自訂的，貼上連接網址試試看。</x-t><x-t lang="en">Look for “Connectors” or “MCP” in its settings. If you can add a custom one, try pasting the connection address.</x-t></p>
+      </details>
+    </div>
+    <p class="meta"><x-t lang="zh-Hant">2026 年 12 月整理。Muse 和 Claude 我們實際連過，其他是照各家說明和公開資料整理的，畫面可能會改。</x-t><x-t lang="en">Checked in December 2026. We’ve connected Muse and Claude ourselves. The rest comes from each company’s guide and public information, and screens may change.</x-t></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><x-t lang="zh-Hant">從早到晚 DayFlow</x-t><x-t lang="en">DayFlow</x-t></span>
+    <nav><a href="../../"><x-t lang="zh-Hant">首頁</x-t><x-t lang="en">Home</x-t></a><a href="../../connect/ai/"><x-t lang="zh-Hant">連接說明</x-t><x-t lang="en">How to connect</x-t></a><a href="../../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a><a href="../../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a></nav>
+  </div>
+</footer>
+
+<script src="../../assets/hand.js"></script>
+<script>
+(() => {
+  const btn = document.getElementById('copy'), address = document.getElementById('address');
+  let timer;
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(address.textContent); }
+    catch {
+      const range = document.createRange(); range.selectNodeContents(address);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(range);
+      if (!document.execCommand('copy')) return; // 複製不了就留著選取，讓人自己複製
+      s.removeAllRanges();
+    }
+    setText(btn, '已複製', 'Copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => setText(btn, '複製網址', 'Copy'), 2000);
+  });
+  // 從連結直接打開某一家，例如 #claude
+  const openTarget = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', openTarget); openTarget();
+})();
+</script>
+</body>
+</html>
