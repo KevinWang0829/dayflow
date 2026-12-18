@@ -51,6 +51,7 @@
   .toc a:hover { color:var(--ink); border-color:var(--faint); }
 
   section { padding: 56px 0; border-top:1px solid var(--hairline); scroll-margin-top: 64px; }
+  details { scroll-margin-top: 72px; }
   .eyebrow { font-size:13px; color:var(--quiet); margin:0 0 10px; }
   h2 { font-size: clamp(24px, 3vw, 30px); line-height:1.3; font-weight:600; margin:0; display:flex; align-items:flex-end; gap:12px; }
   h2 svg { flex:none; margin-bottom:-4px; }
@@ -238,6 +239,10 @@
         <summary><x-t lang="zh-Hant">一定要用 Muse 嗎？</x-t><x-t lang="en">Do I have to use Muse?</x-t></summary>
         <p><x-t lang="zh-Hant">不用。任何支援 MCP 的 AI 助理都可以連；不支援 MCP 的 AI，也可以用 JSON 匯入。</x-t><x-t lang="en">No. Any AI assistant that supports MCP can connect. With one that doesn’t, you can import JSON.</x-t></p>
       </details>
+      <details id="google-calendar">
+        <summary><x-t lang="zh-Hant">可以用 Google 日曆嗎？</x-t><x-t lang="en">Can I use Google Calendar?</x-t></summary>
+        <p><x-t lang="zh-Hant">可以。先把 Google 帳號加到 iPhone：打開「設定」→「App」→「行事曆」→「行事曆帳號」→「加入帳號」→「Google」，登入後打開「行事曆」。iOS 17 是「設定」→「行事曆」→「帳號」。回到從早到晚的「設定」→「Apple 行事曆」，Google 的日曆就會出現在清單裡。Outlook、Yahoo 等帳號也一樣。</x-t><x-t lang="en">Yes. First add your Google account to your iPhone: open Settings → Apps → Calendar → Calendar Accounts → Add Account → Google, sign in and turn on Calendars. On iOS 17 it’s Settings → Calendar → Accounts. Then open Settings → Apple Calendar in DayFlow, and your Google calendars appear in the list. Outlook, Yahoo and other accounts work the same way.</x-t></p>
+      </details>
       <details>
         <summary><x-t lang="zh-Hant">AI 每天都會自動幫我排嗎？</x-t><x-t lang="en">Will my AI plan every day automatically?</x-t></summary>
         <p><x-t lang="zh-Hant">要看你怎麼跟 AI 約定。你可以每天早上跟它說一次，或請它每天固定時間幫你排。從早到晚只負責接收和顯示，不會主動去找 AI。</x-t><x-t lang="en">That’s between you and your AI. Tell it each morning, or ask it to plan at a set time every day. DayFlow only receives and shows the schedule. It never contacts your AI.</x-t></p>
@@ -270,5 +275,10 @@
 </footer>
 
 <script src="../assets/hand.js"></script>
+<script>
+// 從 App 連過來時直接打開那一題。
+const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+open(); addEventListener('hashchange', open);
+</script>
 </body>
 </html>
