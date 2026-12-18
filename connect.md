@@ -82,7 +82,7 @@ English version: see "Connecting Muse to DayFlow" below.
 使用者在 App 裡分享 Apple 行事曆後，讀取時程時會多回傳 `busySlots`：今天和明天還沒結束的行程。每筆有 `id`（`cal-` 開頭）、`title`、`start`/`end`（`HH:mm`，依 `timezone` 參數，預設用時程的時區）與 `startsAt`/`endsAt`（ISO 8601）。沒有分享時不會有任何行程。
 
 - 寫入前先讀一次當天時程，其他時段不要排在 `busySlots` 的時間上。
-- 要把行程排進時程時，block 的 `id` 直接用它的 `id`。名稱、備註、分類、圖示和顏色可以改；時間一律以行事曆為準，送出的 `start`/`end` 會被改回行事曆的時間。
+- 可以把 `busySlots` 裡的行程放進時程，當成一個 block，`id` 用它的 `id`。這個 block 的 `title`、`note`、`category`、`icon`、`color` 由你來寫，例如改成更清楚的名稱、在備註寫要準備什麼；這只改從早到晚的時程，不會改到 Apple 行事曆。`start`/`end` 一律以行事曆為準，送出的時間會被改回行事曆的時間。
 - 重寫時程時保留這個 `id`；不要自己編 `cal-` 開頭的 `id`。
 - 行程彼此重疊時，把重疊的整段都當成忙碌；不要自己刪掉或移動其中一個，告訴使用者哪幾個撞在一起，讓使用者決定。
 - 時段不能重疊，只有兩個 `cal-` 時段彼此可以；否則整份時程會被拒絕。
@@ -173,7 +173,7 @@ Write titles and notes in the user's language, and use the user's own time zone.
 When the user shares Apple Calendar in the app, reading the schedule also returns `busySlots`: events still ahead today and tomorrow. Each has an `id` (starting with `cal-`), `title`, `start`/`end` (`HH:mm` in the `timezone` you pass, or else the schedule's time zone) and `startsAt`/`endsAt` (ISO 8601). Without sharing there are no events.
 
 - Read the day's schedule before writing, and don't place other blocks over `busySlots`.
-- To put an event in the schedule, use its `id` as the block `id`. You may change its title, note, category, icon and color; its time always comes from the calendar, and any `start`/`end` you send is replaced with the calendar's.
+- You may add any `busySlot` to the schedule as a block, with its `id` as the block `id`. Write the block's `title`, `note`, `category`, `icon` and `color` as you like, for example a clearer title or what to prepare; this changes DayFlow only, never Apple Calendar. Its `start`/`end` always come from the calendar: any you send is replaced with the calendar's.
 - Keep that `id` when you rewrite the schedule, and never invent an `id` starting with `cal-`.
 - Events may overlap each other. Treat the whole overlapping span as busy, never drop or move one yourself, and tell the user which ones clash so they can choose.
 - Blocks may not overlap, except two `cal-` blocks with each other; otherwise the whole schedule is rejected.
