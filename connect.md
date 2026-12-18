@@ -22,10 +22,10 @@ English version: see "Connecting Muse to DayFlow" below.
 
 可用工具：
 1. `upsert_daily_schedule` — 寫入或更新指定日期時程（若該日已有 `items`，會依 `item.id` 保留使用者已打勾的 `done` 狀態）。
-2. `get_daily_schedule` — 讀取指定日期（預設今天 Asia/Taipei）的 `blocks` 與 `items`。
+2. `get_daily_schedule` — 讀取指定日期（預設今天 Asia/Taipei）的 `blocks`、`items` 與 `busySlots`（見第 4 節）。寫入前先呼叫一次。
 
 ### 方式 B：REST API
-- `GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD`：讀取當日時程
+- `GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD&timezone=Asia/Taipei`：讀取當日時程，也會回傳 `busySlots`（`timezone` 可省略）
 - `POST https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api` 或 `PUT https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api`：寫入當日時程（JSON body 同 `upsert_daily_schedule` 參數）
 
 ## 3. 時程 JSON 固定合約（請嚴格遵守，否則會被拒絕）
@@ -65,7 +65,7 @@ English version: see "Connecting Muse to DayFlow" below.
 - `schemaVersion`：必須為 `1`
 - `date`：格式 `YYYY-MM-DD`（須為真實有效日曆日期）
 - `timezone`：有效 IANA 時區名稱（例如 `Asia/Taipei`）
-- `blocks`：非空陣列（最多 60 段），每段需有不重複 `id`、`start`/`end`（24 小時制 `HH:mm`，且 `end > start`）、互不重疊
+- `blocks`：非空陣列（最多 60 段），每段需有不重複 `id`、`start`/`end`（24 小時制 `HH:mm`，且 `end > start`）、互不重疊（只有兩個 `cal-` 開頭的時段彼此可以重疊，見第 4 節）
   - `blocks[].category` 僅限：`free`, `meal`, `study`, `work`, `exercise`, `entertainment`, `rest`, `sleep`, `other`
   - `blocks[].color` 僅限：`blue`, `green`, `orange`, `purple`, `pink`, `red`, `gray`, `teal`, `indigo`, `yellow`
   - `blocks[].icon`：SF Symbol 名稱字串
@@ -76,6 +76,16 @@ English version: see "Connecting Muse to DayFlow" below.
   - `items[].done`：布林值（`false` / `true`）
   - `items[].note`：字串（可為空字串 `""`）
 - **請求上限**：Payload 上限 `64 KB`；寫入頻率限制每帳號每分鐘最多 `20` 次。
+
+## 4. Apple 行事曆行程（busySlots）
+
+使用者在 App 裡分享 Apple 行事曆後，讀取時程時會多回傳 `busySlots`：今天和明天還沒結束的行程。每筆有 `id`（`cal-` 開頭）、`title`、`start`/`end`（`HH:mm`，依 `timezone` 參數，預設用時程的時區）與 `startsAt`/`endsAt`（ISO 8601）。沒有分享時不會有任何行程。
+
+- 寫入前先讀一次當天時程，其他時段不要排在 `busySlots` 的時間上。
+- 要把行程排進時程時，block 的 `id` 直接用它的 `id`。名稱、備註、分類、圖示和顏色可以改；時間一律以行事曆為準，送出的 `start`/`end` 會被改回行事曆的時間。
+- 重寫時程時保留這個 `id`；不要自己編 `cal-` 開頭的 `id`。
+- 行程彼此重疊時，把重疊的整段都當成忙碌；不要自己刪掉或移動其中一個，告訴使用者哪幾個撞在一起，讓使用者決定。
+- 時段不能重疊，只有兩個 `cal-` 時段彼此可以；否則整份時程會被拒絕。
 
 ---
 
@@ -101,10 +111,10 @@ Supported methods: `initialize`, `tools/list`, `tools/call`
 
 Available tools:
 1. `upsert_daily_schedule` — write or update the schedule for a date (if that day already has `items`, the user's checked `done` state is kept by `item.id`).
-2. `get_daily_schedule` — read the `blocks` and `items` for a date (defaults to today in Asia/Taipei, so pass the date if the user is in another time zone).
+2. `get_daily_schedule` — read the `blocks`, `items` and `busySlots` for a date (defaults to today in Asia/Taipei, so pass the date if the user is in another time zone; see section 4). Call it before writing.
 
 ### Option B: REST API
-- `GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD`: read the day's schedule
+- `GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD&timezone=America/New_York`: read the day's schedule, including `busySlots` (`timezone` is optional)
 - `POST https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api` or `PUT https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api`: write the day's schedule (JSON body takes the same parameters as `upsert_daily_schedule`)
 
 ## 3. Fixed JSON contract (follow it strictly, or the request is rejected)
@@ -146,7 +156,7 @@ Write titles and notes in the user's language, and use the user's own time zone.
 - `schemaVersion`: must be `1`
 - `date`: `YYYY-MM-DD` (must be a real calendar date)
 - `timezone`: a valid IANA time zone name (for example `America/New_York`)
-- `blocks`: non-empty array (up to 60 blocks). Each needs a unique `id` and `start`/`end` (24-hour `HH:mm`, with `end > start`), and blocks must not overlap
+- `blocks`: non-empty array (up to 60 blocks). Each needs a unique `id` and `start`/`end` (24-hour `HH:mm`, with `end > start`), and blocks must not overlap (except two blocks whose ids start with `cal-`; see section 4)
   - `blocks[].category` must be one of: `free`, `meal`, `study`, `work`, `exercise`, `entertainment`, `rest`, `sleep`, `other`
   - `blocks[].color` must be one of: `blue`, `green`, `orange`, `purple`, `pink`, `red`, `gray`, `teal`, `indigo`, `yellow`
   - `blocks[].icon`: an SF Symbol name
@@ -157,3 +167,13 @@ Write titles and notes in the user's language, and use the user's own time zone.
   - `items[].done`: boolean (`false` / `true`)
   - `items[].note`: a string (may be `""`)
 - **Limits**: payload up to `64 KB`; up to `20` writes per account per minute.
+
+## 4. Apple Calendar events (busySlots)
+
+When the user shares Apple Calendar in the app, reading the schedule also returns `busySlots`: events still ahead today and tomorrow. Each has an `id` (starting with `cal-`), `title`, `start`/`end` (`HH:mm` in the `timezone` you pass, or else the schedule's time zone) and `startsAt`/`endsAt` (ISO 8601). Without sharing there are no events.
+
+- Read the day's schedule before writing, and don't place other blocks over `busySlots`.
+- To put an event in the schedule, use its `id` as the block `id`. You may change its title, note, category, icon and color; its time always comes from the calendar, and any `start`/`end` you send is replaced with the calendar's.
+- Keep that `id` when you rewrite the schedule, and never invent an `id` starting with `cal-`.
+- Events may overlap each other. Treat the whole overlapping span as busy, never drop or move one yourself, and tell the user which ones clash so they can choose.
+- Blocks may not overlap, except two `cal-` blocks with each other; otherwise the whole schedule is rejected.
