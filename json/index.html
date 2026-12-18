@@ -132,7 +132,8 @@
 3. items[] 每項必須包含：
    - id（不可重複）, title, done（false）, note（可為 ""）
    - category 僅限：work, study, other（不可使用 meal、exercise 等 blocks 分類）
-   - priority 僅限：high, medium, low</pre>
+   - priority 僅限：high, medium, low
+4. 如果我有告訴你今天的固定行程（例如會議、上課），時段不要跟它們重疊，也不要把它們寫進 blocks。</pre>
           <pre lang="en">Plan my day from what I tell you, and reply with a single valid JSON object (no comments) that I can import into the DayFlow app. Follow this contract strictly:
 1. Top-level fields:
    - schemaVersion: 1
@@ -148,7 +149,8 @@
 3. Every entry in items[] must have:
    - id (unique), title, done (false), note (may be "")
    - category, only: work, study, other (not block categories such as meal or exercise)
-   - priority, only: high, medium, low</pre></div>
+   - priority, only: high, medium, low
+4. If I tell you about fixed events today (such as meetings or classes), don't let any block overlap them, and don't put them in blocks.</pre></div>
         </div>
 
         <div class="sub-label"><x-t lang="zh-Hant">方式 B｜直接複製完整 JSON 範本手動修改</x-t><x-t lang="en">Option B: copy the full JSON template and edit it</x-t></div>
@@ -295,6 +297,7 @@
         <h2><span class="step-num">3</span><x-t lang="zh-Hant">預覽確認，開始照表走</x-t><x-t lang="en">Check the preview and start your day</x-t></h2>
         <p><x-t lang="zh-Hant">App 會先檢查時段是否重疊與格式是否合法，並顯示匯入預覽；如果格式有誤會用中文提示哪一段有問題，不會直接覆蓋舊時程。</x-t><x-t lang="en">DayFlow first checks the format and looks for overlapping blocks, then shows a preview. If something is wrong, it tells you which block, and your old schedule stays as it is.</x-t></p>
         <p><x-t lang="zh-Hant">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</x-t><x-t lang="en">By default the import stays on your iPhone. If you’re signed in, you can choose “Replace (this iPhone only)” or “Import and upload” at the bottom of the preview. Widgets and the Lock Screen Live Activity update once you confirm.</x-t></p>
+        <p><x-t lang="zh-Hant">有連接 Apple 行事曆的話，行事曆上的行程會自動加進時程一起倒數，不用寫進 JSON。已登入帳號的人，要在設定的「Apple 行事曆」裡打開「讓 AI 避開忙碌時段」才會加進來。時段跟行程撞到時，點「重疊 N 分鐘」就能把時段撥開。</x-t><x-t lang="en">If you’ve connected Apple Calendar, your events join the schedule and count down with it, so you don’t need them in the JSON. If you’re signed in, first turn on “Let AI plan around events” under Apple Calendar in Settings. When a block runs into an event, tap “N min overlap” to make room.</x-t></p>
       </section>
     </div>
 
