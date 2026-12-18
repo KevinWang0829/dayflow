@@ -1,256 +1,121 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-en="Import JSON — DayFlow">手動匯入 JSON 說明 — 從早到晚 DayFlow</title>
-  <link rel="stylesheet" href="../assets/lang.css">
-  <script src="../assets/lang.js"></script>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --surface: #f7f7f7;
-      --hover: #ececec;
-      --badge-bg: #111111;
-      --badge-fg: #ffffff;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f0f0f;
-        --fg: #f5f5f5;
-        --muted: #a3a3a3;
-        --border: #2a2a2a;
-        --surface: #181818;
-        --hover: #252525;
-        --badge-bg: #f5f5f5;
-        --badge-fg: #111111;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 32px 20px;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      line-height: 1.65;
-    }
-    main { max-width: 760px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
-    p.meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-    a { color: var(--fg); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      background: var(--surface);
-      padding: 1px 5px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Import JSON — DayFlow">手動匯入 JSON 說明 — 從早到晚 DayFlow</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/lang.css">
+<script src="../assets/lang.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --secondary:#666666; --quiet:#888888;
+    --faint:#bbbbbb; --hairline:#eeeeee; --border:#dddddd; --chip:#f2f2f2;
+    --margin: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --secondary:#999999; --quiet:#777777;
+            --faint:#444444; --hairline:#222222; --border:#2e2e2e; --chip:#161616; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--canvas); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--margin); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
 
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .step {
-      padding-left: 36px;
-      position: relative;
-    }
-    .step-num {
-      position: absolute;
-      left: 0;
-      top: 1px;
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-fg);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step h2 {
-      margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 600;
-    }
-    .step p {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--fg);
-    }
-    .step p.hint {
-      color: var(--muted);
-    }
-    .sub-label {
-      margin: 14px 0 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .method-list {
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .method-list li {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-    }
-    .method-list strong {
-      display: block;
-      margin-bottom: 2px;
-      font-size: 14px;
-    }
-    .method-list span {
-      color: var(--muted);
-      font-size: 13px;
-    }
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1080px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand picture { display:flex; }
+  .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
+  header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
+  header nav a { text-decoration:none; }
+  header nav a:hover, header nav a[aria-current] { color:var(--ink); }
 
-    .code-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 8px 0 14px;
-    }
-    .code-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px 8px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .code-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .copy-btn:hover {
-      background: var(--hover);
-      color: var(--fg);
-    }
-    .copy-btn[data-copied="true"] {
-      color: var(--fg);
-      border-color: var(--border);
-      background: var(--bg);
-    }
-    .copy-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-      padding: 16px 18px 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-    }
+  .intro { padding: 56px 0 24px; }
+  h1 { font-size: clamp(30px, 4.4vw, 42px); line-height:1.2; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .lede { font-size:17px; line-height:1.75; color:var(--secondary); margin:18px 0 0; }
 
-    details.spec {
-      margin-top: 28px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      padding: 12px 16px;
-    }
-    details.spec summary {
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    details.spec summary::-webkit-details-marker { display: none; }
-    details.spec summary::after {
-      content: "展開";
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    details.spec[open] summary::after {
-      content: "收合";
-    }
-    html[data-lang="en"] details.spec summary::after { content: "Show"; }
-    html[data-lang="en"] details.spec[open] summary::after { content: "Hide"; }
-    details.spec ul {
-      margin: 12px 0 4px;
-      padding-left: 18px;
-      font-size: 13px;
-    }
-    details.spec li {
-      margin-bottom: 6px;
-    }
+  section { padding: 56px 0; border-top:1px solid var(--hairline); scroll-margin-top: 64px; }
+  p { font-size:16px; line-height:1.8; color:var(--secondary); margin:14px 0 0; }
+  p strong, li strong { color:var(--ink); font-weight:500; }
+  ul { margin:14px 0 0; padding-left:1.2em; color:var(--secondary); font-size:16px; line-height:1.8; }
 
-    footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-  </style>
+  .code-block { margin-top:12px; border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+  .code-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 20px; border-bottom:1px solid var(--hairline); }
+  .code-label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color:var(--quiet); }
+  .copy-btn { flex:none; min-height:32px; padding:0 16px; border:1px solid var(--faint); border-radius:16px; background:none; color:inherit;
+              font-family:inherit; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; }
+  pre { margin:0; padding:18px 20px 20px; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; line-height:1.7; color:var(--ink); }
+  .step { padding:48px 0; border-top:1px solid var(--hairline); }
+  .step h2 { font-size: clamp(22px, 2.6vw, 26px); line-height:1.3; font-weight:600; margin:0; display:flex; align-items:center; gap:12px; }
+  .step-num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--on-ink);
+              font-size:14px; font-weight:600; line-height:28px; text-align:center; font-variant-numeric: tabular-nums; }
+  .sub-label { font-size:13px; color:var(--quiet); margin:32px 0 0; }
+  .method-list { list-style:none; padding:0; margin:16px 0 0; }
+  .method-list li { padding:14px 0; border-bottom:1px solid var(--hairline); }
+  .method-list li:last-child { border-bottom:0; }
+  .method-list strong { display:block; font-size:16px; font-weight:500; color:var(--ink); }
+  .method-list span { display:block; margin-top:4px; font-size:15px; line-height:1.7; color:var(--secondary); }
+  details.spec ul { font-size:15px; }
+  details.spec li { margin-bottom:6px; }
+  details { border-top:1px solid var(--hairline); padding:16px 0; }
+  details:last-of-type { border-bottom:1px solid var(--hairline); }
+  summary { cursor:pointer; font-size:16px; font-weight:500; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--quiet); font-weight:300; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  details p { margin-top:10px; font-size:15px; }
+
+  footer { border-top:1px solid var(--hairline); margin-top:40px; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; min-height:72px; font-size:13px; color:var(--quiet); gap:16px; flex-wrap:wrap; max-width:1080px; }
+  footer nav { display:flex; gap:20px; } footer a { text-decoration:none; } footer a:hover { color:var(--ink); }
+
+  @media (max-width: 640px) {
+    :root { --margin: 22px; }
+    header nav a.hide-sm { display:none; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <button class="lang-btn lang-corner" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
-    <h1><x-t lang="zh-Hant">從早到晚 DayFlow — 手動匯入 JSON 說明</x-t><x-t lang="en">Import JSON into DayFlow</x-t></h1>
-    <p class="meta"><x-t lang="zh-Hant">不需要連接 Muse，只要 3 個步驟就能把今日時程匯入 iPhone，搭配 Widget 與 Live Activity 使用。</x-t><x-t lang="en">No Muse needed. Three steps put today’s schedule on your iPhone, with widgets and Live Activities.</x-t></p>
 
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/icon.png" alt=""></picture><x-t lang="zh-Hant">從早到晚</x-t><x-t lang="en">DayFlow</x-t></a>
+    <nav>
+      <a class="hide-sm" href="../learn/"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a>
+      <a class="hide-sm" href="../connect/ai/"><x-t lang="zh-Hant">連接 AI</x-t><x-t lang="en">Connect AI</x-t></a>
+      <a class="hide-sm" href="../json/" aria-current="page"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1><x-t lang="zh-Hant">手動匯入 JSON</x-t><x-t lang="en">Import JSON into DayFlow</x-t></h1>
+    <p class="lede"><x-t lang="zh-Hant">不需要連接 Muse，只要 3 個步驟就能把今日時程匯入 iPhone，搭配 Widget 與 Live Activity 使用。</x-t><x-t lang="en">No Muse needed. Three steps put today’s schedule on your iPhone, with widgets and Live Activities.</x-t></p>
+  </div>
     <div class="steps">
       <section class="step">
-        <span class="step-num">1</span>
-        <h2><x-t lang="zh-Hant">取得今天的時程 JSON</x-t><x-t lang="en">Get today’s schedule as JSON</x-t></h2>
-        <p class="hint"><x-t lang="zh-Hant">選一種最順手的方式產生 JSON：請 AI 幫你排好並輸出（方式 A），或直接複製範本修改（方式 B）。</x-t><x-t lang="en">Pick whichever is easier: ask an AI to plan the day and output JSON (option A), or copy the template and edit it (option B).</x-t></p>
+        <h2><span class="step-num">1</span><x-t lang="zh-Hant">取得今天的時程 JSON</x-t><x-t lang="en">Get today’s schedule as JSON</x-t></h2>
+        <p><x-t lang="zh-Hant">選一種最順手的方式產生 JSON：請 AI 幫你排好並輸出（方式 A），或直接複製範本修改（方式 B）。</x-t><x-t lang="en">Pick whichever is easier: ask an AI to plan the day and output JSON (option A), or copy the template and edit it (option B).</x-t></p>
 
         <div class="sub-label"><x-t lang="zh-Hant">方式 A｜貼給 ChatGPT / Claude / Gemini 產生（建議）</x-t><x-t lang="en">Option A: paste this into ChatGPT / Claude / Gemini (recommended)</x-t></div>
         <div class="code-block">
           <div class="code-header">
             <span class="code-label">ai-prompt.txt</span>
-            <button class="copy-btn" type="button" data-copy-target="ai-prompt" aria-label="Copy AI prompt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span class="copy-label">Copy</span>
-            </button>
+            <button class="copy-btn" type="button" data-copy-target="ai-prompt" aria-label="Copy AI prompt"><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button>
           </div>
           <div id="ai-prompt"><pre lang="zh-Hant">請根據我今天的安排，只輸出一段合法且不含註解的 JSON 給我匯入「從早到晚（DayFlow）」App，嚴格遵守以下欄位合約：
 1. 最外層固定欄位：
@@ -290,13 +155,7 @@
         <div class="code-block">
           <div class="code-header">
             <span class="code-label">daily-schedule.json</span>
-            <button class="copy-btn" type="button" data-copy-target="sample-json" aria-label="Copy sample JSON">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span class="copy-label">Copy</span>
-            </button>
+            <button class="copy-btn" type="button" data-copy-target="sample-json" aria-label="Copy sample JSON"><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button>
           </div>
           <div id="sample-json"><pre lang="zh-Hant">{
   "schemaVersion": 1,
@@ -414,9 +273,8 @@
       </section>
 
       <section class="step">
-        <span class="step-num">2</span>
-        <h2><x-t lang="zh-Hant">把 JSON 匯入「從早到晚」App</x-t><x-t lang="en">Import the JSON into DayFlow</x-t></h2>
-        <p class="hint"><x-t lang="zh-Hant">支援三種入口，任選一種即可：</x-t><x-t lang="en">Any of these three works:</x-t></p>
+        <h2><span class="step-num">2</span><x-t lang="zh-Hant">把 JSON 匯入「從早到晚」App</x-t><x-t lang="en">Import the JSON into DayFlow</x-t></h2>
+        <p><x-t lang="zh-Hant">支援三種入口，任選一種即可：</x-t><x-t lang="en">Any of these three works:</x-t></p>
         <ul class="method-list">
           <li>
             <strong><x-t lang="zh-Hant">貼上 JSON 文字（最快）</x-t><x-t lang="en">Paste the JSON (fastest)</x-t></strong>
@@ -434,10 +292,9 @@
       </section>
 
       <section class="step">
-        <span class="step-num">3</span>
-        <h2><x-t lang="zh-Hant">預覽確認，開始照表走</x-t><x-t lang="en">Check the preview and start your day</x-t></h2>
+        <h2><span class="step-num">3</span><x-t lang="zh-Hant">預覽確認，開始照表走</x-t><x-t lang="en">Check the preview and start your day</x-t></h2>
         <p><x-t lang="zh-Hant">App 會先檢查時段是否重疊與格式是否合法，並顯示匯入預覽；如果格式有誤會用中文提示哪一段有問題，不會直接覆蓋舊時程。</x-t><x-t lang="en">DayFlow first checks the format and looks for overlapping blocks, then shows a preview. If something is wrong, it tells you which block, and your old schedule stays as it is.</x-t></p>
-        <p class="hint"><x-t lang="zh-Hant">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</x-t><x-t lang="en">By default the import stays on your iPhone. If you’re signed in, you can choose “Replace (this iPhone only)” or “Import and upload” at the bottom of the preview. Widgets and the Lock Screen Live Activity update once you confirm.</x-t></p>
+        <p><x-t lang="zh-Hant">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</x-t><x-t lang="en">By default the import stays on your iPhone. If you’re signed in, you can choose “Replace (this iPhone only)” or “Import and upload” at the bottom of the preview. Widgets and the Lock Screen Live Activity update once you confirm.</x-t></p>
       </section>
     </div>
 
@@ -454,67 +311,24 @@
       </ul>
     </details>
 
-    <footer>
-      <a href="../"><x-t lang="zh-Hant">返回首頁</x-t><x-t lang="en">Home</x-t></a>
-      <a href="../connect/"><x-t lang="zh-Hant">連接 Muse 說明</x-t><x-t lang="en">Connect Muse</x-t></a>
-      <a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a>
-    </footer>
-  </main>
+</main>
 
-  <script>
-    (function () {
-      const copySvg = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
-      const checkSvg = '<polyline points="20 6 9 17 4 12"></polyline>';
+<footer>
+  <div class="wrap">
+    <span><x-t lang="zh-Hant">從早到晚 DayFlow</x-t><x-t lang="en">DayFlow</x-t></span>
+    <nav><a href="../"><x-t lang="zh-Hant">首頁</x-t><x-t lang="en">Home</x-t></a><a href="../connect/ai/"><x-t lang="zh-Hant">連接說明</x-t><x-t lang="en">How to connect</x-t></a><a href="../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a><a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a></nav>
+  </div>
+</footer>
 
-      function fallbackCopy(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-        } finally {
-          document.body.removeChild(ta);
-        }
-      }
-
-      document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
-        let resetTimer = null;
-        const targetId = btn.getAttribute("data-copy-target");
-        const targetEl = targetId ? document.getElementById(targetId) : null;
-        const icon = btn.querySelector("svg");
-        const label = btn.querySelector(".copy-label");
-        if (!targetEl || !icon || !label) return;
-
-        btn.addEventListener("click", function () {
-          const text = targetEl.innerText.trim();
-          const markCopied = function () {
-            icon.innerHTML = checkSvg;
-            label.textContent = "Copied";
-            btn.setAttribute("data-copied", "true");
-            if (resetTimer) clearTimeout(resetTimer);
-            resetTimer = setTimeout(function () {
-              icon.innerHTML = copySvg;
-              label.textContent = "Copy";
-              btn.removeAttribute("data-copied");
-            }, 2000);
-          };
-
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(markCopied, function () {
-              fallbackCopy(text);
-              markCopied();
-            });
-          } else {
-            fallbackCopy(text);
-            markCopied();
-          }
-        });
-      });
-    })();
-  </script>
+<script>
+(() => {
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => btn.addEventListener('click', async () => {
+    const text = document.getElementById(btn.dataset.copyTarget);
+    try { await navigator.clipboard.writeText(text.innerText.trim()); }
+    catch { getSelection().selectAllChildren(text); return; } // 複製不了就選起來，讓人自己複製
+    setText(btn, '已複製', 'Copied'); setTimeout(() => setText(btn, '複製', 'Copy'), 2000);
+  }));
+})();
+</script>
 </body>
 </html>

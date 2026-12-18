@@ -1,118 +1,105 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-en="Connect Muse — DayFlow">連接 Muse — 從早到晚 DayFlow</title>
-  <link rel="alternate" type="text/markdown" href="../connect.md" />
-  <link rel="stylesheet" href="../assets/lang.css">
-  <script src="../assets/lang.js"></script>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --surface: #f7f7f7;
-      --hover: #ececec;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f0f0f;
-        --fg: #f5f5f5;
-        --muted: #a3a3a3;
-        --border: #2a2a2a;
-        --surface: #181818;
-        --hover: #252525;
-      }
-    }
-    body {
-      margin: 0;
-      padding: 32px 20px;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      line-height: 1.65;
-    }
-    main { max-width: 760px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
-    p.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-    a { color: var(--fg); }
-    .code-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .code-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px 8px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .code-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .copy-btn:hover {
-      background: var(--hover);
-      color: var(--fg);
-    }
-    .copy-btn[data-copied="true"] {
-      color: var(--fg);
-      border-color: var(--border);
-      background: var(--bg);
-    }
-    .copy-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-      padding: 18px 20px 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-    }
-    footer { margin-top: 20px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Connect Muse — DayFlow">連接 Muse — 從早到晚 DayFlow</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="text/markdown" href="../connect.md">
+<link rel="stylesheet" href="../assets/lang.css">
+<script src="../assets/lang.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas:#ffffff; --ink:#111111; --on-ink:#ffffff; --secondary:#666666; --quiet:#888888;
+    --faint:#bbbbbb; --hairline:#eeeeee; --border:#dddddd; --chip:#f2f2f2;
+    --margin: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas:#000000; --ink:#ededed; --on-ink:#111111; --secondary:#999999; --quiet:#777777;
+            --faint:#444444; --hairline:#222222; --border:#2e2e2e; --chip:#161616; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--canvas); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--margin); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; }
+
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1080px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:500; text-decoration:none; }
+  .brand picture { display:flex; }
+  .brand img { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); }
+  header nav { display:flex; align-items:center; gap:22px; font-size:13px; color:var(--quiet); }
+  header nav a { text-decoration:none; }
+  header nav a:hover, header nav a[aria-current] { color:var(--ink); }
+
+  .intro { padding: 56px 0 24px; }
+  h1 { font-size: clamp(30px, 4.4vw, 42px); line-height:1.2; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .lede { font-size:17px; line-height:1.75; color:var(--secondary); margin:18px 0 0; }
+
+  section { padding: 56px 0; border-top:1px solid var(--hairline); scroll-margin-top: 64px; }
+  p { font-size:16px; line-height:1.8; color:var(--secondary); margin:14px 0 0; }
+  p strong, li strong { color:var(--ink); font-weight:500; }
+  ul { margin:14px 0 0; padding-left:1.2em; color:var(--secondary); font-size:16px; line-height:1.8; }
+
+  .code-block { margin-top:12px; border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+  .code-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 20px; border-bottom:1px solid var(--hairline); }
+  .code-label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12px; color:var(--quiet); }
+  .copy-btn { flex:none; min-height:32px; padding:0 16px; border:1px solid var(--faint); border-radius:16px; background:none; color:inherit;
+              font-family:inherit; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; }
+  pre { margin:0; padding:18px 20px 20px; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; line-height:1.7; color:var(--ink); }
+  .lede a { color:var(--ink); }
+  details { border-top:1px solid var(--hairline); padding:16px 0; }
+  details:last-of-type { border-bottom:1px solid var(--hairline); }
+  summary { cursor:pointer; font-size:16px; font-weight:500; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--quiet); font-weight:300; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  details p { margin-top:10px; font-size:15px; }
+
+  footer { border-top:1px solid var(--hairline); margin-top:40px; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; min-height:72px; font-size:13px; color:var(--quiet); gap:16px; flex-wrap:wrap; max-width:1080px; }
+  footer nav { display:flex; gap:20px; } footer a { text-decoration:none; } footer a:hover { color:var(--ink); }
+
+  @media (max-width: 640px) {
+    :root { --margin: 22px; }
+    header nav a.hide-sm { display:none; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <button class="lang-btn lang-corner" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
-    <h1><x-t lang="zh-Hant">從早到晚 DayFlow — Muse 連接說明</x-t><x-t lang="en">Connect Muse to DayFlow</x-t></h1>
-    <p class="meta"><x-t lang="zh-Hant">將本頁網址交給支援 MCP 與 OAuth 2.1 Dynamic Client Registration 的 Muse 讀取即可自動完成設定；若你的 Muse 偏好純文字版本，亦可讀取 <a href="../connect.md">connect.md</a>。</x-t><x-t lang="en">Give this page’s address to a Muse that supports MCP and OAuth 2.1 Dynamic Client Registration, and it sets everything up by itself. If your Muse prefers plain text, it can read <a href="../connect.md">connect.md</a> instead.</x-t></p>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/icon.png" alt=""></picture><x-t lang="zh-Hant">從早到晚</x-t><x-t lang="en">DayFlow</x-t></a>
+    <nav>
+      <a class="hide-sm" href="../learn/"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a>
+      <a class="hide-sm" href="../connect/ai/"><x-t lang="zh-Hant">連接 AI</x-t><x-t lang="en">Connect AI</x-t></a>
+      <a class="hide-sm" href="../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1><x-t lang="zh-Hant">Muse 連接說明</x-t><x-t lang="en">Connect Muse to DayFlow</x-t></h1>
+    <p class="lede"><x-t lang="zh-Hant">將本頁網址交給支援 MCP 與 OAuth 2.1 Dynamic Client Registration 的 Muse 讀取即可自動完成設定；若你的 Muse 偏好純文字版本，亦可讀取 <a href="../connect.md">connect.md</a>。</x-t><x-t lang="en">Give this page’s address to a Muse that supports MCP and OAuth 2.1 Dynamic Client Registration, and it sets everything up by itself. If your Muse prefers plain text, it can read <a href="../connect.md">connect.md</a> instead.</x-t></p>
+  </div>
     <div class="code-block">
       <div class="code-header">
         <span class="code-label">connect.md</span>
-        <button id="copy-md-btn" class="copy-btn" type="button" aria-label="Copy Markdown">
-          <svg id="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span id="copy-label">Copy</span>
-        </button>
+        <button class="copy-btn" type="button" data-copy-target="guide-md"><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button>
       </div>
       <div id="guide-md"><pre lang="zh-Hant"># 從早到晚（DayFlow）Muse 連接說明
 
@@ -285,62 +272,24 @@ When the user shares Apple Calendar in the app, reading the schedule also return
 - Events may overlap each other. Treat the whole overlapping span as busy, never drop or move one yourself, and tell the user which ones clash so they can choose.
 - Blocks may not overlap, except two cal- blocks with each other; otherwise the whole schedule is rejected.</pre></div>
     </div>
-    <footer>
-      <a href="../"><x-t lang="zh-Hant">返回首頁</x-t><x-t lang="en">Home</x-t></a>
-      <a href="../json/"><x-t lang="zh-Hant">手動匯入 JSON 說明</x-t><x-t lang="en">Import JSON</x-t></a>
-      <a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a>
-    </footer>
-  </main>
-  <script>
-    (function () {
-      const btn = document.getElementById("copy-md-btn");
-      const icon = document.getElementById("copy-icon");
-      const label = document.getElementById("copy-label");
-      const guide = document.getElementById("guide-md");
-      const copySvg = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
-      const checkSvg = '<polyline points="20 6 9 17 4 12"></polyline>';
-      let resetTimer = null;
+</main>
 
-      function fallbackCopy(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-        } finally {
-          document.body.removeChild(ta);
-        }
-      }
+<footer>
+  <div class="wrap">
+    <span><x-t lang="zh-Hant">從早到晚 DayFlow</x-t><x-t lang="en">DayFlow</x-t></span>
+    <nav><a href="../"><x-t lang="zh-Hant">首頁</x-t><x-t lang="en">Home</x-t></a><a href="../connect/ai/"><x-t lang="zh-Hant">連接說明</x-t><x-t lang="en">How to connect</x-t></a><a href="../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a><a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a></nav>
+  </div>
+</footer>
 
-      btn.addEventListener("click", function () {
-        const text = guide.innerText.trim();
-        const markCopied = function () {
-          icon.innerHTML = checkSvg;
-          label.textContent = "Copied";
-          btn.setAttribute("data-copied", "true");
-          if (resetTimer) clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
-            icon.innerHTML = copySvg;
-            label.textContent = "Copy";
-            btn.removeAttribute("data-copied");
-          }, 2000);
-        };
-
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(markCopied, function () {
-            fallbackCopy(text);
-            markCopied();
-          });
-        } else {
-          fallbackCopy(text);
-          markCopied();
-        }
-      });
-    })();
-  </script>
+<script>
+(() => {
+  document.querySelectorAll('.copy-btn[data-copy-target]').forEach(btn => btn.addEventListener('click', async () => {
+    const text = document.getElementById(btn.dataset.copyTarget);
+    try { await navigator.clipboard.writeText(text.innerText.trim()); }
+    catch { getSelection().selectAllChildren(text); return; } // 複製不了就選起來，讓人自己複製
+    setText(btn, '已複製', 'Copied'); setTimeout(() => setText(btn, '複製', 'Copy'), 2000);
+  }));
+})();
+</script>
 </body>
 </html>
