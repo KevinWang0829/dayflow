@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>連接 Muse — 從早到晚 DayFlow</title>
+  <title data-en="Connect Muse — DayFlow">連接 Muse — 從早到晚 DayFlow</title>
   <link rel="alternate" type="text/markdown" href="../connect.md" />
+  <link rel="stylesheet" href="../assets/lang.css">
+  <script src="../assets/lang.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -98,8 +100,9 @@
 </head>
 <body>
   <main>
-    <h1>從早到晚 DayFlow — Muse 連接說明</h1>
-    <p class="meta">將本頁網址交給支援 MCP 與 OAuth 2.1 Dynamic Client Registration 的 Muse 讀取即可自動完成設定；若你的 Muse 偏好純文字版本，亦可讀取 <a href="../connect.md">connect.md</a>。</p>
+    <button class="lang-btn lang-corner" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    <h1><x-t lang="zh-Hant">從早到晚 DayFlow — Muse 連接說明</x-t><x-t lang="en">Connect Muse to DayFlow</x-t></h1>
+    <p class="meta"><x-t lang="zh-Hant">將本頁網址交給支援 MCP 與 OAuth 2.1 Dynamic Client Registration 的 Muse 讀取即可自動完成設定；若你的 Muse 偏好純文字版本，亦可讀取 <a href="../connect.md">connect.md</a>。</x-t><x-t lang="en">Give this page’s address to a Muse that supports MCP and OAuth 2.1 Dynamic Client Registration, and it sets everything up by itself. If your Muse prefers plain text, it can read <a href="../connect.md">connect.md</a> instead.</x-t></p>
     <div class="code-block">
       <div class="code-header">
         <span class="code-label">connect.md</span>
@@ -111,7 +114,7 @@
           <span id="copy-label">Copy</span>
         </button>
       </div>
-      <pre id="guide-md"># 從早到晚（DayFlow）Muse 連接說明
+      <div id="guide-md"><pre lang="zh-Hant"># 從早到晚（DayFlow）Muse 連接說明
 
 這份文件給 AI 助理（Muse）與開發者讀取，用來透過 OAuth 2.1 與 Dynamic Client Registration 連接使用者的「從早到晚」帳號，並在每天早上寫入或讀取當日時程。
 
@@ -133,7 +136,7 @@
 
 可用工具：
 1. upsert_daily_schedule — 寫入或更新指定日期時程（若該日已有 items，會依 item.id 保留使用者已打勾的 done 狀態）。
-2. get_daily_schedule — 讀取指定日期（預設今天 Asia/Taipei）的 blocks 與 items。
+2. get_daily_schedule — 讀取指定日期（預設今天 Asia/Taipei）的 blocks 與 items，以及 busySlots（使用者 Apple 行事曆上的行程，有分享才會有）。要把 busySlots 排進時程時，block 的 id 直接用它的 id（cal-…）；可以改名稱和備註，時間一律以行事曆為準。
 
 ### 方式 B：REST API
 - GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD：讀取當日時程
@@ -185,11 +188,87 @@
   - items[].done：布林值（false / true）
   - items[].note：字串（可為空字串 ""）
 - 請求上限：Payload 上限 64 KB；寫入頻率限制每帳號每分鐘最多 20 次。</pre>
+      <pre lang="en"># Connecting Muse to DayFlow
+
+This document is for AI assistants (Muse) and developers. It explains how to connect to a user's DayFlow account with OAuth 2.1 and Dynamic Client Registration, and how to write or read the day's schedule every morning.
+
+## 1. OAuth 2.1 discovery and Dynamic Client Registration
+
+- OAuth 2.1 Discovery: https://vzvxaznjmvxukqqkdrrx.supabase.co/.well-known/oauth-authorization-server/auth/v1
+- OIDC Discovery: https://vzvxaznjmvxukqqkdrrx.supabase.co/auth/v1/.well-known/openid-configuration
+- Authorization Code + PKCE (S256): required
+- Dynamic Client Registration: enabled. Register your Muse client through the registration_endpoint from Discovery, then give the user the authorization link to open in a browser, sign in, and tap "Allow".
+
+## 2. API and MCP endpoint
+
+- Endpoint URL: https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api
+- Auth header: Authorization: Bearer &lt;oauth_access_token&gt;
+- Isolation: the server only uses the user_id that the access token belongs to. Do not send another user_id.
+
+### Option A: MCP (Streamable HTTP / JSON-RPC 2.0 POST)
+Supported methods: initialize, tools/list, tools/call
+
+Available tools:
+1. upsert_daily_schedule — write or update the schedule for a date (if that day already has items, the user's checked done state is kept by item.id).
+2. get_daily_schedule — read the blocks and items for a date (defaults to today in Asia/Taipei, so pass the date if the user is in another time zone), plus busySlots (the user's Apple Calendar events, if they share them). To put a busySlot in the schedule, use its id (cal-…) as the block id; you may rename it or change its note, but its time always comes from the calendar.
+
+### Option B: REST API
+- GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD: read the day's schedule
+- POST https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api or PUT https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api: write the day's schedule (JSON body takes the same parameters as upsert_daily_schedule)
+
+## 3. Fixed JSON contract (follow it strictly, or the request is rejected)
+
+Write titles and notes in the user's language, and use the user's own time zone.
+
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "America/New_York",
+  "title": "Today",
+  "blocks": [
+    {
+      "id": "2026-12-11-0830-breakfast",
+      "start": "08:30",
+      "end": "09:00",
+      "title": "Breakfast and the news",
+      "category": "meal",
+      "note": "Read the news first",
+      "icon": "cup.and.saucer.fill",
+      "color": "orange"
+    }
+  ],
+  "items": [
+    {
+      "id": "todo-2026-12-11-01",
+      "title": "Reply to the client proposal",
+      "category": "work",
+      "priority": "high",
+      "done": false,
+      "note": ""
+    }
+  ]
+}
+
+### Field rules and allowed values
+- schemaVersion: must be 1
+- date: YYYY-MM-DD (must be a real calendar date)
+- timezone: a valid IANA time zone name (for example America/New_York)
+- blocks: non-empty array (up to 60 blocks). Each needs a unique id and start/end (24-hour HH:mm, with end &gt; start), and blocks must not overlap
+  - blocks[].category must be one of: free, meal, study, work, exercise, entertainment, rest, sleep, other
+  - blocks[].color must be one of: blue, green, orange, purple, pink, red, gray, teal, indigo, yellow
+  - blocks[].icon: an SF Symbol name
+  - blocks[].note: a string (may be "")
+- items: array (may be [], up to 100 items). Each needs a unique id
+  - items[].category must be only one of: work, study, other (block categories such as meal or exercise are not allowed)
+  - items[].priority must be one of: high, medium, low
+  - items[].done: boolean (false / true)
+  - items[].note: a string (may be "")
+- Limits: payload up to 64 KB; up to 20 writes per account per minute.</pre></div>
     </div>
     <footer>
-      <a href="../">返回首頁</a>
-      <a href="../json/">手動匯入 JSON 說明</a>
-      <a href="../privacy/">隱私權政策</a>
+      <a href="../"><x-t lang="zh-Hant">返回首頁</x-t><x-t lang="en">Home</x-t></a>
+      <a href="../json/"><x-t lang="zh-Hant">手動匯入 JSON 說明</x-t><x-t lang="en">Import JSON</x-t></a>
+      <a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a>
     </footer>
   </main>
   <script>
@@ -218,7 +297,7 @@
       }
 
       btn.addEventListener("click", function () {
-        const text = guide.textContent || "";
+        const text = guide.innerText.trim();
         const markCopied = function () {
           icon.innerHTML = checkSvg;
           label.textContent = "Copied";

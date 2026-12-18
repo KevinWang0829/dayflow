@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>從早到晚 DayFlow</title>
-<meta name="description" content="跟 AI 說一聲，一天就排好。連接 Muse 或其他支援 MCP 的 AI，時程直接出現在 iPhone 上，到點自動往下走。免費下載。">
+<title data-en="DayFlow">從早到晚 DayFlow</title>
+<meta name="description" content="跟 AI 說一聲，一天就排好。連接 Muse 或其他支援 MCP 的 AI，時程直接出現在 iPhone 上，到點自動往下走。免費下載。" data-en-content="Tell your AI, and your day is planned. Connect Muse or any AI with MCP, and the schedule shows up on your iPhone and moves along by itself. Free.">
 <meta property="og:title" content="從早到晚 DayFlow">
 <meta property="og:description" content="跟 AI 說一聲，一天就排好">
 <meta property="og:image" content="https://kevinwang0829.github.io/dayflow/assets/01-normal-light.jpg">
@@ -13,6 +13,8 @@
 <link rel="icon" href="./assets/icon.png" media="(prefers-color-scheme: light)">
 <link rel="icon" href="./assets/icon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./assets/lang.css">
+<script src="./assets/lang.js"></script>
 <style>
   :root {
     color-scheme: light dark;
@@ -43,7 +45,7 @@
   .thin-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 24px; border:1px solid var(--faint);
               color:var(--ink); border-radius:22px; font-size:15px; font-weight:500; text-decoration:none; }
   .pill-btn { display:inline-flex; align-items:center; height:36px; padding:0 14px; border:1px solid var(--ink); border-radius:18px;
-              background:var(--canvas); color:var(--ink); font:500 13px/1 inherit; font-family:inherit; cursor:pointer; }
+              background:var(--canvas); color:var(--ink); font:500 13px/1 inherit; font-family:inherit; white-space:nowrap; flex:none; cursor:pointer; }
 
   /* 導覽 */
   header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(12px); }
@@ -150,6 +152,7 @@
 
   /* 鎖定畫面與小工具：卡片是用 App 的 WidgetCardView 直接渲染的圖；動態島照 DayFlowLiveActivity 的 compact 版面 */
   .two { display:grid; grid-template-columns: 1fr 1.05fr; gap:56px; align-items:center; }
+  .two > * { min-width:0; }
   .lock { background: #1d1d1f; border-radius: 40px; padding: 26px 16px 22px; color:#fff; }
   .lock .island { width:fit-content; margin:0 auto; background:#000; border-radius:22px; height:36px; display:flex; align-items:center; gap:72px; padding:0 12px 0 10px; }
   .lock .island span { font-size:12px; font-weight:500; }
@@ -246,12 +249,13 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><picture><source srcset="./assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/icon.png" alt=""></picture>從早到晚</a>
+    <a class="brand" href="#"><picture><source srcset="./assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/icon.png" alt=""></picture><x-t lang="zh-Hant">從早到晚</x-t><x-t lang="en">DayFlow</x-t></a>
     <nav>
-      <a href="./learn/">運作原理</a>
-      <a href="./connect/ai/">連接 AI</a>
-      <a href="./json/">JSON 匯入</a>
-      <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633">免費下載</a>
+      <a href="./learn/"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a>
+      <a href="./connect/ai/"><x-t lang="zh-Hant">連接 AI</x-t><x-t lang="en">Connect AI</x-t></a>
+      <a href="./json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a>
+      <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633" data-en-href="https://apps.apple.com/app/id6846268633"><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Download free</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
     </nav>
   </div>
 </header>
@@ -260,53 +264,53 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <h1><span class="nb">跟 AI 說一聲，</span><br><span class="nb">一天就排好</span></h1>
-        <p class="lede">連接 Muse 或其他支援 MCP 的 AI，排好的時程直接出現在 iPhone 上。現在該做什麼，一眼就知道。</p>
+        <h1><span class="nb"><x-t lang="zh-Hant">跟 AI 說一聲，</x-t><x-t lang="en">Tell your AI,</x-t></span><br><span class="nb"><x-t lang="zh-Hant">一天就排好</x-t><x-t lang="en">your day is planned</x-t></span></h1>
+        <p class="lede"><x-t lang="zh-Hant">連接 Muse 或其他支援 MCP 的 AI，排好的時程直接出現在 iPhone 上。現在該做什麼，一眼就知道。</x-t><x-t lang="en">Connect Muse or any AI with MCP, and the plan shows up on your iPhone. One look tells you what to do now.</x-t></p>
         <div class="actions">
-          <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633"><svg class="hand-friend perch" data-friend="sprout" data-seed="import-check" data-size="56"></svg>免費下載</a>
-          <a class="thin-btn" href="#connect">怎麼連接 AI</a>
+          <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633" data-en-href="https://apps.apple.com/app/id6846268633"><svg class="hand-friend perch" data-friend="sprout" data-seed="import-check" data-size="56"></svg><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Download free</x-t></a>
+          <a class="thin-btn" href="#connect"><x-t lang="zh-Hant">怎麼連接 AI</x-t><x-t lang="en">How to connect</x-t></a>
         </div>
         <!-- <p class="beta-note">目前透過 TestFlight 公開測試</p> -->
       </div>
       <div class="stage" id="demo">
         <div class="chat" aria-hidden="true">
-          <div class="me">幫我排今天，晚上要把簡報整理完</div>
+          <div class="me"><x-t lang="zh-Hant">幫我排今天，晚上要把簡報整理完</x-t><x-t lang="en">Plan my day. I need to finish the slides tonight.</x-t></div>
           <div class="reply num">
-            <div>07:30 早餐</div><div>08:30 讀書：線性代數</div><div>12:00 午餐</div>
-            <div>13:30 寫報告初稿</div><div>17:30 跑步</div><div>20:15 整理明天的簡報</div>
+            <div><x-t lang="zh-Hant">07:30 早餐</x-t><x-t lang="en">07:30 Breakfast</x-t></div><div><x-t lang="zh-Hant">08:30 讀書：線性代數</x-t><x-t lang="en">08:30 Study: linear algebra</x-t></div><div><x-t lang="zh-Hant">12:00 午餐</x-t><x-t lang="en">12:00 Lunch</x-t></div>
+            <div><x-t lang="zh-Hant">13:30 寫報告初稿</x-t><x-t lang="en">13:30 Draft the report</x-t></div><div><x-t lang="zh-Hant">17:30 跑步</x-t><x-t lang="en">17:30 Run</x-t></div><div><x-t lang="zh-Hant">20:15 整理明天的簡報</x-t><x-t lang="en">20:15 Prep the slides</x-t></div>
           </div>
           <div class="tool"><svg class="hand-todo" data-seed="hero-tool" data-done="true"></svg><code>upsert_daily_schedule</code></div>
         </div>
-        <div class="phone live" role="img" aria-label="從早到晚的今日時程：已過去的時段被劃掉，正在進行的「整理明天的簡報」在底部倒數">
+        <div class="phone live" role="img" aria-label="從早到晚的今日時程：已過去的時段被劃掉，正在進行的「整理明天的簡報」在底部倒數" data-en-aria-label="Today in DayFlow: past blocks are crossed off, and “Prep the slides” is counting down at the bottom">
           <div class="screen">
             <div class="sb num"><span data-clock>20:41</span><i class="island"></i></div>
             <div class="empty">
               <svg class="hand-friend" data-friend="sprout" data-seed="schedule-empty" data-size="56"></svg>
-              <b>今天還沒有時程</b>
-              <span class="mini-ink">連接 Muse</span><span class="mini-quiet">匯入 JSON</span>
+              <b><x-t lang="zh-Hant">今天還沒有時程</x-t><x-t lang="en">No schedule today</x-t></b>
+              <span class="mini-ink"><x-t lang="zh-Hant">連接 Muse</x-t><x-t lang="en">Connect Muse</x-t></span><span class="mini-quiet"><x-t lang="zh-Hant">匯入 JSON</x-t><x-t lang="en">Import JSON</x-t></span>
             </div>
-            <div class="hd"><div><b>今日時程</b><small class="num">尚未匯入</small></div><span>設定</span><span class="plus">+</span></div>
+            <div class="hd"><div><b><x-t lang="zh-Hant">今日時程</x-t><x-t lang="en">Today</x-t></b><small class="num"><x-t lang="zh-Hant">尚未匯入</x-t><x-t lang="en">Not imported</x-t></small></div><span><x-t lang="zh-Hant">設定</x-t><x-t lang="en">Settings</x-t></span><span class="plus">+</span></div>
             <div class="list">
-              <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1">早餐</span></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-              <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2">讀書：線性代數</span><div class="nt">第 4 章習題</div></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-              <div class="row past"><div class="tm num"><b>12:00</b><small>13:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b3">午餐</span></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-              <div class="row past"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b4">寫報告初稿</span><div class="nt">先把大綱寫完</div></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-              <div class="row past"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b5">跑步</span></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-              <div class="row past"><div class="tm num"><b>19:00</b><small>20:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b6">晚餐</span></div></div>
-              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 15 分鐘</span></div>
-              <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>20:15</b><small>21:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">整理明天的簡報</span><div class="nt">把三張圖表補完</div></div></div>
+              <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1"><x-t lang="zh-Hant">早餐</x-t><x-t lang="en">Breakfast</x-t></span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+              <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2"><x-t lang="zh-Hant">讀書：線性代數</x-t><x-t lang="en">Study: linear algebra</x-t></span><div class="nt"><x-t lang="zh-Hant">第 4 章習題</x-t><x-t lang="en">Chapter 4 exercises</x-t></div></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+              <div class="row past"><div class="tm num"><b>12:00</b><small>13:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b3"><x-t lang="zh-Hant">午餐</x-t><x-t lang="en">Lunch</x-t></span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+              <div class="row past"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b4"><x-t lang="zh-Hant">寫報告初稿</x-t><x-t lang="en">Draft the report</x-t></span><div class="nt"><x-t lang="zh-Hant">先把大綱寫完</x-t><x-t lang="en">Finish the outline first</x-t></div></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+              <div class="row past"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b5"><x-t lang="zh-Hant">跑步</x-t><x-t lang="en">Run</x-t></span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+              <div class="row past"><div class="tm num"><b>19:00</b><small>20:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b6"><x-t lang="zh-Hant">晚餐</x-t><x-t lang="en">Dinner</x-t></span></div></div>
+              <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 15 分鐘</x-t><x-t lang="en">15 min free</x-t></span></div>
+              <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>20:15</b><small>21:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">整理明天的簡報</x-t><x-t lang="en">Prep the slides</x-t></span><div class="nt"><x-t lang="zh-Hant">把三張圖表補完</x-t><x-t lang="en">Finish the three charts</x-t></div></div></div>
             </div>
             <div class="timer">
               <i class="grab"></i>
-              <div class="t1"><b>整理明天的簡報</b><span class="num">20:15–21:45</span></div>
+              <div class="t1"><b><x-t lang="zh-Hant">整理明天的簡報</x-t><x-t lang="en">Prep the slides</x-t></b><span class="num">20:15–21:45</span></div>
               <div class="cd num" data-cd-short>1:02:14</div>
               <div class="hand-progress" data-seed="b7" data-fraction="0.31"></div>
-              <div class="t2"><span class="done">完成這段</span><span class="q">跳過</span><span class="q">+10分</span></div>
+              <div class="t2"><span class="done"><x-t lang="zh-Hant">完成這段</x-t><x-t lang="en">Done</x-t></span><span class="q"><x-t lang="zh-Hant">跳過</x-t><x-t lang="en">Skip</x-t></span><span class="q"><x-t lang="zh-Hant">+10分</x-t><x-t lang="en">+10 min</x-t></span></div>
             </div>
             <svg class="hand-tabpill" data-selected="schedule"></svg>
           </div>
@@ -318,33 +322,33 @@
   <div class="count" id="count">
     <div class="pin">
       <div class="layer paper" aria-hidden="false">
-        <div class="head"><h2>把眼前這一段，<br>好好做完</h2></div>
+        <div class="head"><h2><x-t lang="zh-Hant">把眼前這一段，</x-t><x-t lang="en">Finish</x-t><br><x-t lang="zh-Hant">好好做完</x-t><x-t lang="en">what’s in front of you</x-t></h2></div>
         <div class="range num">20:15–21:45</div>
-        <div class="title">整理明天的簡報</div>
+        <div class="title"><x-t lang="zh-Hant">整理明天的簡報</x-t><x-t lang="en">Prep the slides</x-t></div>
         <div class="digits num" data-cd>1:30:00</div>
-        <div class="memo">把三張圖表補完</div>
-        <div class="next num">22:00 看一集影集</div>
-        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg>完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+        <div class="memo"><x-t lang="zh-Hant">把三張圖表補完</x-t><x-t lang="en">Finish the three charts</x-t></div>
+        <div class="next num"><x-t lang="zh-Hant">22:00 看一集影集</x-t><x-t lang="en">22:00 Watch an episode</x-t></div>
+        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg><x-t lang="zh-Hant">完成這段</x-t><x-t lang="en">Done</x-t></div><div class="quiet"><span><x-t lang="zh-Hant">跳過這段</x-t><x-t lang="en">Skip this one</x-t></span><span><x-t lang="zh-Hant">延後 10 分鐘</x-t><x-t lang="en">Delay 10 min</x-t></span></div></div>
       </div>
       <div class="layer ink" aria-hidden="true">
-        <div class="head"><h2>把眼前這一段，<br>好好做完</h2></div>
+        <div class="head"><h2><x-t lang="zh-Hant">把眼前這一段，</x-t><x-t lang="en">Finish</x-t><br><x-t lang="zh-Hant">好好做完</x-t><x-t lang="en">what’s in front of you</x-t></h2></div>
         <div class="range num">20:15–21:45</div>
-        <div class="title">整理明天的簡報</div>
+        <div class="title"><x-t lang="zh-Hant">整理明天的簡報</x-t><x-t lang="en">Prep the slides</x-t></div>
         <div class="digits num" data-cd>1:30:00</div>
-        <div class="memo">把三張圖表補完</div>
-        <div class="next num">22:00 看一集影集</div>
-        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg>完成這段</div><div class="quiet"><span>跳過這段</span><span>延後 10 分鐘</span></div></div>
+        <div class="memo"><x-t lang="zh-Hant">把三張圖表補完</x-t><x-t lang="en">Finish the three charts</x-t></div>
+        <div class="next num"><x-t lang="zh-Hant">22:00 看一集影集</x-t><x-t lang="en">22:00 Watch an episode</x-t></div>
+        <div class="cap"><div class="btn"><svg class="hand-friend perch" data-friend="sprout" data-seed="b7" data-size="56"></svg><x-t lang="zh-Hant">完成這段</x-t><x-t lang="en">Done</x-t></div><div class="quiet"><span><x-t lang="zh-Hant">跳過這段</x-t><x-t lang="en">Skip this one</x-t></span><span><x-t lang="zh-Hant">延後 10 分鐘</x-t><x-t lang="en">Delay 10 min</x-t></span></div></div>
       </div>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <h2>往上拉看全螢幕，<br>往下收成小膠囊</h2>
+      <h2><x-t lang="zh-Hant">往上拉看全螢幕，</x-t><x-t lang="en">Pull up for full screen,</x-t><br><x-t lang="zh-Hant">往下收成小膠囊</x-t><x-t lang="en">down for a small pill</x-t></h2>
       <div class="sizes">
-        <figure><div class="phone"><img src="./assets/03-mini-light.jpg" alt="小膠囊計時器"></div><figcaption><b>小膠囊</b>一邊看時程，一邊倒數</figcaption></figure>
-        <figure><div class="phone"><img src="./assets/01-normal-light.jpg" alt="底部卡片計時器"></div><figcaption><b>底部卡片</b>完成、跳過、延後 10 分鐘</figcaption></figure>
-        <figure><div class="phone"><img src="./assets/02-full-light.jpg" alt="全螢幕計時器"></div><figcaption><b>全螢幕</b>只看眼前這一段</figcaption></figure>
+        <figure><div class="phone"><img src="./assets/03-mini-light.jpg" data-en-src="./assets/en/03-mini-light.jpg" alt="小膠囊計時器" data-en-alt="Timer as a small pill"></div><figcaption><b><x-t lang="zh-Hant">小膠囊</x-t><x-t lang="en">Small pill</x-t></b><x-t lang="zh-Hant">一邊看時程，一邊倒數</x-t><x-t lang="en">See the schedule and the countdown</x-t></figcaption></figure>
+        <figure><div class="phone"><img src="./assets/01-normal-light.jpg" data-en-src="./assets/en/01-normal-light.jpg" alt="底部卡片計時器" data-en-alt="Timer as a bottom card"></div><figcaption><b><x-t lang="zh-Hant">底部卡片</x-t><x-t lang="en">Bottom card</x-t></b><x-t lang="zh-Hant">完成、跳過、延後 10 分鐘</x-t><x-t lang="en">Done, skip, or delay 10 min</x-t></figcaption></figure>
+        <figure><div class="phone"><img src="./assets/02-full-light.jpg" data-en-src="./assets/en/02-full-light.jpg" alt="全螢幕計時器" data-en-alt="Full screen timer"></div><figcaption><b><x-t lang="zh-Hant">全螢幕</x-t><x-t lang="en">Full screen</x-t></b><x-t lang="zh-Hant">只看眼前這一段</x-t><x-t lang="en">Only what’s in front of you</x-t></figcaption></figure>
       </div>
     </div>
   </section>
@@ -354,23 +358,23 @@
   <section>
     <div class="wrap two">
       <div>
-        <h2>鎖定畫面倒數，<br>到點自動換段</h2>
-        <p class="sub">即時動態跟著時程走，不用一直解鎖。桌面小工具也看得到，小夥伴陪你從早到晚。</p>
+        <h2><x-t lang="zh-Hant">鎖定畫面倒數，</x-t><x-t lang="en">On your Lock Screen,</x-t><br><x-t lang="zh-Hant">到點自動換段</x-t><x-t lang="en">moving on by itself</x-t></h2>
+        <p class="sub"><x-t lang="zh-Hant">即時動態跟著時程走，不用一直解鎖。桌面小工具也看得到，小夥伴陪你從早到晚。</x-t><x-t lang="en">The Live Activity follows your schedule, so you don’t keep unlocking. It’s on your Home Screen too, with a little friend for company all day.</x-t></p>
         <div class="ls-row">
           <div>
             <picture>
-              <source srcset="./assets/widget-small-dark.png" media="(prefers-color-scheme: dark)">
-              <img class="widget-shot" src="./assets/widget-small-light.png" alt="主畫面小工具：整理明天的簡報，倒數 1:02:14，豆芽站在進度線尾端，背景是月亮和星星">
+              <source srcset="./assets/widget-small-dark.png" data-en-srcset="./assets/en/widget-small-dark.png" media="(prefers-color-scheme: dark)">
+              <img class="widget-shot" src="./assets/widget-small-light.png" data-en-src="./assets/en/widget-small-light.png" alt="主畫面小工具：整理明天的簡報，倒數 1:02:14，豆芽站在進度線尾端，背景是月亮和星星" data-en-alt="Home Screen widget: Prep the slides, 1:02:14 left, a sprout at the end of the progress line, with a moon and stars behind it">
             </picture>
-            <div class="label">主畫面小工具</div>
+            <div class="label"><x-t lang="zh-Hant">主畫面小工具</x-t><x-t lang="en">Home Screen widget</x-t></div>
           </div>
         </div>
       </div>
       <div class="lock">
         <div class="island"><svg class="hand-friend" data-friend="sprout" data-seed="7" data-size="22"></svg><span class="num" data-cd-short>1:02:14</span></div>
         <div class="time num" data-clock>20:43</div>
-        <div class="date">12 月 12 日 星期六</div>
-        <img src="./assets/live-activity-night.png" alt="鎖定畫面的即時動態：整理明天的簡報，倒數 1:02:14，接著 22:00 看一集影集">
+        <div class="date"><x-t lang="zh-Hant">12 月 12 日 星期六</x-t><x-t lang="en">Saturday, December 12</x-t></div>
+        <img src="./assets/live-activity-night.png" data-en-src="./assets/en/live-activity-night.png" alt="鎖定畫面的即時動態：整理明天的簡報，倒數 1:02:14，接著 22:00 看一集影集" data-en-alt="Lock Screen Live Activity: Prep the slides, 1:02:14 left, next at 22:00 Watch an episode">
       </div>
     </div>
   </section>
@@ -380,33 +384,33 @@
   <section id="connect">
     <div class="wrap two">
       <div>
-        <h2>連接一次，<br>之後說一聲就好</h2>
-        <p class="sub">支援 MCP 的 AI 都能連，只碰得到你自己的時程。</p>
-        <div class="more"><a href="./connect/ai/">哪些 AI 可以連？</a><a href="./learn/">MCP、JSON 是什麼？</a></div>
+        <h2><x-t lang="zh-Hant">連接一次，</x-t><x-t lang="en">Connect once,</x-t><br><x-t lang="zh-Hant">之後說一聲就好</x-t><x-t lang="en">then just say the word</x-t></h2>
+        <p class="sub"><x-t lang="zh-Hant">支援 MCP 的 AI 都能連，只碰得到你自己的時程。</x-t><x-t lang="en">Works with Muse, Claude and other AIs that support MCP. They can only reach your own schedule.</x-t></p>
+        <div class="more"><a href="./connect/ai/"><x-t lang="zh-Hant">哪些 AI 可以連？</x-t><x-t lang="en">Which AIs can connect?</x-t></a><a href="./learn/"><x-t lang="zh-Hant">MCP、JSON 是什麼？</x-t><x-t lang="en">What are MCP and JSON?</x-t></a></div>
       </div>
       <div class="connect-card">
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tab-muse" aria-controls="panel-muse" aria-selected="true">Muse</button>
-          <button type="button" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">其他 AI</button>
+          <button type="button" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1"><x-t lang="zh-Hant">其他 AI</x-t><x-t lang="en">Other AI</x-t></button>
         </div>
         <div class="panels">
           <div class="steps" role="tabpanel" id="panel-muse" aria-labelledby="tab-muse">
-            <div class="step"><i>1</i><div>先登入你的「從早到晚」帳號。</div></div>
-            <div class="step"><i>2</i><div>複製這段指令貼給你的 Muse。
-              <div class="instruction">幫我連接從早到晚，照 https://kevinwang0829.github.io/dayflow/connect 的說明設定，之後每天早上把我的時程寫進去。</div>
-              <button class="pill-btn copy" type="button" data-zh="複製指令">複製指令</button>
+            <div class="step"><i>1</i><div><x-t lang="zh-Hant">先登入你的「從早到晚」帳號。</x-t><x-t lang="en">Sign in to your DayFlow account.</x-t></div></div>
+            <div class="step"><i>2</i><div><x-t lang="zh-Hant">複製這段指令貼給你的 Muse。</x-t><x-t lang="en">Copy this message and send it to your Muse.</x-t>
+              <div class="instruction"><x-t lang="zh-Hant">幫我連接從早到晚，照 https://kevinwang0829.github.io/dayflow/connect 的說明設定，之後每天早上把我的時程寫進去。</x-t><x-t lang="en">Connect me to DayFlow by following https://kevinwang0829.github.io/dayflow/connect, then write my schedule into it every morning.</x-t></div>
+              <button class="pill-btn copy" type="button" data-zh="複製指令"><x-t lang="zh-Hant">複製指令</x-t><x-t lang="en">Copy</x-t></button>
             </div></div>
-            <div class="step"><i>3</i><div>Muse 讀取說明頁後會提供授權連結，打開連結登入並按下同意即完成連接。</div></div>
-            <a class="aside" href="https://muse.ai/join" target="_blank" rel="noopener">還沒有 Muse？</a>
+            <div class="step"><i>3</i><div><x-t lang="zh-Hant">Muse 讀取說明頁後會提供授權連結，打開連結登入並按下同意即完成連接。</x-t><x-t lang="en">Muse reads the guide and sends you a link. Open it, sign in, and tap Allow.</x-t></div></div>
+            <a class="aside" href="https://muse.ai/join" target="_blank" rel="noopener"><x-t lang="zh-Hant">還沒有 Muse？</x-t><x-t lang="en">Don’t have Muse yet?</x-t></a>
           </div>
           <div class="steps" role="tabpanel" id="panel-other" aria-labelledby="tab-other" data-off>
-            <div class="step"><i>1</i><div>先登入你的「從早到晚」帳號。</div></div>
-            <div class="step"><i>2</i><div>在 Claude 這類支援 MCP 的 AI 裡新增自訂連接器，貼上這個網址。
+            <div class="step"><i>1</i><div><x-t lang="zh-Hant">先登入你的「從早到晚」帳號。</x-t><x-t lang="en">Sign in to your DayFlow account.</x-t></div></div>
+            <div class="step"><i>2</i><div><x-t lang="zh-Hant">在 Claude 這類支援 MCP 的 AI 裡新增自訂連接器，貼上這個網址。</x-t><x-t lang="en">In an AI that supports MCP, like Claude, add a custom connector and paste this address.</x-t>
               <div class="instruction">https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api</div>
-              <button class="pill-btn copy" type="button" data-zh="複製網址">複製網址</button>
+              <button class="pill-btn copy" type="button" data-zh="複製網址"><x-t lang="zh-Hant">複製網址</x-t><x-t lang="en">Copy</x-t></button>
             </div></div>
-            <div class="step"><i>3</i><div>按連接，登入並按下同意即完成連接。</div></div>
-            <a class="aside" href="./connect/ai/">看每一家怎麼設定</a>
+            <div class="step"><i>3</i><div><x-t lang="zh-Hant">按連接，登入並按下同意即完成連接。</x-t><x-t lang="en">Tap Connect, sign in, and tap Allow.</x-t></div></div>
+            <a class="aside" href="./connect/ai/"><x-t lang="zh-Hant">看每一家怎麼設定</x-t><x-t lang="en">See the steps for each AI</x-t></a>
           </div>
         </div>
       </div>
@@ -417,35 +421,35 @@
 
   <section>
     <div class="wrap">
-      <h2>平常的一天，<br>辦活動那天也行</h2>
-      <p class="sub">沒排時間的事，AI 也幫你記進待辦</p>
+      <h2><x-t lang="zh-Hant">平常的一天，</x-t><x-t lang="en">For an ordinary day,</x-t><br><x-t lang="zh-Hant">辦活動那天也行</x-t><x-t lang="en">and for the big event</x-t></h2>
+      <p class="sub"><x-t lang="zh-Hant">沒排時間的事，AI 也幫你記進待辦</x-t><x-t lang="en">Things without a time go into your to-dos</x-t></p>
       <div class="uses">
         <div class="sheet">
-          <div class="cap">平常的一天</div>
-          <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1">早餐</span></div></div>
-          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-          <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2">讀書：線性代數</span><div class="nt">第 4 章習題</div></div></div>
-          <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">寫報告初稿</span><div class="nt">先把大綱寫完</div></div></div>
-          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num">空檔 30 分鐘</span></div>
-          <div class="row"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">跑步</span></div></div>
+          <div class="cap"><x-t lang="zh-Hant">平常的一天</x-t><x-t lang="en">An ordinary day</x-t></div>
+          <div class="row past"><div class="tm num"><b>07:30</b><small>08:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b1"><x-t lang="zh-Hant">早餐</x-t><x-t lang="en">Breakfast</x-t></span></div></div>
+          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+          <div class="row past"><div class="tm num"><b>08:30</b><small>11:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="b2"><x-t lang="zh-Hant">讀書：線性代數</x-t><x-t lang="en">Study: linear algebra</x-t></span><div class="nt"><x-t lang="zh-Hant">第 4 章習題</x-t><x-t lang="en">Chapter 4 exercises</x-t></div></div></div>
+          <div class="row now" style="--accent:rgb(87,94,173)"><div class="tm num"><b>13:30</b><small>17:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">寫報告初稿</x-t><x-t lang="en">Draft the report</x-t></span><div class="nt"><x-t lang="zh-Hant">先把大綱寫完</x-t><x-t lang="en">Finish the outline first</x-t></div></div></div>
+          <div class="gap"><div class="sp"></div><div class="rl"><i></i></div><span class="num"><x-t lang="zh-Hant">空檔 30 分鐘</x-t><x-t lang="en">30 min free</x-t></span></div>
+          <div class="row"><div class="tm num"><b>17:30</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">跑步</x-t><x-t lang="en">Run</x-t></span></div></div>
           <div class="todos">
-            <div class="grp">優先</div>
-            <div class="todo done"><svg class="hand-todo" data-seed="t1" data-done="true"></svg><span class="tt"><span class="hand-strike" data-seed="t1">交報名表</span></span><span class="cat" style="--dot:rgb(71,125,184)"><i></i>讀書</span></div>
-            <div class="todo"><svg class="hand-todo" data-seed="t2"></svg><span class="tt">回老師的信</span><span class="cat" style="--dot:rgb(87,94,173)"><i></i>工作</span></div>
-            <div class="grp">有空再做</div>
-            <div class="todo"><svg class="hand-todo" data-seed="t3"></svg><span class="tt">整理照片</span><span class="cat" style="--dot:rgb(120,120,120)"><i></i>其他</span></div>
+            <div class="grp"><x-t lang="zh-Hant">優先</x-t><x-t lang="en">High</x-t></div>
+            <div class="todo done"><svg class="hand-todo" data-seed="t1" data-done="true"></svg><span class="tt"><span class="hand-strike" data-seed="t1"><x-t lang="zh-Hant">交報名表</x-t><x-t lang="en">Hand in the sign-up form</x-t></span></span><span class="cat" style="--dot:rgb(71,125,184)"><i></i><x-t lang="zh-Hant">讀書</x-t><x-t lang="en">Study</x-t></span></div>
+            <div class="todo"><svg class="hand-todo" data-seed="t2"></svg><span class="tt"><x-t lang="zh-Hant">回老師的信</x-t><x-t lang="en">Reply to my teacher</x-t></span><span class="cat" style="--dot:rgb(87,94,173)"><i></i><x-t lang="zh-Hant">工作</x-t><x-t lang="en">Work</x-t></span></div>
+            <div class="grp"><x-t lang="zh-Hant">有空再做</x-t><x-t lang="en">Someday</x-t></div>
+            <div class="todo"><svg class="hand-todo" data-seed="t3"></svg><span class="tt"><x-t lang="zh-Hant">整理照片</x-t><x-t lang="en">Sort photos</x-t></span><span class="cat" style="--dot:rgb(120,120,120)"><i></i><x-t lang="zh-Hant">其他</x-t><x-t lang="en">Other</x-t></span></div>
           </div>
         </div>
         <div class="sheet">
-          <div class="cap">辦活動的那天</div>
-          <div class="row past"><div class="tm num"><b>14:00</b><small>17:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e1">場佈・彩排</span></div></div>
-          <div class="row past"><div class="tm num"><b>18:00</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e2">來賓報到</span><div class="nt">名牌在 A 桌</div></div></div>
-          <div class="row now" style="--accent:rgb(199,87,128)"><div class="tm num"><b>18:30</b><small>18:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">開場致詞</span><div class="nt">提醒手機靜音</div></div></div>
-          <div class="row"><div class="tm num"><b>18:45</b><small>19:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">第一位講者</span></div></div>
-          <div class="row"><div class="tm num"><b>19:30</b><small>19:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">中場休息</span></div></div>
-          <div class="row"><div class="tm num"><b>19:45</b><small>20:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">第二位講者</span><div class="nt">投影片在隨身碟</div></div></div>
-          <div class="row"><div class="tm num"><b>20:30</b><small>21:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">交流時間</span></div></div>
-          <div class="row"><div class="tm num"><b>21:00</b><small>21:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti">撤場</span><div class="nt">鑰匙還給管理室</div></div></div>
+          <div class="cap"><x-t lang="zh-Hant">辦活動的那天</x-t><x-t lang="en">The day of the event</x-t></div>
+          <div class="row past"><div class="tm num"><b>14:00</b><small>17:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e1"><x-t lang="zh-Hant">場佈・彩排</x-t><x-t lang="en">Setup and rehearsal</x-t></span></div></div>
+          <div class="row past"><div class="tm num"><b>18:00</b><small>18:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti hand-strike" data-seed="e2"><x-t lang="zh-Hant">來賓報到</x-t><x-t lang="en">Guest check-in</x-t></span><div class="nt"><x-t lang="zh-Hant">名牌在 A 桌</x-t><x-t lang="en">Name tags on table A</x-t></div></div></div>
+          <div class="row now" style="--accent:rgb(199,87,128)"><div class="tm num"><b>18:30</b><small>18:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">開場致詞</x-t><x-t lang="en">Opening remarks</x-t></span><div class="nt"><x-t lang="zh-Hant">提醒手機靜音</x-t><x-t lang="en">Remind everyone to mute phones</x-t></div></div></div>
+          <div class="row"><div class="tm num"><b>18:45</b><small>19:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">第一位講者</x-t><x-t lang="en">First speaker</x-t></span></div></div>
+          <div class="row"><div class="tm num"><b>19:30</b><small>19:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">中場休息</x-t><x-t lang="en">Intermission</x-t></span></div></div>
+          <div class="row"><div class="tm num"><b>19:45</b><small>20:30</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">第二位講者</x-t><x-t lang="en">Second speaker</x-t></span><div class="nt"><x-t lang="zh-Hant">投影片在隨身碟</x-t><x-t lang="en">Slides are on the USB drive</x-t></div></div></div>
+          <div class="row"><div class="tm num"><b>20:30</b><small>21:00</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">交流時間</x-t><x-t lang="en">Mingling</x-t></span></div></div>
+          <div class="row"><div class="tm num"><b>21:00</b><small>21:45</small></div><div class="rail"><i></i></div><div class="bd"><span class="ti"><x-t lang="zh-Hant">撤場</x-t><x-t lang="en">Teardown</x-t></span><div class="nt"><x-t lang="zh-Hant">鑰匙還給管理室</x-t><x-t lang="en">Return the keys to the front desk</x-t></div></div></div>
         </div>
       </div>
     </div>
@@ -455,20 +459,20 @@
 
   <section>
     <div class="wrap">
-      <h2>白天黑夜，<br>都一樣安靜</h2>
-      <p class="sub">支援深色模式，晚上看也不刺眼</p>
+      <h2><x-t lang="zh-Hant">白天黑夜，</x-t><x-t lang="en">Day or night,</x-t><br><x-t lang="zh-Hant">都一樣安靜</x-t><x-t lang="en">just as quiet</x-t></h2>
+      <p class="sub"><x-t lang="zh-Hant">支援深色模式，晚上看也不刺眼</x-t><x-t lang="en">Dark mode is easy on your eyes at night</x-t></p>
       <div class="shots pair">
-        <div class="phone"><img src="./assets/01-normal-light.jpg" alt="淺色模式時程"></div>
-        <div class="phone"><img src="./assets/05-normal-dark.jpg" alt="深色模式時程"></div>
+        <div class="phone"><img src="./assets/01-normal-light.jpg" data-en-src="./assets/en/01-normal-light.jpg" alt="淺色模式時程" data-en-alt="Schedule in light mode"></div>
+        <div class="phone"><img src="./assets/05-normal-dark.jpg" data-en-src="./assets/en/05-normal-dark.jpg" alt="深色模式時程" data-en-alt="Schedule in dark mode"></div>
       </div>
     </div>
   </section>
 
   <div class="final" id="download">
     <div class="wrap">
-      <h2>完全免費</h2>
-      <p class="sub">不用訂閱，也沒有內購</p>
-      <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633"><svg class="hand-friend perch" data-friend="cat" data-seed="confirm-import" data-size="56"></svg>在 iPhone 上免費下載</a>
+      <h2><x-t lang="zh-Hant">完全免費</x-t><x-t lang="en">Completely free</x-t></h2>
+      <p class="sub"><x-t lang="zh-Hant">不用訂閱，也沒有內購</x-t><x-t lang="en">No subscription, no in-app purchases</x-t></p>
+      <a class="ink-btn" href="https://apps.apple.com/tw/app/%E5%BE%9E%E6%97%A9%E5%88%B0%E6%99%9A-dayflow/id6846268633" data-en-href="https://apps.apple.com/app/id6846268633"><svg class="hand-friend perch" data-friend="cat" data-seed="confirm-import" data-size="56"></svg><x-t lang="zh-Hant">在 iPhone 上免費下載</x-t><x-t lang="en">Download free on iPhone</x-t></a>
       <!-- <p class="beta-note">目前透過 TestFlight 公開測試</p> -->
     </div>
   </div>
@@ -476,8 +480,8 @@
 
 <footer>
   <div class="wrap">
-    <span>從早到晚 DayFlow</span>
-    <nav><a href="./learn/">運作原理</a><a href="./connect/ai/">連接說明</a><a href="./json/">JSON 匯入</a><a href="./privacy/">隱私權政策</a></nav>
+    <span><x-t lang="zh-Hant">從早到晚 DayFlow</x-t><x-t lang="en">DayFlow</x-t></span>
+    <nav><a href="./learn/"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a><a href="./connect/ai/"><x-t lang="zh-Hant">連接說明</x-t><x-t lang="en">How to connect</x-t></a><a href="./json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a><a href="./privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a></nav>
   </div>
 </footer>
 
@@ -527,7 +531,7 @@
     const text = btn.previousElementSibling;
     try { await navigator.clipboard.writeText(text.innerText.trim()); }
     catch { getSelection().selectAllChildren(text); return; } // 複製不了就選起來，讓人自己複製
-    btn.textContent = '已複製'; setTimeout(() => btn.textContent = btn.dataset.zh, 2000);
+    setText(btn, '已複製', 'Copied'); setTimeout(() => setText(btn, btn.dataset.zh, 'Copy'), 2000);
   }));
 
   const tabs = [...document.querySelectorAll('.tabs [role=tab]')];

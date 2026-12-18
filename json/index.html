@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>手動匯入 JSON 說明 — 從早到晚 DayFlow</title>
+  <title data-en="Import JSON — DayFlow">手動匯入 JSON 說明 — 從早到晚 DayFlow</title>
+  <link rel="stylesheet" href="../assets/lang.css">
+  <script src="../assets/lang.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -203,6 +205,8 @@
     details.spec[open] summary::after {
       content: "收合";
     }
+    html[data-lang="en"] details.spec summary::after { content: "Show"; }
+    html[data-lang="en"] details.spec[open] summary::after { content: "Hide"; }
     details.spec ul {
       margin: 12px 0 4px;
       padding-left: 18px;
@@ -226,16 +230,17 @@
 </head>
 <body>
   <main>
-    <h1>從早到晚 DayFlow — 手動匯入 JSON 說明</h1>
-    <p class="meta">不需要連接 Muse，只要 3 個步驟就能把今日時程匯入 iPhone，搭配 Widget 與 Live Activity 使用。</p>
+    <button class="lang-btn lang-corner" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+    <h1><x-t lang="zh-Hant">從早到晚 DayFlow — 手動匯入 JSON 說明</x-t><x-t lang="en">Import JSON into DayFlow</x-t></h1>
+    <p class="meta"><x-t lang="zh-Hant">不需要連接 Muse，只要 3 個步驟就能把今日時程匯入 iPhone，搭配 Widget 與 Live Activity 使用。</x-t><x-t lang="en">No Muse needed. Three steps put today’s schedule on your iPhone, with widgets and Live Activities.</x-t></p>
 
     <div class="steps">
       <section class="step">
         <span class="step-num">1</span>
-        <h2>取得今天的時程 JSON</h2>
-        <p class="hint">選一種最順手的方式產生 JSON：請 AI 幫你排好並輸出（方式 A），或直接複製範本修改（方式 B）。</p>
+        <h2><x-t lang="zh-Hant">取得今天的時程 JSON</x-t><x-t lang="en">Get today’s schedule as JSON</x-t></h2>
+        <p class="hint"><x-t lang="zh-Hant">選一種最順手的方式產生 JSON：請 AI 幫你排好並輸出（方式 A），或直接複製範本修改（方式 B）。</x-t><x-t lang="en">Pick whichever is easier: ask an AI to plan the day and output JSON (option A), or copy the template and edit it (option B).</x-t></p>
 
-        <div class="sub-label">方式 A｜貼給 ChatGPT / Claude / Gemini 產生（建議）</div>
+        <div class="sub-label"><x-t lang="zh-Hant">方式 A｜貼給 ChatGPT / Claude / Gemini 產生（建議）</x-t><x-t lang="en">Option A: paste this into ChatGPT / Claude / Gemini (recommended)</x-t></div>
         <div class="code-block">
           <div class="code-header">
             <span class="code-label">ai-prompt.txt</span>
@@ -247,7 +252,7 @@
               <span class="copy-label">Copy</span>
             </button>
           </div>
-          <pre id="ai-prompt">請根據我今天的安排，只輸出一段合法且不含註解的 JSON 給我匯入「從早到晚（DayFlow）」App，嚴格遵守以下欄位合約：
+          <div id="ai-prompt"><pre lang="zh-Hant">請根據我今天的安排，只輸出一段合法且不含註解的 JSON 給我匯入「從早到晚（DayFlow）」App，嚴格遵守以下欄位合約：
 1. 最外層固定欄位：
    - schemaVersion: 1
    - date: "YYYY-MM-DD"（有效日曆日期）
@@ -263,9 +268,25 @@
    - id（不可重複）, title, done（false）, note（可為 ""）
    - category 僅限：work, study, other（不可使用 meal、exercise 等 blocks 分類）
    - priority 僅限：high, medium, low</pre>
+          <pre lang="en">Plan my day from what I tell you, and reply with a single valid JSON object (no comments) that I can import into the DayFlow app. Follow this contract strictly:
+1. Top-level fields:
+   - schemaVersion: 1
+   - date: "YYYY-MM-DD" (a real calendar date)
+   - timezone: my IANA time zone, for example "America/New_York"
+   - title: "Today"
+   - blocks: a non-empty array
+   - items: an array of to-dos (may be [])
+2. Every entry in blocks[] must have:
+   - id (unique within the file), start ("HH:mm"), end ("HH:mm", later than start; blocks must not overlap), title, note (may be ""), icon (a valid SF Symbol name)
+   - category, only: free, meal, study, work, exercise, entertainment, rest, sleep, other
+   - color, only: blue, green, orange, purple, pink, red, gray, teal, indigo, yellow
+3. Every entry in items[] must have:
+   - id (unique), title, done (false), note (may be "")
+   - category, only: work, study, other (not block categories such as meal or exercise)
+   - priority, only: high, medium, low</pre></div>
         </div>
 
-        <div class="sub-label">方式 B｜直接複製完整 JSON 範本手動修改</div>
+        <div class="sub-label"><x-t lang="zh-Hant">方式 B｜直接複製完整 JSON 範本手動修改</x-t><x-t lang="en">Option B: copy the full JSON template and edit it</x-t></div>
         <div class="code-block">
           <div class="code-header">
             <span class="code-label">daily-schedule.json</span>
@@ -277,7 +298,7 @@
               <span class="copy-label">Copy</span>
             </button>
           </div>
-          <pre id="sample-json">{
+          <div id="sample-json"><pre lang="zh-Hant">{
   "schemaVersion": 1,
   "date": "2026-12-12",
   "timezone": "Asia/Taipei",
@@ -333,54 +354,110 @@
     }
   ]
 }</pre>
+          <pre lang="en">{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "timezone": "America/New_York",
+  "title": "Today",
+  "blocks": [
+    {
+      "id": "2026-12-12-0830-breakfast",
+      "start": "08:30",
+      "end": "09:00",
+      "title": "Breakfast and the news",
+      "category": "meal",
+      "note": "Read the news first",
+      "icon": "cup.and.saucer.fill",
+      "color": "orange"
+    },
+    {
+      "id": "2026-12-12-0900-deepwork",
+      "start": "09:00",
+      "end": "11:30",
+      "title": "Deep work",
+      "category": "work",
+      "note": "Finish the quarterly planning deck",
+      "icon": "laptopcomputer",
+      "color": "indigo"
+    },
+    {
+      "id": "2026-12-12-1200-lunch",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Lunch break",
+      "category": "meal",
+      "note": "",
+      "icon": "fork.knife",
+      "color": "green"
+    }
+  ],
+  "items": [
+    {
+      "id": "todo-2026-12-12-01",
+      "title": "Send out the meeting notes",
+      "category": "work",
+      "priority": "high",
+      "done": false,
+      "note": ""
+    },
+    {
+      "id": "todo-2026-12-12-02",
+      "title": "Read the Swift Concurrency chapter",
+      "category": "study",
+      "priority": "medium",
+      "done": false,
+      "note": ""
+    }
+  ]
+}</pre></div>
         </div>
       </section>
 
       <section class="step">
         <span class="step-num">2</span>
-        <h2>把 JSON 匯入「從早到晚」App</h2>
-        <p class="hint">支援三種入口，任選一種即可：</p>
+        <h2><x-t lang="zh-Hant">把 JSON 匯入「從早到晚」App</x-t><x-t lang="en">Import the JSON into DayFlow</x-t></h2>
+        <p class="hint"><x-t lang="zh-Hant">支援三種入口，任選一種即可：</x-t><x-t lang="en">Any of these three works:</x-t></p>
         <ul class="method-list">
           <li>
-            <strong>貼上 JSON 文字（最快）</strong>
-            <span>複製剛取得的 JSON，打開「從早到晚」→ 右上角「匯入」→ 貼進文字框並解析。</span>
+            <strong><x-t lang="zh-Hant">貼上 JSON 文字（最快）</x-t><x-t lang="en">Paste the JSON (fastest)</x-t></strong>
+            <span><x-t lang="zh-Hant">複製剛取得的 JSON，打開「從早到晚」→ 右上角「匯入」→ 貼進文字框並解析。</x-t><x-t lang="en">Copy the JSON, open DayFlow, tap + at the top right, then “Paste from clipboard”.</x-t></span>
           </li>
           <li>
-            <strong>直接分享 <code>.json</code> 檔案</strong>
-            <span>在「檔案」App 或其他通訊／筆記工具點開 <code>.json</code>，按分享並選擇「從早到晚」。</span>
+            <strong><x-t lang="zh-Hant">直接分享 <code>.json</code> 檔案</x-t><x-t lang="en">Share a <code>.json</code> file</x-t></strong>
+            <span><x-t lang="zh-Hant">在「檔案」App 或其他通訊／筆記工具點開 <code>.json</code>，按分享並選擇「從早到晚」。</x-t><x-t lang="en">Open the <code>.json</code> in Files, a chat or a notes app, tap Share, and choose DayFlow.</x-t></span>
           </li>
           <li>
-            <strong>在 App 內選取檔案</strong>
-            <span>打開「從早到晚」→「匯入」→「選擇 JSON 檔案」，挑選存放在 iCloud 或本機的 <code>.json</code>。</span>
+            <strong><x-t lang="zh-Hant">在 App 內選取檔案</x-t><x-t lang="en">Choose a file in the app</x-t></strong>
+            <span><x-t lang="zh-Hant">打開「從早到晚」→「匯入」→「選擇 JSON 檔案」，挑選存放在 iCloud 或本機的 <code>.json</code>。</x-t><x-t lang="en">Open DayFlow, tap +, then “Choose a .json file”, and pick one from iCloud or your iPhone.</x-t></span>
           </li>
         </ul>
       </section>
 
       <section class="step">
         <span class="step-num">3</span>
-        <h2>預覽確認，開始照表走</h2>
-        <p>App 會先檢查時段是否重疊與格式是否合法，並顯示匯入預覽；如果格式有誤會用中文提示哪一段有問題，不會直接覆蓋舊時程。</p>
-        <p class="hint">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</p>
+        <h2><x-t lang="zh-Hant">預覽確認，開始照表走</x-t><x-t lang="en">Check the preview and start your day</x-t></h2>
+        <p><x-t lang="zh-Hant">App 會先檢查時段是否重疊與格式是否合法，並顯示匯入預覽；如果格式有誤會用中文提示哪一段有問題，不會直接覆蓋舊時程。</x-t><x-t lang="en">DayFlow first checks the format and looks for overlapping blocks, then shows a preview. If something is wrong, it tells you which block, and your old schedule stays as it is.</x-t></p>
+        <p class="hint"><x-t lang="zh-Hant">手動匯入預設只儲存在 iPhone 本機；若你已登入帳號，預覽底部可選擇「僅存本機」或「匯入並上傳至帳號」。確認完成後，桌面 Widget 與鎖定畫面 Live Activity 會同步更新。</x-t><x-t lang="en">By default the import stays on your iPhone. If you’re signed in, you can choose “Replace (this iPhone only)” or “Import and upload” at the bottom of the preview. Widgets and the Lock Screen Live Activity update once you confirm.</x-t></p>
       </section>
     </div>
 
     <details class="spec">
-      <summary>欄位規格與允許值速查（選讀）</summary>
+      <summary><x-t lang="zh-Hant">欄位規格與允許值速查（選讀）</x-t><x-t lang="en">Field rules and allowed values (optional)</x-t></summary>
       <ul>
-        <li><code>schemaVersion</code>：固定為 <code>1</code>。</li>
-        <li><code>date</code>：<code>YYYY-MM-DD</code>，須為有效日曆日期（例如不可填 <code>2026-02-30</code>）。</li>
-        <li><code>timezone</code>：有效 IANA 時區名稱（如 <code>Asia/Taipei</code>）。</li>
-        <li><code>blocks[].start</code> / <code>end</code>：24 小時制 <code>HH:mm</code>，每段須符合 <code>end &gt; start</code> 且彼此不可重疊。</li>
-        <li><code>blocks[].category</code> 允許值：<code>free</code>、<code>meal</code>、<code>study</code>、<code>work</code>、<code>exercise</code>、<code>entertainment</code>、<code>rest</code>、<code>sleep</code>、<code>other</code>。</li>
-        <li><code>blocks[].color</code> 允許值：<code>blue</code>、<code>green</code>、<code>orange</code>、<code>purple</code>、<code>pink</code>、<code>red</code>、<code>gray</code>、<code>teal</code>、<code>indigo</code>、<code>yellow</code>。</li>
-        <li><code>items</code>（可省略，相容舊版純 <code>blocks</code> 格式）：每項需有不重複 <code>id</code>、<code>category</code> 僅限 <code>work</code> / <code>study</code> / <code>other</code>、<code>priority</code> 僅限 <code>high</code> / <code>medium</code> / <code>low</code>、<code>done</code> 為布林值。</li>
+        <li><x-t lang="zh-Hant"><code>schemaVersion</code>：固定為 <code>1</code>。</x-t><x-t lang="en"><code>schemaVersion</code>: always <code>1</code>.</x-t></li>
+        <li><x-t lang="zh-Hant"><code>date</code>：<code>YYYY-MM-DD</code>，須為有效日曆日期（例如不可填 <code>2026-02-30</code>）。</x-t><x-t lang="en"><code>date</code>: <code>YYYY-MM-DD</code>, a real calendar date (<code>2026-02-30</code> won’t work).</x-t></li>
+        <li><x-t lang="zh-Hant"><code>timezone</code>：有效 IANA 時區名稱（如 <code>Asia/Taipei</code>）。</x-t><x-t lang="en"><code>timezone</code>: a valid IANA time zone name (such as <code>America/New_York</code>).</x-t></li>
+        <li><x-t lang="zh-Hant"><code>blocks[].start</code> / <code>end</code>：24 小時制 <code>HH:mm</code>，每段須符合 <code>end &gt; start</code> 且彼此不可重疊。</x-t><x-t lang="en"><code>blocks[].start</code> / <code>end</code>: 24-hour <code>HH:mm</code>, with <code>end &gt; start</code> and no overlaps.</x-t></li>
+        <li><x-t lang="zh-Hant"><code>blocks[].category</code> 允許值：<code>free</code>、<code>meal</code>、<code>study</code>、<code>work</code>、<code>exercise</code>、<code>entertainment</code>、<code>rest</code>、<code>sleep</code>、<code>other</code>。</x-t><x-t lang="en"><code>blocks[].category</code>: <code>free</code>, <code>meal</code>, <code>study</code>, <code>work</code>, <code>exercise</code>, <code>entertainment</code>, <code>rest</code>, <code>sleep</code>, <code>other</code>.</x-t></li>
+        <li><x-t lang="zh-Hant"><code>blocks[].color</code> 允許值：<code>blue</code>、<code>green</code>、<code>orange</code>、<code>purple</code>、<code>pink</code>、<code>red</code>、<code>gray</code>、<code>teal</code>、<code>indigo</code>、<code>yellow</code>。</x-t><x-t lang="en"><code>blocks[].color</code>: <code>blue</code>, <code>green</code>, <code>orange</code>, <code>purple</code>, <code>pink</code>, <code>red</code>, <code>gray</code>, <code>teal</code>, <code>indigo</code>, <code>yellow</code>.</x-t></li>
+        <li><x-t lang="zh-Hant"><code>items</code>（可省略，相容舊版純 <code>blocks</code> 格式）：每項需有不重複 <code>id</code>、<code>category</code> 僅限 <code>work</code> / <code>study</code> / <code>other</code>、<code>priority</code> 僅限 <code>high</code> / <code>medium</code> / <code>low</code>、<code>done</code> 為布林值。</x-t><x-t lang="en"><code>items</code> (optional, so older files with only <code>blocks</code> still work): each needs a unique <code>id</code>, a <code>category</code> of <code>work</code> / <code>study</code> / <code>other</code>, a <code>priority</code> of <code>high</code> / <code>medium</code> / <code>low</code>, and a boolean <code>done</code>.</x-t></li>
       </ul>
     </details>
 
     <footer>
-      <a href="../">返回首頁</a>
-      <a href="../connect/">連接 Muse 說明</a>
-      <a href="../privacy/">隱私權政策</a>
+      <a href="../"><x-t lang="zh-Hant">返回首頁</x-t><x-t lang="en">Home</x-t></a>
+      <a href="../connect/"><x-t lang="zh-Hant">連接 Muse 說明</x-t><x-t lang="en">Connect Muse</x-t></a>
+      <a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a>
     </footer>
   </main>
 
@@ -413,7 +490,7 @@
         if (!targetEl || !icon || !label) return;
 
         btn.addEventListener("click", function () {
-          const text = targetEl.textContent || "";
+          const text = targetEl.innerText.trim();
           const markCopied = function () {
             icon.innerHTML = checkSvg;
             label.textContent = "Copied";

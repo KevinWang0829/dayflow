@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>它是怎麼運作的 — 從早到晚 DayFlow</title>
-<meta name="description" content="Muse 是什麼、JSON 是什麼、MCP 是什麼，以及從早到晚怎麼把 AI 排好的時程送到你的 iPhone。">
+<title data-en="How it works — DayFlow">它是怎麼運作的 — 從早到晚 DayFlow</title>
+<meta name="description" content="Muse 是什麼、JSON 是什麼、MCP 是什麼，以及從早到晚怎麼把 AI 排好的時程送到你的 iPhone。" data-en-content="What Muse, JSON and MCP are, and how DayFlow gets the schedule your AI planned onto your iPhone.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.png" media="(prefers-color-scheme: light)">
 <link rel="icon" href="../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/lang.css">
+<script src="../assets/lang.js"></script>
 <style>
   :root {
     color-scheme: light dark;
@@ -123,146 +125,147 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/icon.png" alt=""></picture>從早到晚</a>
+    <a class="brand" href="../"><picture><source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/icon.png" alt=""></picture><x-t lang="zh-Hant">從早到晚</x-t><x-t lang="en">DayFlow</x-t></a>
     <nav>
-      <a href="./" aria-current="page">運作原理</a>
-      <a class="hide-sm" href="../connect/">連接 AI</a>
-      <a class="hide-sm" href="../json/">JSON 匯入</a>
+      <a href="./" aria-current="page"><x-t lang="zh-Hant">運作原理</x-t><x-t lang="en">How it works</x-t></a>
+      <a class="hide-sm" href="../connect/ai/"><x-t lang="zh-Hant">連接 AI</x-t><x-t lang="en">Connect AI</x-t></a>
+      <a class="hide-sm" href="../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <div class="intro">
-    <h1>它是怎麼運作的</h1>
-    <p class="lede">你跟 AI 說今天要做什麼，AI 幫你排好，時程就出現在你的 iPhone 上。這一頁用白話說明中間發生的事，還有幾個你可能會看到的名詞。</p>
-    <nav class="toc" aria-label="這一頁的內容">
-      <a href="#flow">整個流程</a>
-      <a href="#muse">Muse 是什麼</a>
-      <a href="#json">JSON 是什麼</a>
-      <a href="#mcp">MCP 是什麼</a>
-      <a href="#safety">安全嗎</a>
-      <a href="#faq">常見問題</a>
+    <h1><x-t lang="zh-Hant">它是怎麼運作的</x-t><x-t lang="en">How it works</x-t></h1>
+    <p class="lede"><x-t lang="zh-Hant">你跟 AI 說今天要做什麼，AI 幫你排好，時程就出現在你的 iPhone 上。這一頁用白話說明中間發生的事，還有幾個你可能會看到的名詞。</x-t><x-t lang="en">You tell your AI what today looks like, it plans the day, and the schedule shows up on your iPhone. This page explains what happens in between, and a few words you may run into.</x-t></p>
+    <nav class="toc" aria-label="這一頁的內容" data-en-aria-label="On this page">
+      <a href="#flow"><x-t lang="zh-Hant">整個流程</x-t><x-t lang="en">The whole flow</x-t></a>
+      <a href="#muse"><x-t lang="zh-Hant">Muse 是什麼</x-t><x-t lang="en">What is Muse</x-t></a>
+      <a href="#json"><x-t lang="zh-Hant">JSON 是什麼</x-t><x-t lang="en">What is JSON</x-t></a>
+      <a href="#mcp"><x-t lang="zh-Hant">MCP 是什麼</x-t><x-t lang="en">What is MCP</x-t></a>
+      <a href="#safety"><x-t lang="zh-Hant">安全嗎</x-t><x-t lang="en">Is it safe</x-t></a>
+      <a href="#faq"><x-t lang="zh-Hant">常見問題</x-t><x-t lang="en">FAQ</x-t></a>
     </nav>
   </div>
 
   <section id="flow">
-    <p class="eyebrow">整個流程</p>
-    <h2>從你說一句話，到 iPhone 開始倒數</h2>
+    <p class="eyebrow"><x-t lang="zh-Hant">整個流程</x-t><x-t lang="en">The whole flow</x-t></p>
+    <h2><x-t lang="zh-Hant">從你說一句話，到 iPhone 開始倒數</x-t><x-t lang="en">From one sentence to a countdown on your iPhone</x-t></h2>
     <div class="flow">
-      <div class="stop"><div class="dot">1</div><div><b>你說</b><span>「今天九點開會，下午要寫報告，晚上去運動。」</span></div></div>
-      <div class="stop"><div class="dot">2</div><div><b>AI 排好</b><span>Muse 把它排成一段一段的時程</span></div></div>
-      <div class="stop"><div class="dot">3</div><div><b>透過 MCP 寫入</b><span>以 JSON 格式存進你的從早到晚帳號</span></div></div>
-      <div class="stop"><div class="dot">4</div><div><b>iPhone 顯示</b><span>App、小工具、鎖定畫面一起更新並倒數</span></div></div>
+      <div class="stop"><div class="dot">1</div><div><b><x-t lang="zh-Hant">你說</x-t><x-t lang="en">You say it</x-t></b><span><x-t lang="zh-Hant">「今天九點開會，下午要寫報告，晚上去運動。」</x-t><x-t lang="en">“Meeting at nine, report this afternoon, gym tonight.”</x-t></span></div></div>
+      <div class="stop"><div class="dot">2</div><div><b><x-t lang="zh-Hant">AI 排好</x-t><x-t lang="en">AI plans it</x-t></b><span><x-t lang="zh-Hant">Muse 把它排成一段一段的時程</x-t><x-t lang="en">Muse turns it into blocks of time</x-t></span></div></div>
+      <div class="stop"><div class="dot">3</div><div><b><x-t lang="zh-Hant">透過 MCP 寫入</x-t><x-t lang="en">MCP saves it</x-t></b><span><x-t lang="zh-Hant">以 JSON 格式存進你的從早到晚帳號</x-t><x-t lang="en">Stored as JSON in your DayFlow account</x-t></span></div></div>
+      <div class="stop"><div class="dot">4</div><div><b><x-t lang="zh-Hant">iPhone 顯示</x-t><x-t lang="en">iPhone shows it</x-t></b><span><x-t lang="zh-Hant">App、小工具、鎖定畫面一起更新並倒數</x-t><x-t lang="en">The app, widgets and Lock Screen update and count down</x-t></span></div></div>
     </div>
-    <p>你只需要做第 1 步。第 2 到第 4 步是 AI 和從早到晚自己完成的，不用複製貼上，也不用自己輸入時間。</p>
+    <p><x-t lang="zh-Hant">你只需要做第 1 步。第 2 到第 4 步是 AI 和從早到晚自己完成的，不用複製貼上，也不用自己輸入時間。</x-t><x-t lang="en">You only do step 1. Your AI and DayFlow take care of steps 2 to 4. No copying and pasting, no typing in times.</x-t></p>
   </section>
 
   <section id="muse">
-    <p class="eyebrow">名詞一</p>
-    <h2><svg class="hand-friend" data-friend="sprout" data-seed="learn-muse" data-size="44"></svg>Muse 是什麼</h2>
-    <p><strong>Muse 是一個 AI 助理</strong>，你可以像跟人聊天一樣跟它說話。它不只會回答問題，還能幫你「動手做事」，例如把排好的時程直接寫進從早到晚。</p>
+    <p class="eyebrow"><x-t lang="zh-Hant">名詞一</x-t><x-t lang="en">Word one</x-t></p>
+    <h2><svg class="hand-friend" data-friend="sprout" data-seed="learn-muse" data-size="44"></svg><x-t lang="zh-Hant">Muse 是什麼</x-t><x-t lang="en">What is Muse</x-t></h2>
+    <p><x-t lang="zh-Hant"><strong>Muse 是一個 AI 助理</strong>，你可以像跟人聊天一樣跟它說話。它不只會回答問題，還能幫你「動手做事」，例如把排好的時程直接寫進從早到晚。</x-t><x-t lang="en"><strong>Muse is an AI assistant</strong> you can talk to the way you’d talk to a person. It doesn’t only answer questions, it can also do things for you, like writing a finished plan straight into DayFlow.</x-t></p>
     <div class="card">
-      <div class="cap">像這樣跟它說</div>
-      <div class="bubble me">明天早上九點開會到十點半，中午跟同事吃飯，下午留兩個小時寫報告，晚上七點去健身房。</div>
-      <div class="bubble">好，我幫你排好了，已經寫進從早到晚。</div>
+      <div class="cap"><x-t lang="zh-Hant">像這樣跟它說</x-t><x-t lang="en">Talk to it like this</x-t></div>
+      <div class="bubble me"><x-t lang="zh-Hant">明天早上九點開會到十點半，中午跟同事吃飯，下午留兩個小時寫報告，晚上七點去健身房。</x-t><x-t lang="en">Tomorrow I have a meeting from nine to ten thirty and lunch with coworkers. Keep two hours in the afternoon for the report. Gym at seven.</x-t></div>
+      <div class="bubble"><x-t lang="zh-Hant">好，我幫你排好了，已經寫進從早到晚。</x-t><x-t lang="en">Done. Your day is planned and saved to DayFlow.</x-t></div>
     </div>
-    <p>從早到晚是一個獨立的 App，不屬於 Muse。只要是支援 MCP 的 AI 助理（下面會說明 MCP），都可以用同樣的方式連上從早到晚。</p>
+    <p><x-t lang="zh-Hant">從早到晚是一個獨立的 App，不屬於 Muse。只要是支援 MCP 的 AI 助理（下面會說明 MCP），都可以用同樣的方式連上從早到晚。</x-t><x-t lang="en">DayFlow is an independent app and isn’t part of Muse. Any AI assistant that supports MCP (explained below) can connect to DayFlow the same way.</x-t></p>
     <div class="next">
-      <a class="thin-btn" href="https://muse.ai/join" target="_blank" rel="noopener">還沒有 Muse？在這裡加入</a>
+      <a class="thin-btn" href="https://muse.ai/join" target="_blank" rel="noopener"><x-t lang="zh-Hant">還沒有 Muse？在這裡加入</x-t><x-t lang="en">Don’t have Muse yet? Join here</x-t></a>
     </div>
   </section>
 
   <section id="json">
-    <p class="eyebrow">名詞二</p>
-    <h2><svg class="hand-friend" data-friend="cat" data-seed="learn-json" data-size="44"></svg>JSON 是什麼</h2>
-    <p><strong>JSON 是一種寫資料的格式</strong>，人看得懂，程式也讀得懂。你可以把它想成一張填好的表格：每一格都有固定的名字和內容。</p>
-    <p>AI 排好的時程，就是用 JSON 交給從早到晚的。一段「早上九點開會」寫成 JSON 長這樣：</p>
+    <p class="eyebrow"><x-t lang="zh-Hant">名詞二</x-t><x-t lang="en">Word two</x-t></p>
+    <h2><svg class="hand-friend" data-friend="cat" data-seed="learn-json" data-size="44"></svg><x-t lang="zh-Hant">JSON 是什麼</x-t><x-t lang="en">What is JSON</x-t></h2>
+    <p><x-t lang="zh-Hant"><strong>JSON 是一種寫資料的格式</strong>，人看得懂，程式也讀得懂。你可以把它想成一張填好的表格：每一格都有固定的名字和內容。</x-t><x-t lang="en"><strong>JSON is a way of writing down data</strong> that both people and programs can read. Think of it as a filled-in form: every field has a fixed name and a value.</x-t></p>
+    <p><x-t lang="zh-Hant">AI 排好的時程，就是用 JSON 交給從早到晚的。一段「早上九點開會」寫成 JSON 長這樣：</x-t><x-t lang="en">Your AI hands its plan to DayFlow as JSON. A nine o’clock meeting looks like this:</x-t></p>
     <div class="card">
-      <div class="cap">一段時程的 JSON</div>
+      <div class="cap"><x-t lang="zh-Hant">一段時程的 JSON</x-t><x-t lang="en">One block in JSON</x-t></div>
 <pre>{
   <span class="k">"start"</span>: <span class="v">"09:00"</span>,
   <span class="k">"end"</span>: <span class="v">"10:30"</span>,
-  <span class="k">"title"</span>: <span class="v">"週會"</span>,
+  <span class="k">"title"</span>: <span class="v"><x-t lang="zh-Hant">"週會"</x-t><x-t lang="en">"Weekly meeting"</x-t></span>,
   <span class="k">"category"</span>: <span class="v">"work"</span>,
-  <span class="k">"note"</span>: <span class="v">"帶上週的數字"</span>
+  <span class="k">"note"</span>: <span class="v"><x-t lang="zh-Hant">"帶上週的數字"</x-t><x-t lang="en">"Bring last week's numbers"</x-t></span>
 }</pre>
       <dl class="gloss">
-        <dt>start / end</dt><dd>開始和結束的時間</dd>
-        <dt>title</dt><dd>這段要做什麼</dd>
-        <dt>category</dt><dd>分類：工作、用餐、運動、休息……App 會依分類換上不同的小夥伴</dd>
-        <dt>note</dt><dd>備註，可以留空</dd>
+        <dt>start / end</dt><dd><x-t lang="zh-Hant">開始和結束的時間</x-t><x-t lang="en">When it starts and ends</x-t></dd>
+        <dt>title</dt><dd><x-t lang="zh-Hant">這段要做什麼</x-t><x-t lang="en">What this block is for</x-t></dd>
+        <dt>category</dt><dd><x-t lang="zh-Hant">分類：工作、用餐、運動、休息……App 會依分類換上不同的小夥伴</x-t><x-t lang="en">Work, meal, exercise, rest and so on. The app shows a different little friend for each</x-t></dd>
+        <dt>note</dt><dd><x-t lang="zh-Hant">備註，可以留空</x-t><x-t lang="en">A note. Can be left empty</x-t></dd>
       </dl>
     </div>
-    <p>格式固定，所以不管是哪個 AI 寫的，從早到晚都看得懂；如果有格式錯誤（例如結束時間比開始還早），從早到晚會直接拒絕，不會把奇怪的時程放進你的 App。</p>
-    <p>你平常不需要碰 JSON。只有在你的 AI 不支援 MCP 時，才需要請它產生 JSON、再手動匯入，做法在 <a href="../json/">JSON 匯入說明</a>。</p>
+    <p><x-t lang="zh-Hant">格式固定，所以不管是哪個 AI 寫的，從早到晚都看得懂；如果有格式錯誤（例如結束時間比開始還早），從早到晚會直接拒絕，不會把奇怪的時程放進你的 App。</x-t><x-t lang="en">Because the format is fixed, DayFlow understands it no matter which AI wrote it. If something is wrong, like an end time before the start, DayFlow rejects it instead of putting a broken schedule in your app.</x-t></p>
+    <p><x-t lang="zh-Hant">你平常不需要碰 JSON。只有在你的 AI 不支援 MCP 時，才需要請它產生 JSON、再手動匯入，做法在 <a href="../json/">JSON 匯入說明</a>。</x-t><x-t lang="en">You normally never touch JSON. Only if your AI doesn’t support MCP do you ask it for JSON and import it yourself. See <a href="../json/">how to import JSON</a>.</x-t></p>
   </section>
 
   <section id="mcp">
-    <p class="eyebrow">名詞三</p>
-    <h2><svg class="hand-friend" data-friend="snail" data-seed="learn-mcp" data-size="44"></svg>MCP 是什麼</h2>
-    <p><strong>MCP（Model Context Protocol）是讓 AI 使用外部工具的共同規格。</strong>就像各種電器都用同一種插座，只要 AI 和 App 都支援 MCP，AI 就知道這個 App 能做哪些事、該怎麼做。</p>
-    <p>從早到晚透過 MCP 只提供兩件事給 AI：</p>
+    <p class="eyebrow"><x-t lang="zh-Hant">名詞三</x-t><x-t lang="en">Word three</x-t></p>
+    <h2><svg class="hand-friend" data-friend="snail" data-seed="learn-mcp" data-size="44"></svg><x-t lang="zh-Hant">MCP 是什麼</x-t><x-t lang="en">What is MCP</x-t></h2>
+    <p><x-t lang="zh-Hant"><strong>MCP（Model Context Protocol）是讓 AI 使用外部工具的共同規格。</strong>就像各種電器都用同一種插座，只要 AI 和 App 都支援 MCP，AI 就知道這個 App 能做哪些事、該怎麼做。</x-t><x-t lang="en"><strong>MCP (Model Context Protocol) is a shared standard that lets AI use outside tools.</strong> It’s like every appliance using the same socket: if both the AI and the app support MCP, the AI knows what the app can do and how to do it.</x-t></p>
+    <p><x-t lang="zh-Hant">從早到晚透過 MCP 只提供兩件事給 AI：</x-t><x-t lang="en">Through MCP, DayFlow offers your AI just two things:</x-t></p>
     <ul>
-      <li><strong>寫入某一天的時程</strong>（<code>upsert_daily_schedule</code>）：AI 排好後，用這個存進你的帳號。</li>
-      <li><strong>讀取某一天的時程</strong>（<code>get_daily_schedule</code>）：讓 AI 知道你今天已經排了什麼，方便幫你調整。</li>
+      <li><x-t lang="zh-Hant"><strong>寫入某一天的時程</strong>（<code>upsert_daily_schedule</code>）：AI 排好後，用這個存進你的帳號。</x-t><x-t lang="en"><strong>Write a day’s schedule</strong> (<code>upsert_daily_schedule</code>): once the plan is ready, this saves it to your account.</x-t></li>
+      <li><x-t lang="zh-Hant"><strong>讀取某一天的時程</strong>（<code>get_daily_schedule</code>）：讓 AI 知道你今天已經排了什麼，方便幫你調整。</x-t><x-t lang="en"><strong>Read a day’s schedule</strong> (<code>get_daily_schedule</code>): this tells your AI what’s already planned, so it can adjust it for you.</x-t></li>
     </ul>
-    <p>AI 不能透過 MCP 做這兩件事以外的事，例如看你的其他資料、刪除你的帳號。</p>
+    <p><x-t lang="zh-Hant">AI 不能透過 MCP 做這兩件事以外的事，例如看你的其他資料、刪除你的帳號。</x-t><x-t lang="en">Your AI can’t do anything else through MCP, such as look at your other data or delete your account.</x-t></p>
     <div class="compare">
-      <div class="card"><b>有 MCP</b><p>跟 AI 說一句，它自己寫進從早到晚。每天早上都可以這樣做。</p></div>
-      <div class="card"><b>沒有 MCP</b><p>請 AI 產生 JSON，你複製後在 App 裡「匯入 JSON」。多一個步驟，結果一樣。</p></div>
+      <div class="card"><b><x-t lang="zh-Hant">有 MCP</x-t><x-t lang="en">With MCP</x-t></b><p><x-t lang="zh-Hant">跟 AI 說一句，它自己寫進從早到晚。每天早上都可以這樣做。</x-t><x-t lang="en">Say one line and your AI writes it into DayFlow. You can do this every morning.</x-t></p></div>
+      <div class="card"><b><x-t lang="zh-Hant">沒有 MCP</x-t><x-t lang="en">Without MCP</x-t></b><p><x-t lang="zh-Hant">請 AI 產生 JSON，你複製後在 App 裡「匯入 JSON」。多一個步驟，結果一樣。</x-t><x-t lang="en">Ask your AI for JSON, copy it, and import it in the app. One more step, same result.</x-t></p></div>
     </div>
   </section>
 
   <section id="safety">
-    <p class="eyebrow">連接的時候</p>
-    <h2><svg class="hand-friend" data-friend="sleeper" data-seed="learn-safety" data-size="44"></svg>安全嗎</h2>
-    <p>第一次連接時，AI 會給你一個連結，打開後是從早到晚的授權頁：</p>
+    <p class="eyebrow"><x-t lang="zh-Hant">連接的時候</x-t><x-t lang="en">When you connect</x-t></p>
+    <h2><svg class="hand-friend" data-friend="sleeper" data-seed="learn-safety" data-size="44"></svg><x-t lang="zh-Hant">安全嗎</x-t><x-t lang="en">Is it safe</x-t></h2>
+    <p><x-t lang="zh-Hant">第一次連接時，AI 會給你一個連結，打開後是從早到晚的授權頁：</x-t><x-t lang="en">The first time you connect, your AI gives you a link to DayFlow’s authorization page:</x-t></p>
     <ol class="steps">
-      <li>用你在 App 裡用的同一種方式登入（Apple、Google 或 Email）。</li>
-      <li>確認畫面寫的是你要連的 AI，按「同意連接」。</li>
-      <li>從早到晚發給那個 AI 一把只對應你帳號的鑰匙，之後它每天都用這把鑰匙讀寫你的時程。</li>
+      <li><x-t lang="zh-Hant">用你在 App 裡用的同一種方式登入（Apple、Google 或 Email）。</x-t><x-t lang="en">Sign in the same way you do in the app (Apple, Google or email).</x-t></li>
+      <li><x-t lang="zh-Hant">確認畫面寫的是你要連的 AI，按「同意連接」。</x-t><x-t lang="en">Check that it names the AI you want to connect, then tap “Allow”.</x-t></li>
+      <li><x-t lang="zh-Hant">從早到晚發給那個 AI 一把只對應你帳號的鑰匙，之後它每天都用這把鑰匙讀寫你的時程。</x-t><x-t lang="en">DayFlow gives that AI a key that works only for your account. It uses that key to read and write your schedule from then on.</x-t></li>
     </ol>
-    <p>整個過程中，<strong>AI 不會知道你的密碼</strong>，你也不用把任何帳號資訊貼給 AI。每個 AI 拿到的鑰匙只能碰你自己的時程，碰不到別人的。</p>
-    <p>時程存在從早到晚的雲端，讓你的 iPhone、小工具和鎖定畫面都能拿到最新的內容。詳細內容請看 <a href="../privacy/">隱私權政策</a>。</p>
+    <p><x-t lang="zh-Hant">整個過程中，<strong>AI 不會知道你的密碼</strong>，你也不用把任何帳號資訊貼給 AI。每個 AI 拿到的鑰匙只能碰你自己的時程，碰不到別人的。</x-t><x-t lang="en"><strong>Your AI never learns your password</strong>, and you never paste account details into it. Each key can only reach your own schedule, nobody else’s.</x-t></p>
+    <p><x-t lang="zh-Hant">時程存在從早到晚的雲端，讓你的 iPhone、小工具和鎖定畫面都能拿到最新的內容。詳細內容請看 <a href="../privacy/">隱私權政策</a>。</x-t><x-t lang="en">Your schedule is stored in DayFlow’s cloud so your iPhone, widgets and Lock Screen can all stay up to date. See the <a href="../privacy/">privacy policy</a> for details.</x-t></p>
   </section>
 
   <section id="faq">
-    <p class="eyebrow">常見問題</p>
-    <h2>你可能還想知道</h2>
+    <p class="eyebrow"><x-t lang="zh-Hant">常見問題</x-t><x-t lang="en">FAQ</x-t></p>
+    <h2><x-t lang="zh-Hant">你可能還想知道</x-t><x-t lang="en">You may also wonder</x-t></h2>
     <div style="margin-top:22px">
       <details>
-        <summary>一定要用 Muse 嗎？</summary>
-        <p>不用。任何支援 MCP 的 AI 助理都可以連；不支援 MCP 的 AI，也可以用 JSON 匯入。</p>
+        <summary><x-t lang="zh-Hant">一定要用 Muse 嗎？</x-t><x-t lang="en">Do I have to use Muse?</x-t></summary>
+        <p><x-t lang="zh-Hant">不用。任何支援 MCP 的 AI 助理都可以連；不支援 MCP 的 AI，也可以用 JSON 匯入。</x-t><x-t lang="en">No. Any AI assistant that supports MCP can connect. With one that doesn’t, you can import JSON.</x-t></p>
       </details>
       <details>
-        <summary>AI 每天都會自動幫我排嗎？</summary>
-        <p>要看你怎麼跟 AI 約定。你可以每天早上跟它說一次，或請它每天固定時間幫你排。從早到晚只負責接收和顯示，不會主動去找 AI。</p>
+        <summary><x-t lang="zh-Hant">AI 每天都會自動幫我排嗎？</x-t><x-t lang="en">Will my AI plan every day automatically?</x-t></summary>
+        <p><x-t lang="zh-Hant">要看你怎麼跟 AI 約定。你可以每天早上跟它說一次，或請它每天固定時間幫你排。從早到晚只負責接收和顯示，不會主動去找 AI。</x-t><x-t lang="en">That’s between you and your AI. Tell it each morning, or ask it to plan at a set time every day. DayFlow only receives and shows the schedule. It never contacts your AI.</x-t></p>
       </details>
       <details>
-        <summary>AI 寫入之後，我的 iPhone 要多久才會更新？</summary>
-        <p>App 開著時會馬上更新。App 沒開的時候，小工具最晚約半小時會自己去拿新的時程。</p>
+        <summary><x-t lang="zh-Hant">AI 寫入之後，我的 iPhone 要多久才會更新？</x-t><x-t lang="en">How soon does my iPhone update?</x-t></summary>
+        <p><x-t lang="zh-Hant">App 開著時會馬上更新。App 沒開的時候，小工具最晚約半小時會自己去拿新的時程。</x-t><x-t lang="en">Right away if the app is open. If it isn’t, widgets fetch the new schedule on their own within about half an hour.</x-t></p>
       </details>
       <details>
-        <summary>我已經在 App 裡打勾、延後的時段，會被 AI 蓋掉嗎？</summary>
-        <p>你在 App 裡的完成、跳過、延後會另外記錄，AI 重新寫入同一天的時程時，代辦事項已經打勾的也會保留。</p>
+        <summary><x-t lang="zh-Hant">我已經在 App 裡打勾、延後的時段，會被 AI 蓋掉嗎？</x-t><x-t lang="en">Will my AI overwrite what I’ve finished or delayed?</x-t></summary>
+        <p><x-t lang="zh-Hant">你在 App 裡的完成、跳過、延後會另外記錄，AI 重新寫入同一天的時程時，代辦事項已經打勾的也會保留。</x-t><x-t lang="en">What you finish, skip or delay in the app is recorded separately. To-dos you’ve checked off also stay checked when your AI rewrites the same day.</x-t></p>
       </details>
       <details>
-        <summary>不想讓 AI 再寫入了怎麼辦？</summary>
-        <p>直接跟 AI 說不用再排，或在 AI 的設定裡移除從早到晚的連接即可。你在從早到晚裡的時程不會因此消失。</p>
+        <summary><x-t lang="zh-Hant">不想讓 AI 再寫入了怎麼辦？</x-t><x-t lang="en">How do I stop my AI from writing?</x-t></summary>
+        <p><x-t lang="zh-Hant">直接跟 AI 說不用再排，或在 AI 的設定裡移除從早到晚的連接即可。你在從早到晚裡的時程不會因此消失。</x-t><x-t lang="en">Tell it to stop planning, or remove the DayFlow connection in your AI’s settings. Schedules already in DayFlow stay where they are.</x-t></p>
       </details>
     </div>
     <div class="next">
-      <a class="ink-btn" href="../connect/">開始連接你的 AI</a>
-      <a class="thin-btn" href="../json/">改用 JSON 匯入</a>
+      <a class="ink-btn" href="../connect/ai/"><x-t lang="zh-Hant">開始連接你的 AI</x-t><x-t lang="en">Connect your AI</x-t></a>
+      <a class="thin-btn" href="../json/"><x-t lang="zh-Hant">改用 JSON 匯入</x-t><x-t lang="en">Import JSON instead</x-t></a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>從早到晚 DayFlow</span>
-    <nav><a href="../">首頁</a><a href="../connect/">連接說明</a><a href="../json/">JSON 匯入</a><a href="../privacy/">隱私權政策</a></nav>
+    <span><x-t lang="zh-Hant">從早到晚 DayFlow</x-t><x-t lang="en">DayFlow</x-t></span>
+    <nav><a href="../"><x-t lang="zh-Hant">首頁</x-t><x-t lang="en">Home</x-t></a><a href="../connect/ai/"><x-t lang="zh-Hant">連接說明</x-t><x-t lang="en">How to connect</x-t></a><a href="../json/"><x-t lang="zh-Hant">JSON 匯入</x-t><x-t lang="en">Import JSON</x-t></a><a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy policy</x-t></a></nav>
   </div>
 </footer>
 

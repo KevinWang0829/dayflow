@@ -111,10 +111,10 @@
     svg.setAttribute('aria-hidden', 'true'); svg.style.overflow = 'visible';
     const g = el('g', {}); svg.appendChild(g);
     if (name !== 'sleeper' && seed % 2n === 1n) g.setAttribute('transform', `translate(${side} 0) scale(-1 1)`);
-    const r = rng(seed);
+    const r = rng(seed), dot = name === 'person' || name === 'sitter' ? 1.3 : 2;
     for (const part of FRIENDS[name]) {
       const pts = handDrawn(part.points, r, wobble(part.points));
-      if (pts.length < 2) { g.appendChild(el('circle', { cx: f(pts[0][0] * side), cy: f(pts[0][1] * side), r: 1.5, class: 'ink-fill' })); continue; }
+      if (pts.length < 2) { g.appendChild(el('circle', { cx: f(pts[0][0] * side), cy: f(pts[0][1] * side), r: f(dot / 80 * side), class: 'ink-fill' })); continue; }
       if (part.filled) g.appendChild(el('path', { d: 'M' + sample(pts, 2).map(p => f(p[0] * side) + ' ' + f(p[1] * side)).join('L') + 'Z', class: 'paper-fill' }));
       g.appendChild(el('path', { d: tapered(pts, side, 1 / 40), class: 'ink-fill' }));
     }
@@ -130,7 +130,7 @@
       for (let k = 1; k <= 4; k++) { const t = k / 4, e = (1 - Math.cos(t * Math.PI)) / 2;
         sm.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * e]); sp.push(pr[i - 1] + (pr[i] - pr[i - 1]) * t); } }
     const last = Math.max(sm.length - 1, 1);
-    return penPath(sm, sp.map((p, i) => 1.2 * p * (0.28 + 0.72 * Math.sqrt(Math.sin(Math.PI * i / last)))));
+    return penPath(sm, sp.map((p, i) => 1.2 * p * (0.28 + 0.72 * Math.sqrt(Math.max(0, Math.sin(Math.PI * i / last))))));
   }
   // <span class="hand-strike" data-seed="block-id">標題</span>（seed 與 App 一樣用 block / item 的 id）
   function drawStrike(span) {

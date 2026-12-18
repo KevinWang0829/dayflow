@@ -1,5 +1,7 @@
 # 從早到晚（DayFlow）Muse 連接說明
 
+English version: see "Connecting Muse to DayFlow" below.
+
 這份文件給 AI 助理（Muse）與開發者讀取，用來透過 OAuth 2.1 與 Dynamic Client Registration 連接使用者的「從早到晚」帳號，並在每天早上寫入或讀取當日時程。
 
 ## 1. OAuth 2.1 探索與動態註冊（Dynamic Client Registration）
@@ -74,3 +76,84 @@
   - `items[].done`：布林值（`false` / `true`）
   - `items[].note`：字串（可為空字串 `""`）
 - **請求上限**：Payload 上限 `64 KB`；寫入頻率限制每帳號每分鐘最多 `20` 次。
+
+---
+
+# Connecting Muse to DayFlow
+
+This document is for AI assistants (Muse) and developers. It explains how to connect to a user's DayFlow account with OAuth 2.1 and Dynamic Client Registration, and how to write or read the day's schedule every morning.
+
+## 1. OAuth 2.1 discovery and Dynamic Client Registration
+
+- **OAuth 2.1 Discovery**: `https://vzvxaznjmvxukqqkdrrx.supabase.co/.well-known/oauth-authorization-server/auth/v1`
+- **OIDC Discovery**: `https://vzvxaznjmvxukqqkdrrx.supabase.co/auth/v1/.well-known/openid-configuration`
+- **Authorization Code + PKCE (S256)**: required
+- **Dynamic Client Registration**: enabled. Register your Muse client through the `registration_endpoint` from Discovery, then give the user the authorization link to open in a browser, sign in, and tap "Allow".
+
+## 2. API and MCP endpoint
+
+- **Endpoint URL**: `https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api`
+- **Auth header**: `Authorization: Bearer <oauth_access_token>`
+- **Isolation**: the server only uses the `user_id` that the access token belongs to. Do not send another `user_id`.
+
+### Option A: MCP (Streamable HTTP / JSON-RPC 2.0 POST)
+Supported methods: `initialize`, `tools/list`, `tools/call`
+
+Available tools:
+1. `upsert_daily_schedule` — write or update the schedule for a date (if that day already has `items`, the user's checked `done` state is kept by `item.id`).
+2. `get_daily_schedule` — read the `blocks` and `items` for a date (defaults to today in Asia/Taipei, so pass the date if the user is in another time zone).
+
+### Option B: REST API
+- `GET https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api?date=YYYY-MM-DD`: read the day's schedule
+- `POST https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api` or `PUT https://vzvxaznjmvxukqqkdrrx.supabase.co/functions/v1/muse-schedule-api`: write the day's schedule (JSON body takes the same parameters as `upsert_daily_schedule`)
+
+## 3. Fixed JSON contract (follow it strictly, or the request is rejected)
+
+Write titles and notes in the user's language, and use the user's own time zone.
+
+```json
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "America/New_York",
+  "title": "Today",
+  "blocks": [
+    {
+      "id": "2026-12-11-0830-breakfast",
+      "start": "08:30",
+      "end": "09:00",
+      "title": "Breakfast and the news",
+      "category": "meal",
+      "note": "Read the news first",
+      "icon": "cup.and.saucer.fill",
+      "color": "orange"
+    }
+  ],
+  "items": [
+    {
+      "id": "todo-2026-12-11-01",
+      "title": "Reply to the client proposal",
+      "category": "work",
+      "priority": "high",
+      "done": false,
+      "note": ""
+    }
+  ]
+}
+```
+
+### Field rules and allowed values
+- `schemaVersion`: must be `1`
+- `date`: `YYYY-MM-DD` (must be a real calendar date)
+- `timezone`: a valid IANA time zone name (for example `America/New_York`)
+- `blocks`: non-empty array (up to 60 blocks). Each needs a unique `id` and `start`/`end` (24-hour `HH:mm`, with `end > start`), and blocks must not overlap
+  - `blocks[].category` must be one of: `free`, `meal`, `study`, `work`, `exercise`, `entertainment`, `rest`, `sleep`, `other`
+  - `blocks[].color` must be one of: `blue`, `green`, `orange`, `purple`, `pink`, `red`, `gray`, `teal`, `indigo`, `yellow`
+  - `blocks[].icon`: an SF Symbol name
+  - `blocks[].note`: a string (may be `""`)
+- `items`: array (may be `[]`, up to 100 items). Each needs a unique `id`
+  - `items[].category` must be **only** one of: `work`, `study`, `other` (block categories such as `meal` or `exercise` are not allowed)
+  - `items[].priority` must be one of: `high`, `medium`, `low`
+  - `items[].done`: boolean (`false` / `true`)
+  - `items[].note`: a string (may be `""`)
+- **Limits**: payload up to `64 KB`; up to `20` writes per account per minute.
